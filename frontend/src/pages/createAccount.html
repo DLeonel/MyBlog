@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cria a tua conta para acompanhar novidades, participar e guardar as tuas interações.">
+    <title>Criar conta | Sleydex</title>
+    <link rel="shortcut icon" href="../../assets/icon/life.png" type="image/x-icon">
+    <link rel="stylesheet" href="../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../styles/base/index.css">
+    <link rel="stylesheet" href="../styles/pages/global.module.css">
+    <link rel="stylesheet" href="../styles/pages/createAccount.module.css">
+    <script type="module" src="../javascript/actions/index.js"></script>
+</head>
+<body class="auth-page signup-page">
+    <header class="site-header auth-header" id="site-header">
+        <a class="auth-brand" href="./inicio.html" aria-label="Voltar ao início">Sleydex<span>.</span></a>
+        <div class="header-actions" id="header-actions">
+            <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="site-menu" aria-expanded="false">
+                <span aria-hidden="true">|</span><span aria-hidden="true">|</span>
+            </button>
+        </div>
+    </header>
+    <nav class="site-menu is-hidden" id="site-menu" data-menu-container aria-label="Navegação principal"></nav>
+
+    <main class="auth-main" id="main-content">
+        <section class="auth-card" aria-labelledby="signup-title">
+            <div class="auth-intro">
+                <p class="eyebrow">Faz parte deste espaço</p>
+                <h1 id="signup-title">Cria a tua conta.</h1>
+                <p>Uma forma simples de acompanhar o que publico, participar e manter as tuas interações organizadas.</p>
+            </div>
+
+            <form class="auth-form" id="signup-form" novalidate>
+                <div class="form-field">
+                    <label for="signup-name">Nome</label>
+                    <input type="text" id="signup-name" name="name" placeholder="Como gostarias de ser chamado?" autocomplete="name" required minlength="2">
+                </div>
+                <div class="form-field">
+                    <label for="signup-email">Endereço de email</label>
+                    <input type="email" id="signup-email" name="email" placeholder="nome@exemplo.com" autocomplete="email" required>
+                </div>
+                <label class="consent-field" for="signup-consent">
+                    <input type="checkbox" id="signup-consent" name="consent" required>
+                    <span>Concordo com os <a href="#terms-note">termos de utilização</a> e a <a href="#privacy-note">política de privacidade</a>.</span>
+                </label>
+                <button class="auth-submit" type="submit">Continuar <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+                <p class="form-feedback" id="signup-feedback" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="auth-divider"><span>ou continua com</span></div>
+            <div class="social-auth" aria-label="Outras opções de registo">
+                <button type="button" class="social-auth-button" data-auth-provider="google"><i class="bi bi-google" aria-hidden="true"></i> Google</button>
+                <button type="button" class="social-auth-button" data-auth-provider="github"><i class="bi bi-github" aria-hidden="true"></i> GitHub</button>
+            </div>
+            <p class="auth-switch">Já tens uma conta? <a href="./login.html">Inicia sessão</a></p>
+        </section>
+
+        <section class="auth-card verification-card is-hidden" id="verification-step" aria-labelledby="verification-title" hidden>
+            <button class="back-link" type="button" id="back-to-signup"><i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar ao registo</button>
+            <div class="auth-intro">
+                <p class="eyebrow">Confirmação de email</p>
+                <h1 id="verification-title">Confirma o teu endereço.</h1>
+                <p>Introduz o código de seis dígitos associado ao teu email <strong id="verification-email">nome@exemplo.com</strong>.</p>
+            </div>
+            <form class="auth-form" id="verification-form" novalidate>
+                <fieldset class="otp-fieldset">
+                    <legend>Código de confirmação</legend>
+                    <div class="otp-inputs" id="otp-inputs" dir="ltr">
+                        <input class="otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="Primeiro dígito" required>
+                        <input class="otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Segundo dígito" required>
+                        <input class="otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Terceiro dígito" required>
+                        <input class="otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Quarto dígito" required>
+                        <input class="otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Quinto dígito" required>
+                        <input class="otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Sexto dígito" required>
+                    </div>
+                </fieldset>
+                <p class="form-feedback" id="verification-feedback" role="status" aria-live="polite"></p>
+                <button class="auth-submit" type="submit">Verificar código <i class="bi bi-shield-check" aria-hidden="true"></i></button>
+            </form>
+            <p class="resend-code">Não recebeste o código? <button type="button" id="resend-code">Reenviar código</button></p>
+            <p class="auth-demo-note">A interface de confirmação está preparada. O envio e a validação reais do código serão ligados ao serviço de autenticação.</p>
+        </section>
+
+        <p class="auth-legal-note" id="terms-note">A criação de conta e a confirmação por email serão ativadas com a integração de autenticação.</p>
+        <span class="visually-hidden" id="privacy-note">Política de privacidade a definir.</span>
+    </main>
+    <footer class="auth-footer"><p>© <span data-current-year>2026</span> Sleydex. Ideias em movimento.</p></footer>
+</body>
+</html>

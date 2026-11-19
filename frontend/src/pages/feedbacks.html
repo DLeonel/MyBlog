@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Participa em inquéritos, partilha opiniões e ajuda a orientar os próximos conteúdos e projetos de Sleydex.">
+    <link rel="shortcut icon" href="../../assets/icon/life.png" type="image/x-icon">
+    <link rel="stylesheet" href="../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../styles/base/index.css">
+    <link rel="stylesheet" href="../styles/pages/global.module.css">
+    <link rel="stylesheet" href="../styles/pages/feedbacks.module.css">
+    <script type="module" src="../javascript/actions/index.js"></script>
+    <title>Feedbacks | Sleydex</title>
+</head>
+<body class="feedbacks-page"><img src="../assets/img/header.png" alt="" class="bg-header">
+    <header class="site-header" id="site-header">
+        <a class="container-logotipo" href="./inicio.html" aria-label="Sleydex — página inicial">Sleydex<span aria-hidden="true">.</span></a>
+        <div class="header-actions" id="header-actions">
+        <button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema"
+             aria-pressed="false">
+            <i class="bi bi-brightness-high" aria-hidden="false" id="theme-icon"></i>
+        </button>
+            <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="site-menu" aria-expanded="false">
+                <span aria-hidden="true">|</span><span aria-hidden="true">|</span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="site-menu is-hidden" id="site-menu" data-menu-container aria-label="Navegação principal"></nav>
+
+    <main class="feedbacks-main" id="main-content">
+        <section class="feedbacks-hero" aria-labelledby="feedbacks-title">
+            <div class="feedbacks-hero-copy">
+                <p class="feedbacks-eyebrow"><span class="feedbacks-eyebrow-dot" aria-hidden="true"></span> Participação · Escuta · Evolução</p>
+                <h1 id="feedbacks-title">A tua opinião também <span>faz parte.</span></h1>
+                <p class="feedbacks-introduction" data-admin-field="feedbacks.introduction">
+                    Este é um espaço de troca. Aqui encontrarás inquéritos, pedidos de opinião e pequenas iniciativas para perceber o que pensas sobre ideias, conteúdos e projetos que estou a desenvolver.
+                </p>
+                <a class="feedbacks-primary-link" href="#feedback-campaigns">Explorar participações <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+            </div>
+            <aside class="feedbacks-hero-aside" aria-label="Objetivo desta página">
+                <span class="feedbacks-aside-icon" aria-hidden="true"><i class="bi bi-chat-square-heart"></i></span>
+                <p>Uma boa ideia pode começar numa pergunta. Uma melhoria pode começar na tua resposta.</p>
+                <span class="feedbacks-aside-caption">UM ESPAÇO ABERTO À TUA PERSPECTIVA</span>
+            </aside>
+        </section>
+
+        <section class="feedbacks-principles" aria-label="Como podes participar">
+            <article class="feedbacks-principle">
+                <span class="feedbacks-principle-icon" aria-hidden="true"><i class="bi bi-ui-checks"></i></span>
+                <div><h2>Responder</h2><p>Participa em inquéritos e questionários.</p></div>
+            </article>
+            <article class="feedbacks-principle">
+                <span class="feedbacks-principle-icon" aria-hidden="true"><i class="bi bi-chat-left-text"></i></span>
+                <div><h2>Opinar</h2><p>Partilha a tua perspetiva sobre uma ideia ou projeto.</p></div>
+            </article>
+            <article class="feedbacks-principle">
+                <span class="feedbacks-principle-icon" aria-hidden="true"><i class="bi bi-lightbulb"></i></span>
+                <div><h2>Sugerir</h2><p>Propõe temas, melhorias e novas possibilidades.</p></div>
+            </article>
+        </section>
+
+        <section class="feedback-campaigns" id="feedback-campaigns" aria-labelledby="feedback-campaigns-title">
+            <div class="feedbacks-section-heading">
+                <div>
+                    <p class="feedbacks-eyebrow">A tua participação</p>
+                    <h2 id="feedback-campaigns-title">O que está aberto <span>à tua opinião?</span></h2>
+                    <p>Escolhe uma iniciativa e participa. Cada formulário terá o seu objetivo e as instruções necessárias.</p>
+                </div>
+                <span class="feedbacks-campaign-count" id="feedbacks-campaign-count" aria-live="polite">03 iniciativas</span>
+            </div>
+
+            <div class="feedbacks-filter-bar" role="group" aria-label="Filtrar iniciativas por tipo">
+                <button type="button" class="feedback-filter is-active" data-feedback-filter="all" aria-pressed="true">Todas</button>
+                <button type="button" class="feedback-filter" data-feedback-filter="survey" aria-pressed="false">Inquéritos</button>
+                <button type="button" class="feedback-filter" data-feedback-filter="opinion" aria-pressed="false">Opiniões</button>
+                <button type="button" class="feedback-filter" data-feedback-filter="suggestion" aria-pressed="false">Sugestões</button>
+            </div>
+
+            <!--
+                Cada artigo representa uma iniciativa gerida futuramente pelo painel administrativo.
+                data-feedback-embed-url: URL de incorporação do Google Forms (/viewform?embedded=true).
+                data-feedback-form-url: URL pública do formulário, usada para abertura externa.
+                Manter os dois atributos vazios enquanto a iniciativa for apenas demonstrativa.
+            -->
+            <div class="feedbacks-grid" id="feedbacks-grid" data-admin-collection="feedback-campaigns">
+                <article class="feedback-campaign-card feedback-campaign-featured" data-feedback-card data-feedback-id="conteudos" data-feedback-type="survey" data-feedback-embed-url="" data-feedback-form-url="">
+                    <div class="feedback-campaign-art campaign-art-survey" aria-hidden="true">
+                        <span class="campaign-art-index">INQUÉRITO</span>
+                        <span class="campaign-art-question">O que<br>queres<br><em>ver por aqui?</em></span>
+                        <i class="bi bi-ui-checks-grid campaign-art-icon"></i>
+                    </div>
+                    <div class="feedback-campaign-content">
+                        <div class="feedback-campaign-meta"><span class="feedback-type-label">Inquérito</span><span class="feedback-campaign-status status-preparing" data-admin-field="conteudos.status">A preparar</span></div>
+                        <h3 data-admin-field="conteudos.title">Que conteúdos gostarias de encontrar aqui?</h3>
+                        <p data-admin-field="conteudos.description">Ajuda-me a perceber quais os temas que mais te interessam: tecnologia, programação, design, escrita, aprendizagem ou desenvolvimento de projetos.</p>
+                        <div class="feedback-campaign-footer"><span><i class="bi bi-clock" aria-hidden="true"></i> Cerca de 3–5 minutos</span><button type="button" class="feedback-open-button" data-feedback-open="conteudos">Ver iniciativa <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button></div>
+                    </div>
+                </article>
+
+                <article class="feedback-campaign-card" data-feedback-card data-feedback-id="projetos" data-feedback-type="opinion" data-feedback-embed-url="" data-feedback-form-url="">
+                    <div class="feedback-campaign-art campaign-art-opinion" aria-hidden="true">
+                        <span class="campaign-art-index">OPINIÃO</span>
+                        <span class="campaign-art-question">Ideias<br>em <em>avaliação.</em></span>
+                        <i class="bi bi-chat-square-quote campaign-art-icon"></i>
+                    </div>
+                    <div class="feedback-campaign-content">
+                        <div class="feedback-campaign-meta"><span class="feedback-type-label">Opinião</span><span class="feedback-campaign-status status-preparing" data-admin-field="projetos.status">A preparar</span></div>
+                        <h3 data-admin-field="projetos.title">O que pensas dos projetos em desenvolvimento?</h3>
+                        <p data-admin-field="projetos.description">Uma oportunidade para comentar conceitos, funcionalidades e experiências dos projetos que estou a construir.</p>
+                        <div class="feedback-campaign-footer"><span><i class="bi bi-chat-dots" aria-hidden="true"></i> Partilha de perspetiva</span><button type="button" class="feedback-open-button" data-feedback-open="projetos">Ver iniciativa <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button></div>
+                    </div>
+                </article>
+
+                <article class="feedback-campaign-card" data-feedback-card data-feedback-id="sugestoes" data-feedback-type="suggestion" data-feedback-embed-url="" data-feedback-form-url="">
+                    <div class="feedback-campaign-art campaign-art-suggestion" aria-hidden="true">
+                        <span class="campaign-art-index">SUGESTÕES</span>
+                        <span class="campaign-art-question">A próxima<br>ideia pode<br><em>ser tua.</em></span>
+                        <i class="bi bi-lightbulb campaign-art-icon"></i>
+                    </div>
+                    <div class="feedback-campaign-content">
+                        <div class="feedback-campaign-meta"><span class="feedback-type-label">Sugestões</span><span class="feedback-campaign-status status-preparing" data-admin-field="sugestoes.status">A preparar</span></div>
+                        <h3 data-admin-field="sugestoes.title">Que ideia gostarias de sugerir?</h3>
+                        <p data-admin-field="sugestoes.description">Partilha uma sugestão, propõe um tema ou indica algo que poderia tornar este espaço mais útil e interessante.</p>
+                        <div class="feedback-campaign-footer"><span><i class="bi bi-pencil-square" aria-hidden="true"></i> Ideias e melhorias</span><button type="button" class="feedback-open-button" data-feedback-open="sugestoes">Ver iniciativa <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button></div>
+                    </div>
+                </article>
+            </div>
+            <p class="feedbacks-empty-state is-hidden" id="feedbacks-empty-state" role="status">Não existem iniciativas deste tipo neste momento.</p>
+        </section>
+
+        <section class="feedbacks-open-invitation" aria-labelledby="feedbacks-invitation-title">
+            <div class="feedbacks-invitation-symbol" aria-hidden="true"><i class="bi bi-envelope-paper-heart"></i></div>
+            <div class="feedbacks-invitation-copy">
+                <p class="feedbacks-eyebrow">Nem tudo precisa de um formulário</p>
+                <h2 id="feedbacks-invitation-title">Tens algo para dizer fora destas iniciativas?</h2>
+                <p>Podes partilhar uma opinião, colocar uma questão ou iniciar uma conversa diretamente comigo.</p>
+            </div>
+            <a href="./speaking.html" class="feedbacks-contact-link">Falar comigo <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </section>
+    </main>
+
+    <!-- O iframe recebe o URL de incorporação do Google Forms quando a iniciativa é publicada. -->
+    <div class="feedback-dialog-backdrop is-hidden" id="feedback-dialog-backdrop" data-feedback-close></div>
+    <section class="feedback-dialog is-hidden" id="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedback-dialog-title" aria-describedby="feedback-dialog-description" aria-hidden="true" tabindex="-1">
+        <header class="feedback-dialog-header">
+            <div><p class="feedbacks-eyebrow">Participação</p><h2 id="feedback-dialog-title">Iniciativa</h2></div>
+            <button type="button" class="feedback-dialog-close" id="feedback-dialog-close" data-feedback-close aria-label="Fechar formulário"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </header>
+        <p class="feedback-dialog-description" id="feedback-dialog-description"></p>
+        <div class="feedback-form-frame-wrap" id="feedback-form-frame-wrap">
+            <iframe class="feedback-form-frame is-hidden" id="feedback-form-frame" title="Formulário de participação" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
+            <div class="feedback-form-placeholder" id="feedback-form-placeholder" role="status">
+                <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+                <h3>De momento não há iniciativas disponiblizadas .</h3>
+                <p>O formulário será disponibilizado aqui assim que houver algum.</p>
+            </div>
+        </div>
+        <div class="feedback-dialog-footer"><a class="feedback-external-link is-hidden" id="feedback-external-link" href="#" target="_blank" rel="noopener noreferrer">Abrir formulário noutra página <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><span>Obrigado por contribuíres com a tua perspetiva.</span></div>
+    </section>
+
+    <footer class="feedbacks-footer" id="site-footer">
+        <a class="feedbacks-footer-brand" href="./inicio.html">Sleydex<span aria-hidden="true">.</span></a>
+        <p>Ideias em movimento. Projetos em construção.</p>
+        <nav aria-label="Navegação do rodapé">
+            <a href="./inicio.html">Início</a>
+            <a href="./artigos.html">Artigos</a>
+            <a href="./projectos.html">Projetos</a>
+            <a href="./sobreMe.html">Sobre mim</a>
+            <a href="./speaking.html">Contacto</a>
+        </nav>
+        <small>© <span data-admin-field="copyright-year">2026</span> Sleydex. Todos os direitos reservados.</small>
+    </footer>
+</body>
+</html>

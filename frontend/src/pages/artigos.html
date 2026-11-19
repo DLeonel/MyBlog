@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="pt-PT">
+
+ <head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta name="description" content="Artigos, ideias e histórias sobre tecnologia, criatividade, desenvolvimento e experiências pessoais.">
+  <title>Artigos | Sleydex</title>
+  <link href="../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../styles/base/index.css" rel="stylesheet">
+  <link href="../styles/pages/global.module.css" rel="stylesheet">
+  <link href="../styles/pages/artigos.module.css" rel="stylesheet">
+  <script src="../javascript/actions/index.js" type="module"></script>
+ </head>
+
+ <body>
+  <img src="../assets/img/header.png" alt="" class="bg-header">
+  
+  <header id="site-header">
+   <!--CONTAINER LOGOTIPO-->
+  <a class="container-logotipo" href="./inicio.html" aria-label="Sleydex — página inicial" id="site-logo">Sleydex<span
+         aria-hidden="true">.</span></a>
+   <!--BUTTON QUE APARECE QUANDO O USUARIO ESTA LENDO SEU ARTIGO-->
+   <button aria-label="Voltar &agrave; lista de artigos" class="btn is-hidden" id="article-back-button" type="button">
+    <i class="bi-arrow-left-short">
+    </i>
+   </button>
+   <!-- BUTTONS DE ACAO PADRAO-->
+        <div class="header-actions" id="header-actions">
+          <button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema" aria-pressed="false">
+            <i class="bi bi-brightness-high" aria-hidden="false" id="theme-icon"></i>
+          </button>
+          <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu"
+               aria-controls="site-menu" aria-expanded="false">
+            <span aria-hidden="true">|</span><span aria-hidden="true">|</span>
+          </button>
+        </div>
+  </header>
+  <div aria-hidden="true" aria-label="Menu principal" class="site-menu is-hidden" data-menu-container="" id="site-menu">
+   <!--CONTAINER RECEPCAO DO MENU-->
+  </div>
+  <main class="articles-page" id="articles-main">
+   <section class="article-listing" id="article-listing">
+    <!--  MENU DE NAVEGACAO SESSOES DO ARTIGO -->
+    <div class="container-header">
+     <h1>É aqui que contamos <span class="word-accent">histórias.</span></h1>
+     <nav aria-label="Filtrar artigos por categoria" class="nav-section article-category-nav" id="article-category-nav" role="tablist">
+      <button aria-controls="section-all" aria-selected="true" class="is-selected" data-category-target="section-all" id="article-tab-all" role="tab" tabindex="0" type="button">
+       <span>
+        All
+       </span>
+      </button>
+      <button aria-controls="section-design" aria-selected="false" class="" data-category-target="section-design" id="article-tab-design" role="tab" tabindex="-1" type="button">
+       <span>
+        Design
+       </span>
+      </button>
+      <button aria-controls="section-development" aria-selected="false" class="" data-category-target="section-development" id="article-tab-development" role="tab" tabindex="-1" type="button">
+       <span>
+        Development
+       </span>
+      </button>
+      <button aria-controls="section-stories" aria-selected="false" class="" data-category-target="section-stories" id="article-tab-stories" role="tab" tabindex="-1" type="button">
+       <span>
+        Stories
+       </span>
+      </button>
+     </nav>
+    </div>
+    <div>
+     <!--  EXIBICAO DOS ARTIGOS DISPONIVEIS PARA LEITURA   -->
+     <section aria-hidden="false" aria-labelledby="article-tab-all" class="article-category-panel" data-article-category="" id="section-all" role="tabpanel" tabindex="0">
+      <ul class="box-articles" data-article-list="">
+       <!--
+                            CADA ARTIGO TEM SEU INDENTIFICADOR, RECEBENDO
+                            OS DADOS DO ARTIGO ESPECIFICO PROVENIENTE DO BANCO DE DADOS
+                        -->
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="2" data-article-id="article-all-01" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-all-01" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <!-- HASTGS PALAVRAS CHAVES DE CADA ARTIGO -->
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="2" data-article-id="article-all-02" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-all-02" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="3" data-article-id="article-all-03" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-all-03" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="3" data-article-id="article-all-04" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-all-04" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="1" data-article-id="article-all-05" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-all-05" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="1" data-article-id="article-all-06" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-all-06" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+      </ul>
+     </section>
+     <section aria-hidden="true" aria-labelledby="article-tab-design" class="article-category-panel is-hidden" data-article-category="" id="section-design" role="tabpanel" tabindex="0">
+      <ul class="box-articles" data-article-list="">
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="2" data-article-id="article-design-01" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-design-01" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="2" data-article-id="article-design-02" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-design-02" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="2" data-article-id="article-design-03" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-design-03" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="2" data-article-id="article-design-04" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-design-04" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="2" data-article-id="article-design-05" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-design-05" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="2" data-article-id="article-design-06" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-design-06" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+      </ul>
+     </section>
+     <section aria-hidden="true" aria-labelledby="article-tab-development" class="article-category-panel is-hidden" data-article-category="" id="section-development" role="tabpanel" tabindex="0">
+      <ul class="box-articles" data-article-list="">
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="3" data-article-id="article-development-01" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-development-01" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="3" data-article-id="article-development-02" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-development-02" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="3" data-article-id="article-development-03" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-development-03" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="3" data-article-id="article-development-04" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-development-04" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="3" data-article-id="article-development-05" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-development-05" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="3" data-article-id="article-development-06" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-development-06" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+      </ul>
+     </section>
+     <section aria-hidden="true" aria-labelledby="article-tab-stories" class="article-category-panel is-hidden" data-article-category="" id="section-stories" role="tabpanel" tabindex="0">
+      <ul class="box-articles" data-article-list="">
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="1" data-article-id="article-stories-01" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-stories-01" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="1" data-article-id="article-stories-02" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-stories-02" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="1" data-article-id="article-stories-03" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-stories-03" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="1" data-article-id="article-stories-04" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-stories-04" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="1" data-article-id="article-stories-05" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-stories-05" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+       <li aria-label="Abrir artigo: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." data-article-card="" data-article-template="1" data-article-id="article-stories-06" data-article-summary="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos" data-article-title="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo." id="article-stories-06" role="button" tabindex="0">
+        <article>
+         <figure>
+          <img alt="" src="../assets/img/k7.webp"/>
+         </figure>
+         <div class="container-title">
+          <h3>
+           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod ad nemo.
+          </h3>
+         </div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque accusantium minima
+                                    necessitatibus dignissimos
+         </p>
+         <div class="article-tags">
+          <span>
+           Development
+          </span>
+          <span>
+           Design
+          </span>
+         </div>
+        </article>
+       </li>
+      </ul>
+     </section>
+    </div>
+   </section>
+   <!-- SECTION LER ARTIGO-->
+   <section aria-label="Leitura do artigo selecionado" aria-live="polite" class="article-reader is-hidden" id="article-reader" tabindex="-1">
+    <!-- TEMPLATES DIFEREBTE, VAI DE 1 ATE 3... FORMA DE EXIBICAO DE CONTEUDOS DE FORMA DIFERENTE
+                TEMPLATE 1 FOCA  E SERVE PARA  HISTORIAS, CONTOS UMA ESTRUTARA MAIS ADQUADA
+             -->
+    <section aria-hidden="true" class="is-hidden" data-template="1">
+     <article>
+      <h1 class="title" id="title">
+       - Choice Kitchen Which Suits You Better
+      </h1>
+      <p class="text-introdutorio" id="story-introduction">Uma história para ler com calma.</p>
+      <div class="container-figures" id="article-gallery">
+       <div class="btn-navegation" id="gallery-navigation">
+        <button aria-label="Imagem anterior" class="btn btn-left" id="gallery-previous" type="button">
+         <i class="bi-arrow-left">
+         </i>
+        </button>
+        <button aria-label="Próxima imagem" class="btn btn-left" id="gallery-next" type="button">
+         <i class="bi-arrow-right">
+         </i>
+        </button>
+       </div>
+       <div class="box-media" id="gallery-media">
+        <img alt="" src="../assets/img/k7.webp"/>
+        <img alt="" src="../assets/img/k7.webp"/>
+        <img alt="" src="../assets/img/k7.webp"/>
+       </div>
+       <div class="contador" id="gallery-counter">
+        <span id="gallery-current">
+         01
+        </span>
+        <span id="gallery-divider">
+         /
+        </span>
+        <span id="gallery-total">
+         03
+        </span>
+       </div>
+      </div>
+      <div class="body-article" id="article-body">
+       <p>
+        <b id="article-drop-cap">
+         L
+        </b>
+        orem ipsum, dolor sit amet consectetur adipisicing elit. Illum voluptas
+                            commodi tempora at
+                            inventore, hic ducimus, natus doloremque consequuntur eligendi eveniet quaerat dignissimos
+                            placeat quidem a eaque quam assumenda accusamus. Lorem ipsum dolor sit amet consectetur
+                            adipisicing elit. Non, sed! Nemo dicta illum ea distinctio necessitatibus, aut vero quaerat
+                            totam ad numquam sequi sit corporis placeat neque nisi! Facere, nesciunt?
+       </p>
+       <figure data-figure="video">
+        <img alt="" height="300" src="../assets/img/k7.webp" width="350"/>
+        <figcaption class="legend">
+         Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+        </figcaption>
+       </figure>
+       <p>
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Impedit architecto corporis nostrum
+                            culpa placeat temporibus alias, beatae libero aspernatur sunt reprehenderit, asperiores amet
+                            eum
+                            odit autem? Sapiente exercitationem accusamus suscipit.
+       </p>
+       <p>
+        Nisi error commodi molestias minus vel quos voluptatum aliquid blanditiis sit eaque, enim
+                            magni
+                            nobis natus! Laborum repellendus fugiat, officia perspiciatis non odio aperiam, iusto
+                            voluptatem
+                            tempora voluptas doloremque quibusdam?
+       </p>
+       <p>
+        Recusandae consectetur, officiis tempore quidem voluptate tempora. Consectetur vero hic
+                            voluptas
+                            veritatis! Impedit consequatur aspernatur iste minima, odit ipsa esse eos facere consectetur
+                            blanditiis ipsum? Itaque asperiores tempore modi alias.
+       </p>
+      </div>
+     </article>
+     <aside>
+      <h3>
+       Artigos Relacionados
+      </h3>
+      <div class="sugestoes" id="related-articles">
+       <article>
+        <img alt="" src="../assets/img/k7.webp"/>
+        <h4>
+         Lorem ipsum dolor sit amet consectetur adipisicing elit.
+        </h4>
+       </article>
+       <article>
+        <img alt="" src="../assets/img/k7.webp"/>
+        <h4>
+         Lorem ipsum dolor sit amet consectetur adipisicing elit.
+        </h4>
+       </article>
+       <article>
+        <img alt="" src="../assets/img/k7.webp"/>
+        <h4>
+         Lorem ipsum dolor sit amet consectetur adipisicing elit.
+        </h4>
+       </article>
+      </div>
+     </aside>
+    </section>
+    <!--    TEMPLANTE 2 TEM FOCO E SERVE ESPECIALMENTE EM ARTIGOS GERAI-->
+    <section aria-hidden="false" class="" data-template="2">
+     <article class="container-article">
+      <!-- imge prinficipal-->
+      <figure class="container-media" id="article-cover">
+       <img alt="" src="../assets/img/k7.webp"/>
+      </figure>
+      <div class="container-header">
+       <h4 class="subtitle" id="article-subtitle">
+        O QUE EU ACREDITIOU
+       </h4>
+       <h1 class="title" data-content-field="title" id="article-title">
+        Como implementar meu primeiro software no mercado?
+       </h1>
+      </div>
+      <!--texto de Introdução ao artigo-->
+      <p class="text-introdutorio" id="article-introduction">
+       Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem, aut voluptatum eveniet
+                        delectus accusamus quaerat nobis cumque ratione facere veritatis ducimus laudantium, eius harum
+                        aliquam vero ad explicabo excepturi assumenda!
+      </p>
+      <!--
+                        Os pontos principais  no artigo que serao abordados.
+                        se clicados leva o progress do bar ate a area que inicia o o ponto clicado
+                     -->
+      <div class="questions-key" id="article-key-points">
+       <button aria-controls="topico-1" aria-label="Ir para o t&oacute;pico: Intendetifique seu ID" data-topic-target="topico-1" type="button">
+        Intendetifique seu ID
+       </button>
+       <button aria-controls="topico-2" aria-label="Ir para o t&oacute;pico: Defina seu publico alvo" data-topic-target="topico-2" type="button">
+        Defina seu publico alvo
+       </button>
+       <button aria-controls="topico-3" aria-label="Ir para o t&oacute;pico: Faz o acompanhamento" data-topic-target="topico-3" type="button">
+        Faz o acompanhamento
+       </button>
+      </div>
+      <!--container do corpo do artigo, tempo de leitura, autor e audio do artigo se disponivel(icone do spotify, permitindo o admin, tornar ele clicavel ou nao, caso exista)-->
+      <div class="container-info">
+       <div>
+        <i class="bi-book">
+        </i>
+        <span id="article-reading-time">
+         1 min
+        </span>
+       </div>
+       <div>
+        <i class="bi-book">
+        </i>
+        <span id="article-author">
+         write by Sleydex
+        </span>
+       </div>
+       <div>
+        <i class="bi-headphones">
+        </i>
+        <span id="article-audio">
+         Audio
+        </span>
+       </div>
+      </div>
+      <!--Corpo do artigio-->
+      <div class="body-article" data-content-field="bodyArticle">
+       <!--
+                            cada sessao agrupa um topico dentro no artigo.
+                            o h2 titulo do e default, apenas seus conteudo interior é mudado automaticamente segundo os topico insirdos  logo no icio a area pontos introdutorio.
+                            a div irma do h2, é quem vai receber o conteudo, p,img,figure, video, blockquote, etc couteudo com html... tduo isso sera insirido em seu interior. a ornaizacao estaa ao cargo do css que sera feito 100% preparado para a ordem padrao
+                        -->
+       <section class="topico" id="topico-1">
+        <h2 class="subtitle" data-content-field="subtitle">
+         Intendetifique seu ID
+        </h2>
+        <div>
+         <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Provident, nobis autem
+                                    exercitationem officia blanditiis dolore minus, cum quibusdam minima ex, eveniet
+                                    nisi quas mollitia? Odio quaerat explicabo delectus ipsum soluta.
+         </p>
+         <p>
+          Ullam labore amet debitis non. Quos amet earum quasi assumenda excepturi molestiae,
+                                    aspernatur ut dolores odit quod? Quis nam expedita laboriosam. Expedita dolore fugit
+                                    libero ipsam sint magnam autem quasi.
+         </p>
+         <p>
+          Nihil beatae facilis accusantium vero, voluptas rerum! Est repellendus quae,
+                                    molestias facere eum facilis ullam expedita odit deserunt, possimus doloribus velit,
+                                    harum eius necessitatibus ipsam fugiat inventore fuga beatae soluta.
+         </p>
+        </div>
+       </section>
+       <section class="topico" id="topico-2">
+        <h2 class="subtitle" data-content-field="subtitle">
+         Defina seu publico alvo
+        </h2>
+        <div>
+         <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Voluptatibus placeat
+                                    tempora recusandae est non! Esse, illum numquam, voluptatum odit saepe et facere
+                                    nemo tempore maxime impedit magni quae ipsam ullam.
+         </p>
+         <p>
+          Neque non saepe quae quod. Ea iste, eius, asperiores vitae ad cupiditate excepturi
+                                    suscipit adipisci cumque odio commodi natus iure vel dolores sunt aperiam dolorum
+                                    fuga ducimus necessitatibus eaque saepe.
+         </p>
+         <p>
+          Illo, magni consequatur, deserunt tempore voluptates beatae aut aliquam rerum
+                                    similique ea illum accusantium voluptas esse explicabo ipsum sapiente sed nesciunt,
+                                    nemo unde maiores veritatis voluptatum tenetur. Ea, quam cupiditate.
+         </p>
+        </div>
+       </section>
+       <section class="topico" id="topico-3">
+        <h2 class="subtitle" data-content-field="subtitle">
+         Faz o acompanhamento
+        </h2>
+        <div>
+         <p>
+          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Culpa quam similique quis
+                                    magnam distinctio sint voluptas, placeat ullam. Corporis ab animi iste? Odit sed,
+                                    magnam voluptatibus deserunt assumenda velit expedita?
+         </p>
+         <p>
+          Nobis dignissimos quos at vero culpa voluptatibus odio tenetur dolorem hic corrupti
+                                    molestias iusto qui ab ullam nostrum quisquam error, enim provident quia ipsum
+                                    maxime voluptatem rem? Aspernatur, impedit itaque.
+         </p>
+         <p>
+          Id reprehenderit sunt vitae perferendis, minima aliquid neque asperiores explicabo
+                                    tenetur consequatur delectus eum perspiciatis commodi minus ipsam architecto maxime.
+                                    Similique illo a sed, eius vero obcaecati repellendus. Quibusdam, delectus.
+         </p>
+        </div>
+       </section>
+       <!-- A SESSAO É RESPONVAEL PELA EXIBICAO DE COMENTARIOS, DE GENTE SELECIONDA DAS REDES SOCIAIS OU DE NOSSO PROPRIO BLOG. O CONTEUDO ESTA ORGANIZADO A "ROW' DEVE TER BOTOES QUE PERIMTE AVANCAR DE UM COMENTARIO PARA OUTRO-->
+       <section class="container-comentario" id="featured-comments">
+        <div class="comentario" id="comentario-1">
+         <!-- APRESETANCAO DE FORMA CORREPONDENTE AO TEMA E AOS SELECIONADOS-->
+         <h2>
+          Comentarios Destacados
+         </h2>
+         <p class="contentComentario" id="contentComntario">
+          Tr&ecirc;s jovens emprendedores Angolanos.
+                                    Desenvolvedores de sofware que compartilham do momento.
+                                    T&ecirc;m uma vis&atilde;o difirentes.
+         </p>
+         <button class="btn btn-action" type="button">
+          Ver coment&aacute;rio
+          <i class="bi-chevron-right">
+          </i>
+         </button>
+        </div>
+        <div class="comentario" data-content-field="comentario-1">
+         <img alt="" src="../assets/img/img1.jpg"/>
+         <!--foto de perfil do cara se disponivel-->
+         <div class="container-link">
+          <a class="link-profile" href="https://threads.com/sle.y.dex" target="_blank" rel="noopener noreferrer" id="link-profile">
+           <!--Nome do individou juntou ao link de sua rede social que comentou-->
+           <i class="bi-threads">
+           </i>
+           <span id="name">
+            DedaldinoSimao
+           </span>
+          </a>
+          <!-- Link para seu projeto, site, ou perfil relevante-->
+          <a aria-disabled="true" class="link-profile" data-content-field="link-profile" href="#" tabindex="-1">
+           <i class="bi-google-play">
+           </i>
+           <span data-content-field="name">
+            Ver in play store
+           </span>
+          </a>
+         </div>
+         <p class="contentComentario" data-content-field="contentComntario">
+          <!--SEU COMENTARIO -->
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio magni quibusdam
+                                    tempora nisi similique provident, officiis beatae voluptate at, quod autem
+                                    temporibus.
+         </p>
+        </div>
+        <div class="comentario" id="comentario-2">
+         <img alt="" src="../assets/img/img1.jpg"/>
+         <div class="container-link">
+          <a class="link-profile" data-content-field="link-profile" href="https://threads.com/sle.y.dex" target="_blank" rel="noopener noreferrer">
+           <i class="bi-threads">
+           </i>
+           <span data-content-field="name">
+            DedaldinoSimao
+           </span>
+          </a>
+          <a aria-disabled="true" class="link-profile" data-content-field="link-profile" href="#" tabindex="-1">
+           <i class="bi-google-play">
+           </i>
+           <span data-content-field="name">
+            Ver in play store
+           </span>
+          </a>
+         </div>
+         <p class="contentComentario" data-content-field="contentComntario">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio magni quibusdam
+                                    tempora nisi similique provident,
+                                    officiis beatae voluptate at, quod autem temporibus.
+         </p>
+        </div>
+        <div class="comentario" id="comentario-3">
+         <img alt="" src="../assets/img/img1.jpg"/>
+         <div class="container-link">
+          <a class="link-profile" data-content-field="link-profile" href="https://threads.com/sle.y.dex" target="_blank" rel="noopener noreferrer">
+           <i class="bi-threads">
+           </i>
+           <span data-content-field="name">
+            DedaldinoSimao
+           </span>
+          </a>
+          <a aria-disabled="true" class="link-profile" data-content-field="link-profile" href="#" tabindex="-1">
+           <i class="bi-google-play">
+           </i>
+           <span data-content-field="name">
+            Ver in play store
+           </span>
+          </a>
+         </div>
+         <p class="contentComentario" data-content-field="contentComntario">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio magni quibusdam
+                                    tempora nisi similique provident,
+                                    officiis beatae voluptate at, quod autem temporibus.
+         </p>
+        </div>
+       </section>
+      </div>
+     </article>
+     <aside>
+      <!-- EXIBE SEMPRE 1 ATE 3 ARTGIOS RELACIONADOS QUE PODEM CHAMAR A ATENCOA E SE HOUVER 3 ARTIGOS NOVOS-->
+      <h3>
+       Artigos Relacionados
+      </h3>
+      <div class="sugestoes" data-content-field="sugestoes">
+       <!--IMAGE DE CAPA DO ARTIGO, TITULO E LINK DE ACAO QUE LEVARA AO ARTIGO-->
+       <article>
+        <img alt="" src="../assets/img/k7.webp"/>
+        <div>
+         <h4>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit.
+         </h4>
+         <a aria-label="Abrir artigo relacionado" data-open-article="" data-related-article="article-design-01" href="#article-design-01">
+          <span>
+           Ler artigo
+          </span>
+          <i class="bi-arrow-right">
+          </i>
+         </a>
+        </div>
+       </article>
+       <article>
+        <img alt="" src="../assets/img/k7.webp"/>
+        <div>
+         <h4>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit.
+         </h4>
+         <a aria-label="Abrir artigo relacionado" data-open-article="" data-related-article="article-development-01" href="#article-development-01">
+          <span>
+           Ler artigo
+          </span>
+          <i class="bi-arrow-right">
+          </i>
+         </a>
+        </div>
+       </article>
+       <article>
+        <img alt="" src="../assets/img/k7.webp"/>
+        <div>
+         <h4>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit.
+         </h4>
+         <a aria-label="Abrir artigo relacionado" data-open-article="" data-related-article="article-stories-01" href="#article-stories-01">
+          <span>
+           Ler artigo
+          </span>
+          <i class="bi-arrow-right">
+          </i>
+         </a>
+        </div>
+       </article>
+      </div>
+     </aside>
+    </section>
+    <!--
+                TEMPLANTE 3 TEM FOCO EM CONTEUDOS INFORMATIVOS, DIDATICOS, PERIMTINDO CODIGO ETC
+            -->
+    <section aria-hidden="true" class="is-hidden article-learning-template" data-template="3">
+     <article class="container-article">
+      <figure class="container-media" id="learning-cover">
+       <img alt="" src="../assets/img/k7.webp"/>
+      </figure>
+      <header class="container-header">
+       <p class="subtitle">GUIA PRÁTICO</p>
+       <h1 class="title" id="learning-title">Como estruturar uma ideia e transformá-la num projeto</h1>
+      </header>
+      <p class="text-introdutorio" id="learning-introduction">Um guia demonstrativo para organizar conceitos, definir etapas e acompanhar a execução de um projeto.</p>
+      <div class="container-info" aria-label="Informações do artigo">
+       <div><i class="bi-clock" aria-hidden="true"></i><span id="learning-reading-time">5 min de leitura</span></div>
+       <div><i class="bi-person" aria-hidden="true"></i><span id="learning-author">Sleydex</span></div>
+       <div><i class="bi-journal-text" aria-hidden="true"></i><span>Guia</span></div>
+      </div>
+      <nav class="learning-toc" aria-label="Neste artigo">
+       <h2>Neste artigo</h2>
+       <a href="#learning-topic-1">01. Definir o problema</a>
+       <a href="#learning-topic-2">02. Organizar a solução</a>
+       <a href="#learning-topic-3">03. Validar e melhorar</a>
+      </nav>
+      <div class="body-article learning-body">
+       <section class="topico" id="learning-topic-1">
+        <h2 class="subtitle">01. Definir o problema</h2>
+        <p>Antes de escolher ferramentas ou começar a programar, descreva o problema que pretende resolver. Identifique quem enfrenta esse problema, em que contexto ele aparece e qual resultado seria realmente útil.</p>
+        <p>Uma definição clara evita desenvolver funcionalidades que parecem interessantes, mas não respondem à necessidade principal.</p>
+       </section>
+       <section class="topico" id="learning-topic-2">
+        <h2 class="subtitle">02. Organizar a solução</h2>
+        <p>Divida a solução em partes menores. Registe os requisitos, desenhe o fluxo principal e estabeleça uma ordem de implementação. Comece pelo percurso essencial antes de acrescentar funcionalidades secundárias.</p>
+        <pre><code>// Exemplo de decomposição
+const projeto = {
+  problema: "Necessidade identificada",
+  requisitos: ["Ação principal", "Resultado esperado"],
+  etapa: "Protótipo"
+};</code></pre>
+       </section>
+       <section class="topico" id="learning-topic-3">
+        <h2 class="subtitle">03. Validar e melhorar</h2>
+        <p>Teste a solução com cenários reais, observe os resultados e corrija os pontos frágeis. A validação deve acontecer durante o desenvolvimento, não apenas no final.</p>
+        <p>Este conteúdo é demonstrativo. No futuro, cada artigo poderá fornecer os seus próprios tópicos, exemplos e blocos de código.</p>
+       </section>
+      </div>
+     </article>
+    </section>
+   </section>
+  </main>
+    <footer class="feedbacks-footer" id="site-footer">
+      <a class="feedbacks-footer-brand" href="./inicio.html">Sleydex<span aria-hidden="true">.</span></a>
+      <p>Ideias em movimento. Projetos em construção.</p>
+      <nav aria-label="Navegação do rodapé">
+        <a href="./inicio.html">Início</a>
+        <a href="./projectos.html">Projetos</a>
+        <a href="./sobreMe.html">Sobre mim</a>
+        <a href="./feedbacks.html">Feedbacks</a>
+        <a href="./speaking.html">Contacto</a>
+      </nav>
+      <small>© <span data-admin-field="copyright-year">2026</span> Sleydex. Todos os direitos reservados.</small>
+    </footer>
+  </footer>
+ </body>
+</html>

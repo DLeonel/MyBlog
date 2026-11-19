@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "bootstrap-icons": "^1.13.2",
+    "sass": "^1.108.1",
+    "swup": "^4.10.0"
+  }
+}

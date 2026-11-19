@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Entra em contacto comSleydex por email, WhatsApp, Facebook ou Instagram. Partilha uma ideia, uma pergunta ou uma proposta de colaboração.">
+    <link rel="shortcut icon" href="../assets/icon/life.png" type="image/x-icon">
+    <link rel="stylesheet" href="../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../styles/base/index.css">
+    <link rel="stylesheet" href="../styles/pages/global.module.css">
+    <link rel="stylesheet" href="../styles/pages/speaking.module.css">
+    <script type="module" src="../javascript/actions/index.js"></script>
+    <title>Fale comigo |Sleydex</title>
+</head>
+<body class="contact-page"><img src="../assets/img/header.png" alt="" class="bg-header">
+    <header class="site-header" id="site-header">
+        <a class="container-logotipo" href="./inicio.html" aria-label="Sleydex — página inicial">Sleydex<span aria-hidden="true">.</span></a>
+        <div class="header-actions" id="header-actions">
+            <button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema" aria-pressed="false">
+                <i class="bi bi-brightness-high" aria-hidden="true" id="theme-icon"></i>
+            </button>
+            <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="site-menu" aria-expanded="false">
+                <span aria-hidden="true">|</span><span aria-hidden="true">|</span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="site-menu is-hidden" id="site-menu" data-menu-container aria-label="Navegação principal"></nav>
+
+    <main class="contact-main" id="main-content">
+        <section class="contact-hero" aria-labelledby="contact-title">
+            <div class="contact-hero-copy">
+                <p class="contact-eyebrow"><span aria-hidden="true"></span> Conversas · Ideias · Colaborações</p>
+                <h1 id="contact-title" data-admin-field="contact.headline">Toda boa conversa começa com um <em>olá.</em></h1>
+                <p class="contact-introduction" data-admin-field="contact.introduction">
+                    Tens uma pergunta, uma ideia, uma proposta ou simplesmente queres conversar? Escolhe o canal que preferes. Será um prazer conhecer o que tens em mente.
+                </p>
+                <a class="contact-text-link" href="#contact-options">Escolher como entrar em contacto <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+            </div>
+            <aside class="contact-hero-note" aria-label="Nota sobre contacto">
+                <span class="contact-note-icon" aria-hidden="true"><i class="bi bi-chat-heart"></i></span>
+                <p>Estou aberto a conversas sobre tecnologia, design, escrita, projetos e novas possibilidades.</p>
+                <span class="contact-note-caption">VAMOS COMEÇAR POR UMA IDEIA</span>
+            </aside>
+        </section>
+
+        <section class="contact-workspace" id="contact-options" aria-labelledby="contact-options-title">
+            <div class="contact-section-heading">
+                <p class="contact-eyebrow">Escolhe o teu canal</p>
+                <h2 id="contact-options-title">Como preferes falar comigo?</h2>
+                <p>O email está disponível através do formulário. Também podes escolher uma das minhas redes ou contactar-me pelo WhatsApp.</p>
+            </div>
+
+            <div class="contact-layout">
+                <nav class="contact-channel-list" aria-label="Canais de contacto" role="tablist" aria-orientation="vertical">
+                    <button class="contact-channel is-active" id="contact-tab-email" type="button" role="tab" aria-selected="true" aria-controls="contact-panel-email" data-contact-tab="email">
+                        <span class="contact-channel-icon"><i class="bi bi-envelope" aria-hidden="true"></i></span>
+                        <span class="contact-channel-copy"><strong>Email</strong><small>Envia uma mensagem</small></span>
+                        <i class="bi bi-arrow-up-right contact-channel-arrow" aria-hidden="true"></i>
+                    </button>
+                    <button class="contact-channel" id="contact-tab-whatsapp" type="button" role="tab" aria-selected="false" aria-controls="contact-panel-whatsapp" data-contact-tab="whatsapp" tabindex="-1">
+                        <span class="contact-channel-icon"><i class="bi bi-whatsapp" aria-hidden="true"></i></span>
+                        <span class="contact-channel-copy"><strong>WhatsApp</strong><small>Conversa direta</small></span>
+                        <i class="bi bi-arrow-up-right contact-channel-arrow" aria-hidden="true"></i>
+                    </button>
+                    <button class="contact-channel" id="contact-tab-facebook" type="button" role="tab" aria-selected="false" aria-controls="contact-panel-facebook" data-contact-tab="facebook" tabindex="-1">
+                        <span class="contact-channel-icon"><i class="bi bi-facebook" aria-hidden="true"></i></span>
+                        <span class="contact-channel-copy"><strong>Facebook</strong><small>Encontra-me na rede</small></span>
+                        <i class="bi bi-arrow-up-right contact-channel-arrow" aria-hidden="true"></i>
+                    </button>
+                    <button class="contact-channel" id="contact-tab-instagram" type="button" role="tab" aria-selected="false" aria-controls="contact-panel-instagram" data-contact-tab="instagram" tabindex="-1">
+                        <span class="contact-channel-icon"><i class="bi bi-instagram" aria-hidden="true"></i></span>
+                        <span class="contact-channel-copy"><strong>Instagram</strong><small>Mensagem ou interação</small></span>
+                        <i class="bi bi-arrow-up-right contact-channel-arrow" aria-hidden="true"></i>
+                    </button>
+                </nav>
+
+                <div class="contact-panels">
+                    <section class="contact-panel is-active" id="contact-panel-email" role="tabpanel" aria-labelledby="contact-tab-email" data-contact-panel="email">
+                        <div class="contact-panel-heading">
+                            <span class="contact-panel-kicker"><i class="bi-envelope"></i> E-mail</span>
+                            <h3>Escreve-me uma mensagem.</h3>
+                            <p>Preenche os campos abaixo com os detalhes da tua mensagem. Quanto mais contexto partilhares, melhor poderei compreender o teu contacto.</p>
+                        </div>
+                        <form class="contact-form" id="contact-email-form" data-contact-form data-contact-email="">
+                            <div class="contact-form-row">
+                                <label class="contact-field" for="contact-name">
+                                    <span>O teu nome</span>
+                                    <input type="text" id="contact-name" name="name" autocomplete="name" placeholder="Como te chamas?" required maxlength="100">
+                                </label>
+                                <label class="contact-field" for="contact-sender-email">
+                                    <span>O teu email</span>
+                                    <input type="email" id="contact-sender-email" name="email" autocomplete="email" placeholder="nome@exemplo.com" required maxlength="254">
+                                </label>
+                            </div>
+                            <label class="contact-field" for="contact-subject">
+                                <span>Assunto</span>
+                                <input type="text" id="contact-subject" name="subject" placeholder="Sobre o que gostarias de falar?" required maxlength="160">
+                            </label>
+                            <label class="contact-field" for="contact-message">
+                                <span>A tua mensagem</span>
+                                <textarea id="contact-message" name="message" rows="6" placeholder="Escreve aqui a tua mensagem..." required maxlength="5000"></textarea>
+                                <small class="contact-field-hint">Até 5 000 caracteres.</small>
+                            </label>
+                            <div class="contact-form-footer">
+                                <p class="contact-form-privacy"><i class="bi bi-shield-check" aria-hidden="true"></i> Os teus dados serão utilizados apenas para responder a esta mensagem.</p>
+                                <button class="contact-submit" type="submit">Preparar mensagem <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+                            </div>
+                            <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite"></p>
+                        </form>
+                    </section>
+
+<!-- WHATSAPP -->
+<section class="contact-panel social-panel" id="contact-panel-whatsapp" role="tabpanel"
+     aria-labelledby="contact-tab-whatsapp" data-contact-panel="whatsapp" data-social="whatsapp" hidden>
+    <article class="social-contact-card">
+
+        <figure class="social-card-cover">
+            <img src="../assets/img/social/whatsapp-cover.jpg" alt="">
+            <span class="social-platform-badge">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                WhatsApp
+            </span>
+        </figure>
+
+        <div class="social-card-content">
+
+            <div class="social-profile">
+                <i class="bi bi-whatsapp social-profile-icon" aria-hidden="true"></i>
+
+                <div class="social-profile-identity">
+                    <h3>
+                        Sleydex
+                        <i class="bi bi-check-circle-fill" aria-label="Perfil verificado"></i>
+                    </h3>
+                    <span>@sleydex</span>
+                </div>
+            </div>
+
+            <p class="social-card-description">
+                Tens uma ideia, uma dúvida ou uma proposta?
+                Vamos conversar diretamente pelo WhatsApp.
+            </p>
+
+            <a class="social-card-action" href="https://wa.me/message/INUOHG2HK3SMO1" target="_blank" rel="noopener noreferrer" data-contact-link="whatsapp">
+                Contactar
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+            <p class="social-card-hint" data-contact-hint="whatsapp">
+                Disponibilidade em breve.
+            </p>
+
+        </div>
+    </article>
+</section>
+
+
+<!-- FACEBOOK -->
+<section class="contact-panel social-panel" id="contact-panel-facebook" role="tabpanel"
+     aria-labelledby="contact-tab-facebook" data-contact-panel="facebook" data-social="facebook" hidden>
+    <article class="social-contact-card">
+
+        <figure class="social-card-cover">
+            <img src="../assets/img/social/facebook-cover.jpg" alt="">
+            <span class="social-platform-badge">
+                <i class="bi bi-facebook" aria-hidden="true"></i>
+                Facebook
+            </span>
+        </figure>
+
+        <div class="social-card-content">
+
+            <div class="social-profile">
+                <i class="bi bi-facebook social-profile-icon" aria-hidden="true"></i>
+
+                <div class="social-profile-identity">
+                    <h3>
+                        Sleydex
+                        <i class="bi bi-check-circle-fill" aria-label="Perfil verificado"></i>
+                    </h3>
+                    <span>@sleydex</span>
+                </div>
+            </div>
+
+            <p class="social-card-description">
+                Acompanha as minhas publicações, descobre novidades
+                e participa nas conversas da comunidade.
+            </p>
+
+            <a class="social-card-action" href="https://facebook.com/sleydex.slx" target="_blank" rel="noopener noreferrer" data-contact-link="facebook">
+                Visitar perfil
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+            <p class="social-card-hint" data-contact-hint="facebook">
+                Disponibilidade em breve.
+            </p>
+
+        </div>
+    </article>
+</section>
+
+
+<!-- INSTAGRAM -->
+<section class="contact-panel social-panel" id="contact-panel-instagram" role="tabpanel"
+     aria-labelledby="contact-tab-instagram" data-contact-panel="instagram" data-social="instagram" hidden>
+    <article class="social-contact-card">
+
+        <figure class="social-card-cover">
+            <img src="../assets/img/social/instagram-cover.jpg" alt="">
+            <span class="social-platform-badge">
+                <i class="bi bi-instagram" aria-hidden="true"></i>
+                Instagram
+            </span>
+        </figure>
+
+        <div class="social-card-content">
+
+            <div class="social-profile">
+                <i class="bi bi-instagram social-profile-icon" aria-hidden="true"></i>
+
+                <div class="social-profile-identity">
+                    <h3>
+                        Sleydex
+                        <i class="bi bi-check-circle-fill" aria-label="Perfil verificado"></i>
+                    </h3>
+                    <span>@sleydex</span>
+                </div>
+            </div>
+
+            <p class="social-card-description">
+                Explora os bastidores, acompanha os projetos
+                e descobre um pouco mais do universo Sleydex.
+            </p>
+
+            <a class="social-card-action" href="https://instagram.com/sle.y.dex" target="_blank" rel="noopener noreferrer" data-contact-link="instagram">
+                Visitar Instagram
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+            <p class="social-card-hint" data-contact-hint="instagram">
+                Disponibilidade em breve.
+            </p>
+
+        </div>
+    </article>
+</section>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-bottom-note" aria-labelledby="contact-bottom-title">
+            <div>
+                <p class="contact-eyebrow">Não sabes por onde começar?</p>
+                <h2 id="contact-bottom-title">Não precisas de ter tudo definido para escrever.</h2>
+                <p>Uma dúvida, uma ideia ainda incompleta ou uma simples apresentação são motivos suficientes para iniciar uma conversa.</p>
+            </div>
+            <a href="./projectos.html" class="contact-bottom-link">Explorar os meus projetos <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </section>
+    </main>
+
+    <footer class="feedbacks-footer" id="site-footer">
+        <a class="feedbacks-footer-brand" href="./inicio.html">Sleydex<span aria-hidden="true">.</span></a>
+        <p>Ideias em movimento. Projetos em construção.</p>
+        <nav aria-label="Navegação do rodapé">
+            <a href="./inicio.html">Início</a>
+            <a href="./artigos.html">Artigos</a>
+            <a href="./projectos.html">Projetos</a>
+            <a href="./sobreMe.html">Sobre mim</a>
+            <a href="./feedbacks.html">Contacto</a>
+        </nav>
+        <small>© <span data-admin-field="copyright-year">2026</span>Sleydex. Todos os direitos reservados.</small>
+    </footer>
+</body>
+</html>

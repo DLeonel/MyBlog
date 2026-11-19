@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="Gestão de sessões, permissões, pedidos de eliminação de conta, privacidade, incidentes e auditoria.">
+    <title>Segurança e privacidade | Administração SLEYDEX</title>
+    <link href="../../styles/pages/admin/index.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <script src="../../javascript/admin/index.js" type="module" defer></script>
+</head>
+<body class="admin-page admin-security" data-admin-shell="true" data-admin-page="security">
+    <!--
+        PÁGINA: SEGURANÇA E PRIVACIDADE
+        OBJETIVO: Gestão de sessões, permissões, pedidos de eliminação de conta, privacidade, incidentes e auditoria.
+
+        ESCOPO DESTA ENTREGA: HTML estrutural e semântico. Não existe aqui lógica
+        de aplicação, CSS, JavaScript, autenticação, ligação à API ou persistência.
+        Os elementos data-* identificam contratos futuros de integração; não
+        significam que a respetiva funcionalidade já esteja operacional.
+
+        CONVENÇÕES:
+        - IDs identificam regiões únicas, alvos de evento ou destinos de dados.
+        - data-action identifica a intenção de um comando futuro.
+        - data-*-collection identifica conjuntos repetíveis vindos de uma fonte.
+        - data-*-field identifica valores que a aplicação poderá preencher/editar.
+        - data-*-filter identifica critérios de filtragem.
+        - aria-* fornece nomes, relações, estados e mensagens acessíveis.
+        - Os estados iniciais são informativos e não representam dados reais.
+
+        SEGURANÇA E DADOS: valores pessoais, mensagens, eventos e métricas devem
+        ser obtidos por serviços autorizados. A autorização deve ser validada no
+        servidor; esconder um botão ou um link não constitui controlo de acesso.
+    -->
+
+    <a class="skip-link" href="#main-content">Saltar para o conteúdo principal</a>
+    <!-- Cabeçalho comum a todos os módulos administrativos. -->
+    <header id="admin-header" class="admin-header" role="banner">
+        <div class="admin-brand" aria-label="Identidade da administração SLEYDEX">
+            <a id="admin-brand-link" class="admin-brand-link" href="admin.html" aria-label="SLEYDEX — painel geral">
+                <span class="admin-brand-name">SLEYDEX</span>
+                <span class="admin-brand-context">Administração</span>
+            </a>
+            <button type="button" class="admin-brand-theme" id="theme-toggle">
+            </button>
+        </div>
+        <div class="admin-header-context">
+            <p class="admin-environment-label">Área reservada</p>
+            <p id="admin-current-section" class="admin-current-section">Segurança e privacidade</p>
+        </div>
+        <div id="admin-header-actions" class="admin-header-actions" role="group" aria-label="Ações globais">
+            <a id="admin-view-site" class="admin-header-link" href="../inicio.html" target="_blank" rel="noopener noreferrer">Ver site público</a>
+            <button id="admin-logout" class="admin-button admin-button-secondary" type="button" data-action="logout">Terminar sessão</button>
+        </div>
+    </header>
+    <div id="admin-layout" class="admin-layout">
+        <aside id="admin-sidebar" class="admin-sidebar" aria-label="Navegação administrativa">
+            <nav id="admin-navigation" class="admin-navigation" aria-label="Módulos administrativos">
+                <p class="admin-navigation-heading">Gestão do site</p>
+                <ul class="admin-navigation-list">
+                    <li><a class="admin-navigation-link" href="admin.html">Visão geral</a></li>
+                    <li><a class="admin-navigation-link" href="articles.html">Artigos e conteúdos</a></li>
+                    <li><a class="admin-navigation-link" href="config.html">Configurações</a></li>
+                    <li><a class="admin-navigation-link " href="actividades.html" >Atividades</a></li>
+                    <li><a class="admin-navigation-link is-current" href="seguranca.html" aria-current="page">Segurança</a></li>
+                    <li><a class="admin-navigation-link " href="Vendas.html" >Marketing e vendas</a></li>
+                </ul>
+                <p class="admin-navigation-heading">Atalhos públicos</p>
+                <ul class="admin-navigation-list">
+                    <li><a href="../inicio.html" target="_blank" rel="noopener noreferrer">Página inicial</a></li>
+                    <li><a href="../artigos.html" target="_blank" rel="noopener noreferrer">Artigos</a></li>
+                    <li><a href="../feedbacks.html" target="_blank" rel="noopener noreferrer">Feedbacks</a></li>
+                    <li><a href="../speaking.html" target="_blank" rel="noopener noreferrer">Fale comigo</a></li>
+                </ul>
+            </nav>
+            <section id="admin-account-summary" class="admin-account-summary" aria-labelledby="admin-account-heading">
+                <h2 id="admin-account-heading">Sessão administrativa</h2>
+                <p id="admin-account-name">Nome do administrador</p>
+                <p id="admin-account-role">Perfil de acesso</p>
+                <p id="admin-session-status" role="status" aria-live="polite">Estado da sessão por confirmar.</p>
+            </section>
+        </aside>
+        <main id="main-content" class="admin-main" tabindex="-1">
+            <nav id="admin-breadcrumbs" class="admin-breadcrumbs" aria-label="Localização">
+                <ol><li><a href="admin.html">Administração</a></li><li aria-current="page">Segurança</li></ol>
+            </nav>
+
+            <!-- Cabeçalho e estado global de segurança. -->
+            <header id="security-heading" class="admin-page-heading">
+                <div><p class="admin-eyebrow">Proteção, privacidade e controlo de acesso</p><h1 id="security-title">Segurança e privacidade</h1><p id="security-introduction">Acompanha sessões administrativas, pedidos de titulares, permissões, incidentes e registos de auditoria.</p></div>
+                <div class="admin-page-heading-actions" role="group" aria-label="Ações de segurança"><button id="security-refresh" type="button" data-action="refresh-security">Atualizar estado</button><button id="security-export-audit" type="button" data-action="prepare-audit-export">Preparar relatório de auditoria</button></div>
+            </header>
+            <section id="security-feedback-region" class="admin-feedback-region" aria-label="Estado de segurança" aria-live="polite" aria-atomic="true"><p id="security-feedback">O estado de segurança aguarda verificação dos serviços.</p><p id="security-last-checked">Última verificação: ainda não disponível.</p></section>
+
+            <!-- Resumo sem presumir que as verificações já foram executadas. -->
+            <section id="security-overview-section" class="admin-section" aria-labelledby="security-overview-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">Visão geral</p><h2 id="security-overview-title">Indicadores de proteção</h2></div><p class="admin-section-description">Os valores devem ser calculados a partir dos registos de segurança e não de contadores locais do navegador.</p></header>
+                <div id="security-overview-grid" class="admin-summary-grid" data-security-widget="overview">
+                    <article id="security-open-incidents-card" class="admin-kpi-card"><h3>Incidentes em aberto</h3><output id="security-open-incidents" data-security-field="overview.open-incidents">—</output></article>
+                    <article id="security-active-sessions-card" class="admin-kpi-card"><h3>Sessões administrativas ativas</h3><output id="security-active-sessions" data-security-field="overview.active-sessions">—</output></article>
+                    <article id="security-failed-logins-card" class="admin-kpi-card"><h3>Tentativas falhadas</h3><output id="security-failed-logins" data-security-field="overview.failed-logins">—</output></article>
+                    <article id="security-privacy-requests-card" class="admin-kpi-card"><h3>Pedidos de privacidade pendentes</h3><output id="security-privacy-requests" data-security-field="overview.privacy-requests">—</output></article>
+                </div>
+            </section>
+
+            <!-- Pedidos de eliminação e outros pedidos do titular: fluxo auditável e irreversível apenas após validação. -->
+            <section id="privacy-requests-section" class="admin-section" aria-labelledby="privacy-requests-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">Direitos e privacidade</p><h2 id="privacy-requests-title">Pedidos de titulares de conta</h2></div><p class="admin-section-description">Inclui pedidos de eliminação de conta, acesso, correção e exportação. Cada pedido exige validação de identidade e análise de obrigações de retenção antes de qualquer execução.</p></header>
+                <nav id="privacy-request-tabs" class="admin-tabs" aria-label="Filtrar pedidos de privacidade"><button type="button" data-privacy-request-type="all" aria-pressed="true">Todos</button><button type="button" data-privacy-request-type="deletion" aria-pressed="false">Eliminação de conta</button><button type="button" data-privacy-request-type="access" aria-pressed="false">Acesso aos dados</button><button type="button" data-privacy-request-type="correction" aria-pressed="false">Correção</button><button type="button" data-privacy-request-type="export" aria-pressed="false">Exportação</button></nav>
+                <form id="privacy-request-filter-form" action="seguranca.html" method="get">
+                    <div class="admin-field"><label for="privacy-request-status">Estado do pedido</label><select id="privacy-request-status" name="request_status" data-privacy-filter="status"><option value="all">Todos</option><option value="new">Novo</option><option value="verification">A verificar identidade</option><option value="under-review">Em análise</option><option value="approved">Aprovado</option><option value="rejected">Recusado</option><option value="processing">Em execução</option><option value="completed">Concluído</option><option value="on-hold">Suspenso</option></select></div>
+                    <div class="admin-field"><label for="privacy-request-date-from">Recebido desde</label><input id="privacy-request-date-from" type="date" name="from" data-privacy-filter="from"></div>
+                    <div class="admin-field"><label for="privacy-request-date-to">Recebido até</label><input id="privacy-request-date-to" type="date" name="to" data-privacy-filter="to"></div>
+                    <button type="submit" data-action="filter-privacy-requests">Filtrar pedidos</button>
+                </form>
+                <div id="privacy-requests-table-region" class="admin-table-wrapper" role="region" aria-label="Pedidos de privacidade" tabindex="0">
+                    <table id="privacy-requests-table" class="admin-table"><caption>Pedidos de titulares de conta e dados</caption><thead><tr><th scope="col">Referência</th><th scope="col">Tipo</th><th scope="col">Conta</th><th scope="col">Recebido</th><th scope="col">Verificação</th><th scope="col">Estado</th><th scope="col">Ações</th></tr></thead><tbody id="privacy-requests-body" data-privacy-collection="requests"><tr id="privacy-requests-empty"><td colspan="7">Não existem pedidos carregados.</td></tr></tbody></table>
+                </div>
+                <article id="privacy-request-detail" class="admin-panel" hidden aria-labelledby="privacy-request-detail-title">
+                    <header><p class="admin-eyebrow">Dossiê do pedido</p><h3 id="privacy-request-detail-title">Detalhe do pedido selecionado</h3></header>
+                    <dl id="privacy-request-metadata" class="admin-definition-list"><div><dt>Referência</dt><dd id="privacy-request-reference" data-privacy-field="reference">—</dd></div><div><dt>Conta</dt><dd id="privacy-request-account" data-privacy-field="account">—</dd></div><div><dt>Tipo</dt><dd id="privacy-request-type-value" data-privacy-field="type">—</dd></div><div><dt>Data do pedido</dt><dd id="privacy-request-created-at" data-privacy-field="created-at">—</dd></div><div><dt>Identidade confirmada</dt><dd id="privacy-request-identity-status" data-privacy-field="identity-status">Por verificar</dd></div></dl>
+                    <p id="privacy-request-description" data-privacy-field="description">Descrição do pedido.</p>
+                    <div id="privacy-request-verification-checklist" aria-labelledby="privacy-verification-title"><h4 id="privacy-verification-title">Lista de verificação</h4><ul><li>Confirmar que o pedido foi iniciado pelo titular ou representante autorizado.</li><li>Validar a identidade por procedimento seguro fora desta página estática.</li><li>Verificar retenção legal, obrigações pendentes e dependências de dados.</li><li>Registar fundamento, decisão, responsável e datas de cada etapa.</li></ul></div>
+                    <div role="group" aria-label="Ações sobre o pedido selecionado"><button type="button" data-action="begin-identity-verification">Iniciar verificação</button><button type="button" data-action="place-privacy-request-on-hold">Suspender pedido</button><button type="button" data-action="approve-privacy-request">Aprovar após análise</button><button type="button" data-action="reject-privacy-request">Recusar com fundamento</button></div>
+                </article>
+            </section>
+
+            <!-- A execução da eliminação exige confirmação explícita e registo de auditoria no backend. -->
+            <section id="account-deletion-workflow-section" class="admin-section" aria-labelledby="account-deletion-workflow-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">Operação sensível</p><h2 id="account-deletion-workflow-title">Fluxo de eliminação de conta</h2></div><p class="admin-section-description">Esta estrutura não elimina contas. A futura operação deverá validar autorização no servidor, identidade, período de retenção, dependências e possibilidade de recuperação.</p></header>
+                <form id="account-deletion-review-form" action="seguranca.html" method="post">
+                    <input type="hidden" id="deletion-request-id" name="request_id" data-deletion-field="request-id">
+                    <div class="admin-field"><label for="deletion-decision">Decisão</label><select id="deletion-decision" name="decision" required><option value="">Seleciona uma decisão</option><option value="approve">Autorizar para processamento</option><option value="hold">Suspender para análise</option><option value="reject">Recusar</option></select></div>
+                    <div class="admin-field"><label for="deletion-reason">Fundamento e observações</label><textarea id="deletion-reason" name="reason" rows="5" maxlength="5000" required></textarea></div>
+                    <div class="admin-field"><label for="deletion-identity-checked"><input id="deletion-identity-checked" name="identity_checked" type="checkbox" value="yes" required> Confirmo que a identidade do titular foi verificada através do procedimento aprovado.</label></div>
+                    <div class="admin-field"><label for="deletion-retention-checked"><input id="deletion-retention-checked" name="retention_checked" type="checkbox" value="yes" required> Confirmo que as obrigações de retenção e as dependências foram analisadas.</label></div>
+                    <div class="admin-field"><label for="deletion-final-reference">Escrever a referência do pedido para confirmar</label><input id="deletion-final-reference" name="confirmation_reference" type="text" autocomplete="off" required data-deletion-confirmation></div>
+                    <button type="submit" data-action="submit-deletion-review">Registar decisão para revisão</button>
+                </form>
+            </section>
+
+            <!-- Contas administrativas, funções e permissões. A autorização real pertence ao servidor. -->
+            <section id="admin-users-section" class="admin-section" aria-labelledby="admin-users-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">Identidades internas</p><h2 id="admin-users-title">Utilizadores administrativos</h2></div><p class="admin-section-description">Aplicar princípio do menor privilégio, contas individuais e revisão periódica de acessos.</p></header>
+                <div class="admin-toolbar" role="group" aria-label="Ações de utilizadores administrativos"><button type="button" data-action="open-admin-user-create">Adicionar administrador</button><button type="button" data-action="review-admin-permissions">Rever permissões</button></div>
+                <div id="admin-users-table-region" class="admin-table-wrapper" role="region" aria-label="Lista de administradores" tabindex="0"><table id="admin-users-table" class="admin-table"><caption>Contas com acesso à administração</caption><thead><tr><th scope="col">Utilizador</th><th scope="col">Email</th><th scope="col">Função</th><th scope="col">Estado</th><th scope="col">Último acesso</th><th scope="col">Ações</th></tr></thead><tbody id="admin-users-body" data-security-collection="admin-users"><tr id="admin-users-empty"><td colspan="6">Nenhuma conta administrativa carregada.</td></tr></tbody></table></div>
+                <form id="admin-user-form" action="seguranca.html" method="post" hidden>
+                    <h3 id="admin-user-form-title">Criar ou editar utilizador administrativo</h3>
+                    <input type="hidden" id="admin-user-id" name="user_id" data-admin-user-field="id">
+                    <div class="admin-field"><label for="admin-user-name">Nome</label><input id="admin-user-name" name="name" type="text" required maxlength="120" autocomplete="name"></div>
+                    <div class="admin-field"><label for="admin-user-email">Email institucional</label><input id="admin-user-email" name="email" type="email" required autocomplete="email"></div>
+                    <div class="admin-field"><label for="admin-user-role">Função</label><select id="admin-user-role" name="role" required><option value="editor">Editor</option><option value="moderator">Moderador</option><option value="analyst">Analista</option><option value="administrator">Administrador</option></select></div>
+                    <fieldset><legend>Permissões específicas</legend><label><input type="checkbox" name="permissions[]" value="content.manage"> Gerir conteúdos</label><label><input type="checkbox" name="permissions[]" value="comments.moderate"> Moderar comentários</label><label><input type="checkbox" name="permissions[]" value="messages.reply"> Responder a mensagens</label><label><input type="checkbox" name="permissions[]" value="analytics.read"> Consultar métricas</label><label><input type="checkbox" name="permissions[]" value="settings.manage"> Gerir configurações</label><label><input type="checkbox" name="permissions[]" value="security.manage"> Gerir segurança</label></fieldset>
+                    <button type="submit" data-action="save-admin-user">Guardar utilizador</button><button type="button" data-action="close-admin-user-form">Fechar formulário</button>
+                </form>
+            </section>
+
+            <!-- Sessões e autenticação: revogação deve acontecer no servidor e invalidar credenciais. -->
+            <section id="security-sessions-section" class="admin-section" aria-labelledby="security-sessions-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">Autenticação</p><h2 id="security-sessions-title">Sessões ativas</h2></div></header>
+                <div id="security-sessions-table-region" class="admin-table-wrapper" role="region" aria-label="Sessões administrativas ativas" tabindex="0"><table id="security-sessions-table" class="admin-table"><caption>Sessões em utilização</caption><thead><tr><th scope="col">Conta</th><th scope="col">Dispositivo</th><th scope="col">Localização aproximada</th><th scope="col">Início</th><th scope="col">Última atividade</th><th scope="col">Ações</th></tr></thead><tbody id="security-sessions-body" data-security-collection="sessions"><tr id="security-sessions-empty"><td colspan="6">Não existem sessões carregadas.</td></tr></tbody></table></div>
+                <div role="group" aria-label="Ações globais de sessão"><button type="button" data-action="revoke-other-admin-sessions">Solicitar encerramento das outras sessões</button></div>
+            </section>
+
+            <!-- Política de autenticação e recuperação. A execução depende do fornecedor de identidade. -->
+            <section id="authentication-policy-section" class="admin-section" aria-labelledby="authentication-policy-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">Políticas de acesso</p><h2 id="authentication-policy-title">Regras de autenticação</h2></div><p class="admin-section-description">As opções abaixo são requisitos a configurar no serviço de identidade, não proteção implementada pelo HTML.</p></header>
+                <form id="authentication-policy-form" action="seguranca.html" method="post">
+                    <fieldset><legend>Requisitos de sessão</legend><div class="admin-field"><label for="security-session-duration">Duração máxima da sessão (minutos)</label><input id="security-session-duration" name="session_duration" type="number" min="5" max="1440" value="60" data-security-setting="session.duration"></div><div class="admin-field"><label for="security-idle-timeout">Tempo de inatividade (minutos)</label><input id="security-idle-timeout" name="idle_timeout" type="number" min="1" max="240" value="20" data-security-setting="session.idle-timeout"></div><label><input id="security-require-mfa" name="require_mfa" type="checkbox" value="yes" data-security-setting="auth.require-mfa"> Exigir autenticação multifator para administradores</label><label><input id="security-notify-new-login" name="notify_new_login" type="checkbox" value="yes" checked data-security-setting="auth.notify-new-login"> Notificar novo acesso administrativo</label></fieldset>
+                    <fieldset><legend>Proteção contra tentativas repetidas</legend><div class="admin-field"><label for="security-login-attempt-limit">Tentativas antes de limitar o acesso</label><input id="security-login-attempt-limit" name="attempt_limit" type="number" min="3" max="20" value="5"></div><div class="admin-field"><label for="security-lockout-minutes">Duração do bloqueio (minutos)</label><input id="security-lockout-minutes" name="lockout_minutes" type="number" min="1" max="1440" value="15"></div></fieldset>
+                    <button type="submit" data-action="save-authentication-policy">Guardar política de autenticação</button>
+                </form>
+            </section>
+
+            <!-- Auditoria de autenticação e ações sensíveis. -->
+            <section id="security-events-section" class="admin-section" aria-labelledby="security-events-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">Monitorização</p><h2 id="security-events-title">Eventos de segurança</h2></div></header>
+                <form id="security-events-filter" action="seguranca.html" method="get"><div class="admin-field"><label for="security-event-type">Tipo de evento</label><select id="security-event-type" name="event_type" data-security-filter="event-type"><option value="all">Todos</option><option value="login-success">Autenticação bem-sucedida</option><option value="login-failure">Falha de autenticação</option><option value="permission-change">Alteração de permissões</option><option value="session-revoked">Sessão revogada</option><option value="privacy-action">Ação de privacidade</option><option value="policy-change">Alteração de política</option></select></div><div class="admin-field"><label for="security-event-severity">Severidade</label><select id="security-event-severity" name="severity"><option value="all">Todas</option><option value="critical">Crítica</option><option value="high">Alta</option><option value="medium">Média</option><option value="low">Baixa</option><option value="info">Informativa</option></select></div><button type="submit" data-action="filter-security-events">Filtrar eventos</button></form>
+                <div id="security-events-table-region" class="admin-table-wrapper" role="region" aria-label="Eventos de segurança" tabindex="0"><table id="security-events-table" class="admin-table"><caption>Registo de eventos relevantes de segurança</caption><thead><tr><th scope="col">Data e hora</th><th scope="col">Evento</th><th scope="col">Conta ou origem</th><th scope="col">Severidade</th><th scope="col">Resultado</th><th scope="col">Referência</th></tr></thead><tbody id="security-events-body" data-security-collection="events"><tr id="security-events-empty"><td colspan="6">Nenhum evento carregado.</td></tr></tbody></table></div>
+            </section>
+
+            <!-- Incidentes e investigação. Evitar expor detalhes técnicos sensíveis a perfis sem permissão. -->
+            <section id="security-incidents-section" class="admin-section" aria-labelledby="security-incidents-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">Resposta a incidentes</p><h2 id="security-incidents-title">Incidentes e alertas</h2></div><button type="button" data-action="create-security-incident">Registar incidente</button></header>
+                <div id="security-incidents-list" data-security-collection="incidents"><p id="security-incidents-empty" class="admin-empty-state">Não existem incidentes carregados.</p></div>
+                <form id="security-incident-form" action="seguranca.html" method="post" hidden>
+                    <h3 id="security-incident-form-title">Registar ou atualizar incidente</h3><input type="hidden" id="security-incident-id" name="incident_id">
+                    <div class="admin-field"><label for="security-incident-title">Título</label><input id="security-incident-title" name="title" type="text" maxlength="180" required></div>
+                    <div class="admin-field"><label for="security-incident-category">Categoria</label><select id="security-incident-category" name="category" required><option value="account">Conta comprometida</option><option value="access">Acesso indevido</option><option value="data">Exposição de dados</option><option value="abuse">Abuso ou spam</option><option value="availability">Indisponibilidade</option><option value="other">Outro</option></select></div>
+                    <div class="admin-field"><label for="security-incident-severity">Severidade</label><select id="security-incident-severity" name="severity" required><option value="low">Baixa</option><option value="medium">Média</option><option value="high">Alta</option><option value="critical">Crítica</option></select></div>
+                    <div class="admin-field"><label for="security-incident-description">Descrição e evidências não secretas</label><textarea id="security-incident-description" name="description" rows="6" maxlength="10000" required></textarea></div>
+                    <button type="submit" data-action="save-security-incident">Guardar incidente</button><button type="button" data-action="close-security-incident-form">Cancelar</button>
+                </form>
+            </section>
+
+            <!-- Registos de auditoria: não permitir edição ou apagamento silencioso. -->
+            <section id="security-audit-section" class="admin-section" aria-labelledby="security-audit-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">Rastreabilidade</p><h2 id="security-audit-title">Auditoria de ações administrativas</h2></div><p class="admin-section-description">Cada alteração sensível deve identificar ator, momento, alvo, resultado e correlação da operação.</p></header>
+                <div id="security-audit-table-region" class="admin-table-wrapper" role="region" aria-label="Registo de auditoria" tabindex="0"><table id="security-audit-table" class="admin-table"><caption>Histórico imutável de ações administrativas</caption><thead><tr><th scope="col">Momento</th><th scope="col">Ator</th><th scope="col">Ação</th><th scope="col">Alvo</th><th scope="col">Resultado</th><th scope="col">Identificador de correlação</th></tr></thead><tbody id="security-audit-body" data-security-collection="audit-log"><tr id="security-audit-empty"><td colspan="6">Registos de auditoria indisponíveis.</td></tr></tbody></table></div>
+            </section>
+
+
+        </main>
+    </div>
+    <footer id="admin-footer" class="admin-footer">
+        <p id="admin-footer-version">SLEYDEX — versão da aplicação a fornecer pela configuração.</p>
+        <p id="admin-footer-environment">Ambiente e estado do serviço por confirmar.</p>
+    </footer>
+</body>
+</html>

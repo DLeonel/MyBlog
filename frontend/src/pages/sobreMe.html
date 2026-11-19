@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conhece melhor SLEYDEX: a sua visão, interesses, princípios e percurso entre tecnologia, escrita e design.">
+    <link rel="shortcut icon" href="../assets/icon/life.png" type="image/x-icon">
+    <link rel="stylesheet" href="../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../styles/base/index.css">
+    <link rel="stylesheet" href="../styles/pages/global.module.css">
+    <link rel="stylesheet" href="../styles/pages/about.module.css">
+    <script type="module" src="../javascript/actions/index.js"></script>
+    <title>Sobre mim | SLEYDEX</title>
+</head>
+<body class="about-page">
+    <img src="../assets/img/header.png" alt="" class="bg-header">
+    <header class="site-header" id="site-header">
+        <a class="container-logotipo" href="./inicio.html" aria-label="Sleydex — página inicial">SLEYDEX<span aria-hidden="true">.</span></a>
+        <div class="header-actions" id="header-actions">
+            <button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Alternar tema" aria-pressed="false">
+                <i class="bi bi-brightness-high" aria-hidden="true" id="theme-icon"></i>
+            </button>
+            <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menu"
+                 aria-controls="site-menu" aria-expanded="false">
+                <span aria-hidden="true">|</span><span aria-hidden="true">|</span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="site-menu is-hidden" id="site-menu" data-menu-container aria-label="Navegação principal"></nav>
+
+    <main class="about-main" id="main-content">
+        <section class="about-hero" aria-labelledby="about-title" id="about-introduction">
+            <div class="about-hero-copy">
+                <p class="about-eyebrow"><span class="about-eyebrow-mark" aria-hidden="true"></span> Para lá do que faço</p>
+                <h1 id="about-title" data-admin-field="about-headline">Estou a construir o meu caminho entre tecnologia,<span class="word-accent"> criatividade e ideia.</span></h1>
+                <p class="about-lead" data-admin-field="about-introduction">
+                    Sou SLEYDEX, estudante de informática, apaixonado por criar e aprender. Interesso-me por desenvolvimento, design e escrita — áreas diferentes que, para mim, têm algo em comum: transformar ideias em experiências com significado.
+                </p>
+                <div class="about-hero-actions">
+                    <a class="about-link about-link-primary" href="./projectos.html">Conhece os meus projetos <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                    <a class="about-link about-link-secondary" href="#about-story">Um pouco da minha história <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+                </div>
+            </div>
+
+            <figure class="about-portrait" data-admin-field="about-portrait">
+                <!-- Fotografia demonstrativa; a imagem poderá ser substituída no painel sem alterar a estrutura. -->
+                <img src="../assets/img/img1.png" alt="Retrato de SLEYDEX" id="about-profile-image">
+                <figcaption>
+                    <span class="about-portrait-label">Em constante construção</span>
+                    <span class="about-portrait-index" aria-hidden="true">01 | 04</span>
+                </figcaption>
+            </figure>
+        </section>
+
+        <section class="about-story about-section" id="about-story" aria-labelledby="about-story-title">
+            <div class="about-section-heading">
+                <p class="about-eyebrow">01 | A minha perspetiva</p>
+                <h2 id="about-story-title">Não tenho todas as respostas. Tenho á ambição de <span class="word-accent"> continuar a procurar.</span></h2>
+            </div>
+            <div class="about-story-content" data-admin-field="about-story-content">
+                <p>
+                    A minha jornada é feita de curiosidade, tentativas, descobertas e projetos que começam, muitas vezes, com uma pergunta. Gosto de perceber como as coisas funcionam, desmontar ideias, experimentar soluções e aprender o suficiente para construir algo meu.
+                </p>
+                <p>
+                    A informática deu-me ferramentas para transformar raciocínio em produto. O design ensinou-me a olhar para a experiência de quem utiliza aquilo que crio. A escrita, por sua vez, permite-me organizar pensamentos, explorar perspetivas e dar forma a histórias.
+                </p>
+                <p>
+                    Ainda estou a desenvolver as minhas competências. Não vejo isso como uma limitação a esconder, mas como parte honesta do percurso: aprender com intenção, praticar com consistência e melhorar a cada versão.
+                </p>
+            </div>
+        </section>
+
+        <section class="about-fields about-section" id="about-fields" aria-labelledby="about-fields-title">
+            <div class="about-section-heading about-section-heading-wide">
+                <div>
+                    <p class="about-eyebrow">02 | O que me move</p>
+                    <h2 id="about-fields-title">Três áreas. Uma mesma vontade de criar.</h2>
+                </div>
+                <p class="about-section-note">Não as trato como caminhos isolados. Gosto de explorar o que acontece quando se cruzam.</p>
+            </div>
+
+            <div class="about-fields-grid" data-admin-collection="about-fields">
+                <article class="about-field-card" id="about-field-development" data-admin-item="development">
+                    <span class="about-field-number">01</span>
+                    <div class="about-field-icon" aria-hidden="true"><i class="bi bi-code-slash"></i></div>
+                    <h3>Desenvolvimento</h3>
+                    <p>Estudo programação e desenvolvimento de aplicações. Interessa-me compreender a lógica por trás dos sistemas e construir soluções úteis, funcionais e bem estruturadas.</p>
+                    <span class="about-field-caption">Aprender · Construir · Evoluir</span>
+                </article>
+
+                <article class="about-field-card" id="about-field-design" data-admin-item="design">
+                    <span class="about-field-number">02</span>
+                    <div class="about-field-icon" aria-hidden="true"><i class="bi bi-bezier2"></i></div>
+                    <h3>Design</h3>
+                    <p>Gosto de explorar a comunicação visual e a experiência digital. Procuro criar interfaces claras, coerentes e agradáveis, nas quais cada detalhe tenha uma razão.</p>
+                    <span class="about-field-caption">Observar · Compor · Simplificar</span>
+                </article>
+
+                <article class="about-field-card" id="about-field-writing" data-admin-item="writing">
+                    <span class="about-field-number">03</span>
+                    <div class="about-field-icon" aria-hidden="true"><i class="bi bi-pen"></i></div>
+                    <h3>Escrita</h3>
+                    <p>Escrevo para explorar ideias, construir narrativas e dar voz a perguntas que merecem atenção. Tenho especial interesse na literatura e na reflexão sobre a experiência humana.</p>
+                    <span class="about-field-caption">Pensar · Narrar · Partilhar</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="about-principles about-section" id="about-principles" aria-labelledby="about-principles-title">
+            <div class="about-principles-intro">
+                <p class="about-eyebrow">03 | O que orienta o percurso</p>
+                <h2 id="about-principles-title">Os princípios por trás de cada projeto.</h2>
+                <p>O resultado importa. A forma como se chega até ele também.</p>
+            </div>
+            <ol class="about-principles-list" data-admin-collection="about-principles">
+                <li><span>01</span><div><h3>Aprendizagem contínua</h3><p>Manter a curiosidade, estudar os fundamentos e aceitar que melhorar exige tempo.</p></div></li>
+                <li><span>02</span><div><h3>Intenção e utilidade</h3><p>Procurar perceber que problema uma ideia resolve e para quem ela faz diferença.</p></div></li>
+                <li><span>03</span><div><h3>Integridade no processo</h3><p>Valorizar a honestidade, a responsabilidade e a qualidade do trabalho, mesmo quando ninguém está a observar.</p></div></li>
+                <li><span>04</span><div><h3>Coragem para experimentar</h3><p>Começar, testar, reconhecer o que não funciona e ter disciplina para tentar novamente.</p></div></li>
+            </ol>
+        </section>
+
+        <section class="about-current about-section" id="about-current" aria-labelledby="about-current-title">
+            <div class="about-current-heading">
+                <p class="about-eyebrow">04 | Neste momento</p>
+                <h2 id="about-current-title">O percurso está em andamento.</h2>
+                <p>Entre estudo, experiências e projetos pessoais, estas são algumas das frentes que estou a desenvolver.</p>
+            </div>
+            <div class="about-current-grid" data-admin-collection="about-current-focus">
+                <article class="about-current-card">
+                    <span class="about-current-status"><span aria-hidden="true"></span> Em desenvolvimento</span>
+                    <h3>Construir projetos digitais</h3>
+                    <p>Aprofundar conhecimentos de programação e transformar ideias em produtos que possam ser utilizados por outras pessoas.</p>
+                    <a href="./projectos.html" class="about-inline-link">Ver projetos <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                </article>
+                <article class="about-current-card">
+                    <span class="about-current-status"><span aria-hidden="true"></span> Em desenvolvimento</span>
+                    <h3>Escrever e organizar ideias</h3>
+                    <p>Continuar a trabalhar na escrita literária e publicar reflexões sobre tecnologia, criatividade e aprendizagem.</p>
+                    <a href="./artigos.html" class="about-inline-link">Ler artigos <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                </article>
+            </div>
+        </section>
+
+        <section class="about-cta" id="about-contact" aria-labelledby="about-cta-title">
+            <div>
+                <p class="about-eyebrow">A próxima conversa pode começar aqui</p>
+                <h2 id="about-cta-title">Tens uma ideia, uma pergunta ou vontade de colaborar?</h2>
+                <p>Gosto de conversas que abrem possibilidades. Conta-me o que tens em mente.</p>
+            </div>
+            <a class="about-link about-link-light" href="./speaking.html">Vamos conversar <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </section>
+    </main>
+
+    <footer class="feedbacks-footer" id="site-footer">
+        <a class="feedbacks-footer-brand" href="./inicio.html">Sleydex<span aria-hidden="true">.</span></a>
+        <p>Ideias em movimento. Projetos em construção.</p>
+        <nav aria-label="Navegação do rodapé">
+            <a href="./inicio.html">Início</a>
+            <a href="./artigos.html">Artigos</a>
+            <a href="./projectos.html">Projetos</a>
+            <a href="./feedbacks.html">Feedbacks</a>
+            <a href="./speaking.html">Contacto</a>
+        </nav>
+        <small>© <span data-admin-field="copyright-year">2026</span> Sleydex. Todos os direitos reservados.</small>
+    </footer>
+</body>
+</html>

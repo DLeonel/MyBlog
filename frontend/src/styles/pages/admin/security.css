@@ -1,0 +1,84 @@
+/* Segurança e privacidade — tom visual sóbrio e alertas inequívocos. */
+body.admin-security #security-overview-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+body.admin-security #security-feedback-region {
+    border-color: rgb(240 120 130 / .32);
+    background: linear-gradient(100deg, rgb(189 40 68 / .11), rgb(169 154 203 / .04));
+}
+
+body.admin-security #privacy-requests-section,
+body.admin-security #account-deletion-workflow-section {
+    border-top: 2px solid rgb(229 182 106 / .42);
+}
+
+body.admin-security #privacy-request-detail {
+    margin-top: 1rem;
+    border-color: rgb(229 182 106 / .3);
+}
+
+body.admin-security #privacy-request-verification-checklist {
+    display: grid;
+    gap: .55rem;
+    padding: .9rem;
+    border: 1px solid var(--c-border-subtle);
+    border-radius: var(--radius-md);
+    background: rgb(255 255 255 / .02);
+}
+
+body.admin-security #account-deletion-workflow-section form {
+    max-width: 62rem;
+}
+
+body.admin-security #admin-users-section,
+body.admin-security #authentication-policy-section {
+    border-color: rgb(169 154 203 / .25);
+}
+
+body.admin-security #security-incidents-list {
+    display: grid;
+    gap: .7rem;
+}
+
+body.admin-security #security-incidents-list>* {
+    padding: .9rem;
+    border: 1px solid rgb(240 120 130 / .26);
+    border-left: 3px solid var(--c-danger);
+    border-radius: var(--radius-md);
+    background: var(--c-danger-soft);
+}
+
+body.admin-security #security-events-section .admin-filter-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+body.admin-security #security-audit-section .admin-table {
+    min-width: 48rem;
+}
+
+body.admin-security .admin-tabs [aria-current="page"],
+body.admin-security .admin-tabs [aria-selected="true"] {
+    border-color: rgb(229 182 106 / .42);
+    color: #f4d9a9;
+    background: rgb(229 182 106 / .10);
+}
+
+@media (max-width: 900px) {
+    body.admin-security #security-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.admin-security #security-events-section .admin-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    body.admin-security #security-overview-grid,
+    body.admin-security #security-events-section .admin-filter-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

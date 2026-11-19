@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="Centro administrativo de mensagens, comentários, respostas a feedback e notificações operacionais.">
+    <title>Atividades | Administração SLEYDEX</title>
+    <link href="../../styles/pages/admin/index.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <script src="../../javascript/admin/index.js" type="module" defer></script>
+</head>
+<body class="admin-page admin-activities" data-admin-shell="true" data-admin-page="activities">
+    <!--
+        PÁGINA: ATIVIDADES
+        OBJETIVO: Centro administrativo de mensagens, comentários, respostas a feedback e notificações operacionais.
+
+        ESCOPO DESTA ENTREGA: HTML estrutural e semântico. Não existe aqui lógica
+        de aplicação, CSS, JavaScript, autenticação, ligação à API ou persistência.
+        Os elementos data-* identificam contratos futuros de integração; não
+        significam que a respetiva funcionalidade já esteja operacional.
+
+        CONVENÇÕES:
+        - IDs identificam regiões únicas, alvos de evento ou destinos de dados.
+        - data-action identifica a intenção de um comando futuro.
+        - data-*-collection identifica conjuntos repetíveis vindos de uma fonte.
+        - data-*-field identifica valores que a aplicação poderá preencher/editar.
+        - data-*-filter identifica critérios de filtragem.
+        - aria-* fornece nomes, relações, estados e mensagens acessíveis.
+        - Os estados iniciais são informativos e não representam dados reais.
+
+        SEGURANÇA E DADOS: valores pessoais, mensagens, eventos e métricas devem
+        ser obtidos por serviços autorizados. A autorização deve ser validada no
+        servidor; esconder um botão ou um link não constitui controlo de acesso.
+    -->
+
+    <a class="skip-link" href="#main-content">Saltar para o conteúdo principal</a>
+    <!-- Cabeçalho comum a todos os módulos administrativos. -->
+    <header id="admin-header" class="admin-header" role="banner">
+        <div class="admin-brand" aria-label="Identidade da administração SLEYDEX">
+            <a id="admin-brand-link" class="admin-brand-link" href="admin.html" aria-label="SLEYDEX — painel geral">
+                <span class="admin-brand-name">SLEYDEX</span>
+                <span class="admin-brand-context">Administração</span>
+            </a>
+            <button type="button" class="admin-brand-theme" id="theme-toggle">
+            </button>
+        </div>
+        <div class="admin-header-context">
+            <p class="admin-environment-label">Área reservada</p>
+            <p id="admin-current-section" class="admin-current-section">Atividades e caixa de entrada</p>
+        </div>
+        <div id="admin-header-actions" class="admin-header-actions" role="group" aria-label="Ações globais">
+            <a id="admin-view-site" class="admin-header-link" href="../inicio.html" target="_blank" rel="noopener noreferrer">Ver site público</a>
+            <button id="admin-logout" class="admin-button admin-button-secondary" type="button" data-action="logout">Terminar sessão</button>
+        </div>
+    </header>
+    <div id="admin-layout" class="admin-layout">
+        <aside id="admin-sidebar" class="admin-sidebar" aria-label="Navegação administrativa">
+            <nav id="admin-navigation" class="admin-navigation" aria-label="Módulos administrativos">
+                <p class="admin-navigation-heading">Gestão do site</p>
+                <ul class="admin-navigation-list">
+                    <li><a class="admin-navigation-link" href="admin.html">Visão geral</a></li>
+                    <li><a class="admin-navigation-link" href="articles.html">Artigos e conteúdos</a></li>
+                    <li><a class="admin-navigation-link" href="config.html">Configurações</a></li>
+                    <li><a class="admin-navigation-link is-current" href="actividades.html" aria-current="page">Atividades</a></li>
+                    <li><a class="admin-navigation-link " href="seguranca.html" >Segurança</a></li>
+                    <li><a class="admin-navigation-link " href="Vendas.html" >Marketing e vendas</a></li>
+                </ul>
+                <p class="admin-navigation-heading">Atalhos públicos</p>
+                <ul class="admin-navigation-list">
+                    <li><a href="../inicio.html" target="_blank" rel="noopener noreferrer">Página inicial</a></li>
+                    <li><a href="../artigos.html" target="_blank" rel="noopener noreferrer">Artigos</a></li>
+                    <li><a href="../feedbacks.html" target="_blank" rel="noopener noreferrer">Feedbacks</a></li>
+                    <li><a href="../speaking.html" target="_blank" rel="noopener noreferrer">Fale comigo</a></li>
+                </ul>
+            </nav>
+            <section id="admin-account-summary" class="admin-account-summary" aria-labelledby="admin-account-heading">
+                <h2 id="admin-account-heading">Sessão administrativa</h2>
+                <p id="admin-account-name">Nome do administrador</p>
+                <p id="admin-account-role">Perfil de acesso</p>
+                <p id="admin-session-status" role="status" aria-live="polite">Estado da sessão por confirmar.</p>
+            </section>
+        </aside>
+        <main id="main-content" class="admin-main" tabindex="-1">
+            <nav id="admin-breadcrumbs" class="admin-breadcrumbs" aria-label="Localização">
+                <ol><li><a href="admin.html">Administração</a></li><li aria-current="page">Atividades</li></ol>
+            </nav>
+
+            <!-- Cabeçalho do módulo e comandos de alto nível. -->
+            <header id="activities-heading" class="admin-page-heading">
+                <div>
+                    <p class="admin-eyebrow">Comunicação e acompanhamento</p>
+                    <h1 id="activities-title">Atividades e caixa de entrada</h1>
+                    <p id="activities-introduction">Centraliza mensagens recebidas, comentários, respostas a iniciativas de feedback e notificações operacionais.</p>
+                </div>
+                <div class="admin-page-heading-actions" role="group" aria-label="Ações da caixa de entrada">
+                    <button id="activities-refresh" class="admin-button" type="button" data-action="refresh-activities">Atualizar caixa de entrada</button>
+                    <button id="activities-export" class="admin-button admin-button-secondary" type="button" data-action="export-activities">Preparar exportação</button>
+                </div>
+            </header>
+
+            <!-- Estado global: deve anunciar carregamento, erro ou resultado da operação. -->
+            <section id="activities-feedback-region" class="admin-feedback-region" aria-label="Estado das atividades" aria-live="polite" aria-atomic="true">
+                <p id="activities-feedback">A caixa de entrada aguarda ligação à fonte de dados.</p>
+                <p id="activities-last-updated" class="admin-meta-text">Última sincronização: ainda não disponível.</p>
+            </section>
+
+            <!-- Indicadores sem números fictícios: os outputs serão preenchidos pelo serviço de atividades. -->
+            <section id="activities-summary-section" class="admin-section" aria-labelledby="activities-summary-title">
+                <header class="admin-section-heading">
+                    <div><p class="admin-eyebrow">Resumo operacional</p><h2 id="activities-summary-title">Estado das comunicações</h2></div>
+                    <p class="admin-section-description">Os totais devem respeitar as permissões do utilizador e o intervalo escolhido.</p>
+                </header>
+                <div id="activities-summary-grid" class="admin-summary-grid" data-activities-widget="summary">
+                    <article id="activities-summary-total-card" class="admin-kpi-card">
+                        <h3>Itens recebidos</h3><output id="activities-total-count" data-activities-field="summary.total">—</output>
+                        <p id="activities-total-period" class="admin-meta-text">Período por selecionar.</p>
+                    </article>
+                    <article id="activities-summary-unread-card" class="admin-kpi-card">
+                        <h3>Por ler</h3><output id="activities-unread-count" data-activities-field="summary.unread">—</output>
+                        <p class="admin-meta-text">Mensagens e notificações não lidas.</p>
+                    </article>
+                    <article id="activities-summary-pending-card" class="admin-kpi-card">
+                        <h3>A aguardar resposta</h3><output id="activities-pending-count" data-activities-field="summary.pending">—</output>
+                        <p class="admin-meta-text">Itens que exigem acompanhamento.</p>
+                    </article>
+                    <article id="activities-summary-urgent-card" class="admin-kpi-card">
+                        <h3>Prioridade elevada</h3><output id="activities-priority-count" data-activities-field="summary.priority">—</output>
+                        <p class="admin-meta-text">Itens sinalizados para análise.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Separador por origem: não se presume que SMS, email ou WhatsApp já estejam integrados. -->
+            <section id="activities-inbox-section" class="admin-section" aria-labelledby="activities-inbox-title">
+                <header class="admin-section-heading">
+                    <div><p class="admin-eyebrow">Centro de comunicação</p><h2 id="activities-inbox-title">Caixa de entrada</h2></div>
+                    <p id="activities-inbox-description" class="admin-section-description">Agrupa os canais sem misturar as regras de origem, consentimento ou resposta.</p>
+                </header>
+                <nav id="activities-source-tabs" class="admin-tabs" aria-label="Filtrar por origem" data-activities-source-navigation>
+                    <button id="activities-source-all" type="button" data-activities-source="all" aria-pressed="true">Todas as origens</button>
+                    <button id="activities-source-contact" type="button" data-activities-source="contact" aria-pressed="false">Fale comigo</button>
+                    <button id="activities-source-sms" type="button" data-activities-source="sms" aria-pressed="false">SMS</button>
+                    <button id="activities-source-whatsapp" type="button" data-activities-source="whatsapp" aria-pressed="false">WhatsApp</button>
+                    <button id="activities-source-comments" type="button" data-activities-source="comments" aria-pressed="false">Comentários</button>
+                    <button id="activities-source-feedback" type="button" data-activities-source="feedback" aria-pressed="false">Feedbacks</button>
+                    <button id="activities-source-system" type="button" data-activities-source="system" aria-pressed="false">Sistema</button>
+                </nav>
+
+                <!-- Os filtros são independentes da seleção de item. -->
+                <form id="activities-filter-form" class="admin-filter-form" action="actividades.html" method="get" aria-describedby="activities-filter-help">
+                    <p id="activities-filter-help" class="admin-help-text">Os filtros limitam a lista apresentada; não eliminam nem alteram os registos de origem.</p>
+                    <fieldset class="admin-filter-group">
+                        <legend>Pesquisa e estado</legend>
+                        <div class="admin-field"><label for="activities-search">Pesquisar mensagens</label><input id="activities-search" name="q" type="search" placeholder="Nome, assunto, endereço ou palavra-chave" data-activities-filter="query"></div>
+                        <div class="admin-field"><label for="activities-status-filter">Estado</label><select id="activities-status-filter" name="status" data-activities-filter="status"><option value="all">Todos</option><option value="unread">Não lidas</option><option value="read">Lidas</option><option value="pending">A aguardar resposta</option><option value="answered">Respondidas</option><option value="archived">Arquivadas</option><option value="spam">Spam</option></select></div>
+                        <div class="admin-field"><label for="activities-priority-filter">Prioridade</label><select id="activities-priority-filter" name="priority" data-activities-filter="priority"><option value="all">Todas</option><option value="urgent">Urgente</option><option value="high">Alta</option><option value="normal">Normal</option><option value="low">Baixa</option></select></div>
+                        <div class="admin-field"><label for="activities-date-from">Recebido desde</label><input id="activities-date-from" name="from" type="date" data-activities-filter="date-from"></div>
+                        <div class="admin-field"><label for="activities-date-to">Recebido até</label><input id="activities-date-to" name="to" type="date" data-activities-filter="date-to"></div>
+                        <div class="admin-field"><label for="activities-assignee-filter">Responsável</label><select id="activities-assignee-filter" name="assignee" data-activities-filter="assignee"><option value="all">Todos</option><option value="unassigned">Sem responsável</option></select></div>
+                    </fieldset>
+                    <div class="admin-form-actions">
+                        <button class="admin-button" type="submit" data-action="apply-activities-filters">Aplicar filtros</button>
+                        <button class="admin-button admin-button-text" type="reset" data-action="reset-activities-filters">Limpar filtros</button>
+                    </div>
+                </form>
+
+                <!-- A seleção em massa atua apenas sobre os itens permitidos pela política de acesso. -->
+                <div id="activities-bulk-toolbar" class="admin-toolbar" role="group" aria-label="Ações em massa">
+                    <p id="activities-selected-count" aria-live="polite">Nenhum item selecionado.</p>
+                    <button type="button" data-action="mark-selected-read">Marcar como lido</button>
+                    <button type="button" data-action="mark-selected-unread">Marcar como não lido</button>
+                    <button type="button" data-action="archive-selected">Arquivar selecionados</button>
+                    <button type="button" data-action="report-selected-spam">Sinalizar como spam</button>
+                </div>
+
+                <!-- A tabela é a lista de registos; o detalhe é apresentado separadamente. -->
+                <div id="activities-table-region" class="admin-table-wrapper" role="region" aria-label="Lista de atividades recebidas" tabindex="0">
+                    <table id="activities-table" class="admin-table">
+                        <caption>Mensagens, comentários, feedbacks e notificações recebidas</caption>
+                        <thead><tr>
+                            <th scope="col"><input id="activities-select-all" type="checkbox" aria-label="Selecionar todos os itens visíveis" data-activities-select-all></th>
+                            <th scope="col">Estado</th><th scope="col">Origem</th><th scope="col">Assunto ou conteúdo</th><th scope="col">Remetente</th><th scope="col">Recebido</th><th scope="col">Prioridade</th><th scope="col">Ações</th>
+                        </tr></thead>
+                        <tbody id="activities-table-body" data-activities-collection="inbox-items">
+                            <tr id="activities-table-empty-row" class="admin-empty-state"><td colspan="8">Ainda não existem registos carregados. A ligação às fontes deverá ser configurada antes de apresentar dados.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <nav id="activities-pagination" class="admin-pagination" aria-label="Paginação da caixa de entrada">
+                    <button id="activities-page-previous" type="button" data-action="activities-previous-page" disabled>Anterior</button>
+                    <p id="activities-page-status" aria-live="polite">Página não carregada.</p>
+                    <button id="activities-page-next" type="button" data-action="activities-next-page" disabled>Seguinte</button>
+                    <label for="activities-page-size">Itens por página</label>
+                    <select id="activities-page-size" name="page_size" data-activities-filter="page-size"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="100">100</option></select>
+                </nav>
+            </section>
+
+            <!-- Painel de leitura e resposta. Dados sensíveis não devem ser colocados em atributos HTML. -->
+            <section id="activity-detail-section" class="admin-section" aria-labelledby="activity-detail-title">
+                <header class="admin-section-heading">
+                    <div><p class="admin-eyebrow">Leitura e acompanhamento</p><h2 id="activity-detail-title">Detalhe do item selecionado</h2></div>
+                    <p class="admin-section-description">O conteúdo só será apresentado depois de um registo ser selecionado e autorizado.</p>
+                </header>
+                <div id="activity-detail-empty" class="admin-empty-state" role="status">Seleciona um item da caixa de entrada para consultar os detalhes.</div>
+                <article id="activity-detail" class="admin-panel" hidden aria-labelledby="activity-detail-subject">
+                    <header class="admin-panel-heading">
+                        <div><p id="activity-detail-source" class="admin-eyebrow" data-activity-field="source-label">Origem</p><h3 id="activity-detail-subject" data-activity-field="subject">Assunto da mensagem</h3></div>
+                        <p id="activity-detail-status" data-activity-field="status">Estado do item</p>
+                    </header>
+                    <dl id="activity-detail-metadata" class="admin-definition-list">
+                        <div><dt>Remetente</dt><dd id="activity-detail-sender" data-activity-field="sender">A preencher</dd></div>
+                        <div><dt>Contacto</dt><dd id="activity-detail-contact" data-activity-field="contact">A preencher</dd></div>
+                        <div><dt>Data de receção</dt><dd id="activity-detail-received-at" data-activity-field="received-at">A preencher</dd></div>
+                        <div><dt>Referência</dt><dd id="activity-detail-reference" data-activity-field="source-reference">A preencher</dd></div>
+                        <div><dt>Responsável</dt><dd id="activity-detail-assignee" data-activity-field="assignee">Por atribuir</dd></div>
+                    </dl>
+                    <section id="activity-detail-message-section" aria-labelledby="activity-detail-message-title">
+                        <h4 id="activity-detail-message-title">Conteúdo recebido</h4>
+                        <div id="activity-detail-message" data-activity-field="body">O conteúdo integral será apresentado nesta região.</div>
+                    </section>
+                    <section id="activity-detail-context-section" aria-labelledby="activity-detail-context-title">
+                        <h4 id="activity-detail-context-title">Contexto de origem</h4>
+                        <p id="activity-detail-context" data-activity-field="context">Página, artigo, campanha ou canal de origem.</p>
+                        <a id="activity-detail-source-link" href="#" aria-disabled="true" tabindex="-1" data-activity-field="source-url">Abrir referência de origem (indisponível)</a>
+                    </section>
+                    <div class="admin-form-actions" role="group" aria-label="Ações sobre o item selecionado">
+                        <button type="button" data-action="mark-activity-read">Marcar como lido</button>
+                        <button type="button" data-action="toggle-activity-priority">Alterar prioridade</button>
+                        <button type="button" data-action="assign-activity">Atribuir responsável</button>
+                        <button type="button" data-action="archive-activity">Arquivar</button>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Editor de resposta: os canais externos só podem enviar depois da integração e validação. -->
+            <section id="activity-reply-section" class="admin-section" aria-labelledby="activity-reply-title">
+                <header class="admin-section-heading">
+                    <div><p class="admin-eyebrow">Resposta</p><h2 id="activity-reply-title">Preparar uma resposta</h2></div>
+                    <p id="activity-reply-warning" class="admin-help-text">Guardar um rascunho não envia a mensagem. O envio requer serviço, credenciais, consentimento e confirmação do canal.</p>
+                </header>
+                <form id="activity-reply-form" action="actividades.html" method="post" data-activity-form="reply">
+                    <input id="activity-reply-item-id" type="hidden" name="item_id" data-activity-field="reply-item-id">
+                    <div class="admin-field"><label for="activity-reply-channel">Canal de resposta</label><select id="activity-reply-channel" name="channel" required data-activity-field="reply-channel"><option value="">Seleciona um canal</option><option value="email">Email</option><option value="sms">SMS — integração necessária</option><option value="whatsapp">WhatsApp — integração necessária</option><option value="internal-note">Nota interna</option></select></div>
+                    <div class="admin-field"><label for="activity-reply-recipient">Destinatário</label><input id="activity-reply-recipient" name="recipient" type="text" autocomplete="off" data-activity-field="reply-recipient" aria-describedby="activity-reply-recipient-help"><p id="activity-reply-recipient-help" class="admin-help-text">Confirma o destinatário e a origem antes de preparar qualquer envio.</p></div>
+                    <div class="admin-field"><label for="activity-reply-subject">Assunto</label><input id="activity-reply-subject" name="subject" type="text" maxlength="180" data-activity-field="reply-subject"></div>
+                    <div class="admin-field"><label for="activity-reply-body">Mensagem</label><textarea id="activity-reply-body" name="body" rows="8" maxlength="10000" required data-activity-field="reply-body"></textarea></div>
+                    <div class="admin-field"><label for="activity-reply-template">Modelo de resposta</label><select id="activity-reply-template" name="template_id" data-activity-field="reply-template"><option value="">Sem modelo</option></select></div>
+                    <div class="admin-field"><label for="activity-reply-internal-note"><input id="activity-reply-internal-note" type="checkbox" name="save_internal_note" value="yes"> Guardar também como nota interna</label></div>
+                    <div id="activity-reply-validation" class="admin-feedback-region" role="status" aria-live="polite"></div>
+                    <div class="admin-form-actions"><button type="submit" data-action="save-reply-draft">Guardar rascunho</button><button type="button" data-action="request-reply-send" aria-describedby="activity-reply-warning">Solicitar envio</button><button type="reset" data-action="reset-reply-form">Limpar formulário</button></div>
+                </form>
+            </section>
+
+            <!-- Notas internas são privadas e nunca devem ser expostas nas páginas públicas. -->
+            <section id="activity-notes-section" class="admin-section" aria-labelledby="activity-notes-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">Registo interno</p><h2 id="activity-notes-title">Notas e histórico do atendimento</h2></div></header>
+                <form id="activity-note-form" action="actividades.html" method="post">
+                    <input type="hidden" id="activity-note-item-id" name="item_id">
+                    <div class="admin-field"><label for="activity-note-content">Nova nota interna</label><textarea id="activity-note-content" name="content" rows="4" maxlength="5000" required></textarea></div>
+                    <button type="submit" data-action="add-activity-note">Adicionar nota</button>
+                </form>
+                <ol id="activity-notes-list" class="admin-activity-list" data-activities-collection="internal-notes"><li id="activity-notes-empty" class="admin-empty-state">Ainda não existem notas para o item selecionado.</li></ol>
+                <ol id="activity-audit-timeline" class="admin-activity-list" data-activities-collection="item-history" aria-label="Histórico de alterações"><li id="activity-audit-empty" class="admin-empty-state">O histórico será apresentado quando existir um item selecionado.</li></ol>
+            </section>
+
+            <!-- Moderação de comentários: distingue comentários recebidos de testemunhos selecionados nos artigos. -->
+            <section id="comment-moderation-section" class="admin-section" aria-labelledby="comment-moderation-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">Comunidade e moderação</p><h2 id="comment-moderation-title">Comentários para análise</h2></div><p class="admin-section-description">A secção pública de artigos também contém comentários destacados/curados; esses testemunhos não devem ser confundidos com comentários submetidos para moderação.</p></header>
+                <form id="comment-moderation-filter-form" action="actividades.html" method="get">
+                    <div class="admin-field"><label for="comment-moderation-status">Estado de moderação</label><select id="comment-moderation-status" name="comment_status" data-comment-filter="status"><option value="pending">A aguardar análise</option><option value="approved">Aprovados</option><option value="rejected">Rejeitados</option><option value="reported">Denunciados</option><option value="all">Todos</option></select></div>
+                    <div class="admin-field"><label for="comment-moderation-article">Artigo associado</label><select id="comment-moderation-article" name="article_id" data-comment-filter="article"><option value="all">Todos os artigos</option></select></div>
+                    <button type="submit" data-action="filter-comments">Filtrar comentários</button>
+                </form>
+                <div id="comment-moderation-list" data-comment-collection="moderation-queue">
+                    <p id="comment-moderation-empty" class="admin-empty-state" role="status">Não existem comentários carregados para análise.</p>
+                </div>
+                <template id="comment-moderation-item-template">
+                    <article class="admin-panel" data-comment-item>
+                        <header><h3 data-comment-field="author">Autor do comentário</h3><time data-comment-field="created-at" datetime="">Data de submissão</time></header>
+                        <p data-comment-field="article-title">Artigo associado</p>
+                        <blockquote data-comment-field="body">Texto submetido pelo visitante.</blockquote>
+                        <p data-comment-field="report-reason">Motivo da denúncia, quando aplicável.</p>
+                        <div role="group" aria-label="Decisões de moderação"><button type="button" data-action="approve-comment">Aprovar</button><button type="button" data-action="reject-comment">Rejeitar</button><button type="button" data-action="request-comment-review">Solicitar revisão</button></div>
+                    </article>
+                </template>
+            </section>
+
+            <!-- Respostas às campanhas de feedback da página pública feedbacks.html. -->
+            <section id="feedback-responses-section" class="admin-section" aria-labelledby="feedback-responses-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">Participação do público</p><h2 id="feedback-responses-title">Respostas às iniciativas de feedback</h2></div><p class="admin-section-description">A página pública apresenta campanhas e pode incorporar formulários externos. Esta área só apresentará respostas quando a fonte tiver sido ligada ou importada.</p></header>
+                <form id="feedback-responses-filter" action="actividades.html" method="get">
+                    <div class="admin-field"><label for="feedback-campaign-filter">Iniciativa</label><select id="feedback-campaign-filter" name="campaign" data-feedback-filter="campaign"><option value="all">Todas as iniciativas</option><option value="conteudos">Conteúdos</option><option value="projetos">Projetos</option><option value="sugestoes">Sugestões</option></select></div>
+                    <div class="admin-field"><label for="feedback-response-source">Fonte de resposta</label><select id="feedback-response-source" name="source" data-feedback-filter="source"><option value="all">Todas</option><option value="external-form">Formulário externo</option><option value="native-form">Formulário integrado</option><option value="manual-import">Importação manual</option></select></div>
+                    <button type="submit" data-action="filter-feedback-responses">Filtrar respostas</button>
+                </form>
+                <div id="feedback-responses-summary" class="admin-data-region" data-feedback-widget="summary"><p id="feedback-responses-count">Total de respostas: —</p><p id="feedback-responses-source-status">Estado da integração: não configurado.</p></div>
+                <div id="feedback-responses-table-region" class="admin-table-wrapper" role="region" aria-label="Respostas às iniciativas" tabindex="0">
+                    <table id="feedback-responses-table" class="admin-table"><caption>Respostas submetidas às campanhas públicas</caption><thead><tr><th scope="col">Iniciativa</th><th scope="col">Fonte</th><th scope="col">Data</th><th scope="col">Identificação</th><th scope="col">Estado</th><th scope="col">Ações</th></tr></thead><tbody id="feedback-responses-body" data-feedback-collection="responses"><tr id="feedback-responses-empty"><td colspan="6">Não há respostas disponíveis.</td></tr></tbody></table>
+                </div>
+            </section>
+
+            <!-- Notificações do próprio sistema, separadas das mensagens enviadas por visitantes. -->
+            <section id="system-notifications-section" class="admin-section" aria-labelledby="system-notifications-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">Operações da plataforma</p><h2 id="system-notifications-title">Notificações do sistema</h2></div></header>
+                <div id="system-notifications-list" data-notification-collection="admin-events"><p id="system-notifications-empty" class="admin-empty-state">Não existem notificações carregadas.</p></div>
+                <template id="system-notification-template"><article class="admin-panel" data-notification-item><p data-notification-field="category">Categoria</p><h3 data-notification-field="title">Título da notificação</h3><p data-notification-field="message">Descrição</p><time data-notification-field="created-at" datetime="">Data</time><button type="button" data-action="dismiss-notification">Dispensar</button></article></template>
+            </section>
+
+            <!-- Modelos de resposta: conteúdo reutilizável, não mensagens enviadas automaticamente. -->
+            <section id="reply-templates-section" class="admin-section" aria-labelledby="reply-templates-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">Produtividade</p><h2 id="reply-templates-title">Modelos de resposta</h2></div></header>
+                <form id="reply-template-form" action="actividades.html" method="post">
+                    <div class="admin-field"><label for="reply-template-name">Nome do modelo</label><input id="reply-template-name" name="name" type="text" maxlength="100" required data-template-field="name"></div>
+                    <div class="admin-field"><label for="reply-template-channel">Canal compatível</label><select id="reply-template-channel" name="channel" required data-template-field="channel"><option value="email">Email</option><option value="sms">SMS</option><option value="whatsapp">WhatsApp</option><option value="internal-note">Nota interna</option></select></div>
+                    <div class="admin-field"><label for="reply-template-subject">Assunto (quando aplicável)</label><input id="reply-template-subject" name="subject" type="text" maxlength="180" data-template-field="subject"></div>
+                    <div class="admin-field"><label for="reply-template-body">Corpo do modelo</label><textarea id="reply-template-body" name="body" rows="6" maxlength="10000" required data-template-field="body"></textarea></div>
+                    <div class="admin-field"><label for="reply-template-active"><input id="reply-template-active" name="active" type="checkbox" checked> Modelo disponível para utilização</label></div>
+                    <button type="submit" data-action="save-reply-template">Guardar modelo</button>
+                </form>
+                <div id="reply-templates-list" data-template-collection="responses"><p id="reply-templates-empty" class="admin-empty-state">Ainda não existem modelos guardados.</p></div>
+            </section>
+
+
+        </main>
+    </div>
+    <footer id="admin-footer" class="admin-footer">
+        <p id="admin-footer-version">SLEYDEX — versão da aplicação a fornecer pela configuração.</p>
+        <p id="admin-footer-environment">Ambiente e estado do serviço por confirmar.</p>
+    </footer>
+</body>
+</html>

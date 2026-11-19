@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="Configurações gerais, identidade visual, navegação e conteúdos configuráveis do site SLEYDEX.">
+    <title>Configurações do site | Administração SLEYDEX</title>
+    <link href="../../styles/pages/admin/index.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <script src="../../javascript/admin/index.js" type="module" defer></script>
+</head>
+<body class="admin-page admin-config-page" data-admin-shell="true" data-admin-page="config">
+    <!--
+        PÁGINA: CONFIGURAÇÕES GERAIS E CONTEÚDOS DO SITE
+        REQUISITOS ORIGINAIS: nome, descrição, logótipo, ligações internas e externas,
+        ícones, cores, visibilidade de páginas/secções, títulos, parágrafos, imagens,
+        vídeos e centralização de configurações sem alteração profunda da estrutura.
+
+        CONTEXTO PÚBLICO INSPECIONADO:
+        inicio.html: articles-count, readers-count, projects-count, story-links e home-stories.
+        sobreMe.html: about-headline, about-introduction, about-portrait,
+        about-story-content, about-fields, about-principles, about-current-focus.
+        projectos.html: portfolio-projects e campos de capa, título, descrição,
+        stack e estado por projeto.
+        feedbacks.html: feedbacks.introduction e feedback-campaigns, com campos
+        title, description e status para cada campanha.
+        speaking.html: contact.headline e contact.introduction.
+        artigos.html e ferramentas.html: copyright-year.
+
+        Os nomes acima são hooks encontrados nos HTML públicos, não funcionalidades
+        já implementadas no painel. Outros campos apresentados abaixo são uma proposta
+        de contrato data-setting-* que deverá ser conciliada com a estrutura de dados.
+
+        DELIMITAÇÃO: artigos completos são geridos em articles.html. Projetos,
+        biblioteca de media, campanhas de feedback e menus complexos podem ganhar
+        módulos próprios para evitar duplicação da fonte de verdade.
+
+        CONVENÇÕES: id é destino único; data-action marca ações futuras;
+        data-setting-visibility marca controlos de visibilidade; data-setting-field
+        marca uma chave proposta de configuração; data-setting-collection identifica
+        uma coleção; aria-* define relações e estados acessíveis. Somente HTML nesta etapa.
+    -->
+    <a class="skip-link" href="#main-content">Saltar para o conteúdo principal</a>
+
+    <!-- Cabeçalho comum aos módulos administrativos. -->
+    <header id="admin-header" class="admin-header" role="banner">
+        <div class="admin-brand">
+            <a id="admin-brand-link" class="admin-brand-link" href="admin.html" aria-label="SLEYDEX — painel geral">
+                <span class="admin-brand-name">SLEYDEX</span>
+                <span class="admin-brand-context">Administração</span>
+            </a>
+            <button type="button" class="admin-brand-theme" id="theme-toggle">
+             </button>
+    </div>
+        <div class="admin-header-context"><p class="admin-environment-label">Área reservada</p><p id="admin-current-section">Configurações do site</p></div>
+        <div id="admin-header-actions" class="admin-header-actions" role="group" aria-label="Ações globais">
+            <a id="admin-view-site" href="../inicio.html" target="_blank" rel="noopener noreferrer">Ver site público</a>
+            <button id="admin-logout" type="button" data-action="logout">Terminar sessão</button>
+        </div>
+    </header>
+
+    <div id="admin-layout" class="admin-layout">
+        <aside id="admin-sidebar" class="admin-sidebar" aria-label="Navegação administrativa">
+            <nav id="admin-navigation" class="admin-navigation" aria-label="Módulos administrativos">
+                <p class="admin-navigation-heading">Gestão do site</p>
+                <ul class="admin-navigation-list">
+                    <li><a href="admin.html">Visão geral</a></li><li><a href="articles.html">Artigos e conteúdos</a></li>
+                    <li><a class="is-current" href="config.html" aria-current="page">Configurações</a></li><li><a href="actividades.html">Atividades</a></li>
+                    <li><a href="seguranca.html">Segurança</a></li><li><a href="Vendas.html">Marketing e vendas</a></li>
+                </ul>
+                <p class="admin-navigation-heading">Páginas públicas</p>
+                <ul class="admin-navigation-list">
+                    <li><a href="../inicio.html">Início</a></li><li><a href="../artigos.html">Artigos</a></li><li><a href="../projectos.html">Projetos</a></li>
+                    <li><a href="../feedbacks.html">Feedbacks</a></li><li><a href="../sobreMe.html">Sobre mim</a></li><li><a href="../speaking.html">Fale comigo</a></li><li><a href="../ferramentas.html">Ferramentas</a></li>
+                </ul>
+            </nav>
+            <section id="admin-account-summary" class="admin-account-summary" aria-labelledby="admin-account-heading">
+                <h2 id="admin-account-heading">Sessão administrativa</h2><p id="admin-account-name">Nome do administrador</p><p id="admin-account-role">Perfil de acesso</p>
+                <p id="admin-session-status" role="status" aria-live="polite">Estado da sessão por confirmar.</p>
+            </section>
+        </aside>
+
+        <main id="main-content" class="admin-main" tabindex="-1">
+            <nav id="admin-breadcrumbs" aria-label="Localização"><ol><li><a href="admin.html">Administração</a></li><li aria-current="page">Configurações</li></ol></nav>
+            <header id="config-page-heading" class="admin-page-heading">
+                <div><p class="admin-eyebrow">Controlo central do site</p><h1 id="config-page-title">Configurações</h1>
+                    <p id="config-page-description">Gere identidade, navegação, visibilidade e campos configuráveis das páginas públicas sem alterar a estrutura de cada documento.</p></div>
+                <div class="admin-page-heading-actions" role="group" aria-label="Ações de configuração">
+                    <button id="config-save-all" type="button" data-action="save-settings">Guardar alterações</button>
+                    <button id="config-reset-all" type="button" data-action="reset-settings">Repor alterações</button>
+                </div>
+            </header>
+            <section id="config-feedback-region" aria-label="Estado das configurações" aria-live="polite" aria-atomic="true">
+                <p id="settings-feedback">As configurações ainda não estão ligadas a um serviço de persistência.</p>
+                <p id="config-last-saved">Última gravação: não disponível.</p>
+            </section>
+
+            <!-- Índice por âncoras nativas, sem dependência de JavaScript. -->
+            <nav id="config-section-navigation" aria-label="Secções das configurações">
+                <ul><li><a href="#site-identity-section">Identidade</a></li><li><a href="#site-branding-section">Marca e aparência</a></li>
+                    <li><a href="#site-navigation-section">Navegação</a></li><li><a href="#site-visibility-section">Visibilidade</a></li>
+                    <li><a href="#page-content-section">Conteúdos das páginas</a></li><li><a href="#site-social-section">Redes e contactos</a></li>
+                    <li><a href="#site-seo-section">SEO e partilha</a></li><li><a href="#site-technical-section">Preferências técnicas</a></li><li><a href="#config-history-section">Histórico</a></li></ul>
+            </nav>
+
+            <!-- IDENTIDADE: nome, descrição, responsável, idioma e fuso horário. -->
+            <section id="site-identity-section" aria-labelledby="site-identity-title">
+                <header><p class="admin-eyebrow">Informação institucional</p><h2 id="site-identity-title">Identidade do site</h2><p>Informações gerais usadas em cabeçalhos, metadados e contextos institucionais.</p></header>
+                <form id="site-identity-form" action="config.html" method="post">
+                    <div class="admin-field"><label for="setting-site-name">Nome do site</label><input id="setting-site-name" name="site_name" type="text" maxlength="100" data-setting-field="site.name" autocomplete="organization"></div>
+                    <div class="admin-field"><label for="setting-site-description">Descrição geral</label><textarea id="setting-site-description" name="site_description" rows="4" maxlength="300" data-setting-field="site.description"></textarea></div>
+                    <div class="admin-field"><label for="setting-site-short-name">Nome curto / assinatura</label><input id="setting-site-short-name" name="site_short_name" type="text" maxlength="50" data-setting-field="site.short_name"></div>
+                    <div class="admin-field"><label for="setting-site-owner">Responsável ou entidade editorial</label><input id="setting-site-owner" name="site_owner" type="text" maxlength="120" data-setting-field="site.owner"></div>
+                    <div class="admin-field"><label for="setting-site-language">Idioma principal</label>
+                        <select id="setting-site-language" name="site_language" data-setting-field="site.language"><option value="pt-AO">Português (Angola)</option><option value="pt-PT">Português (Portugal)</option><option value="pt-BR">Português (Brasil)</option><option value="en">Inglês</option></select></div>
+                    <div class="admin-field"><label for="setting-site-timezone">Fuso horário</label><select id="setting-site-timezone" name="site_timezone" data-setting-field="site.timezone"><option value="Africa/Luanda">Africa/Luanda</option><option value="UTC">UTC</option></select></div>
+                    <button type="submit" data-action="save-site-identity">Guardar identidade</button>
+                </form>
+            </section>
+
+            <!-- MARCA: logótipo, favicon e paleta. Upload real exige validação no servidor. -->
+            <section id="site-branding-section" aria-labelledby="site-branding-title">
+                <header><p class="admin-eyebrow">Sistema visual</p><h2 id="site-branding-title">Marca e aparência</h2></header>
+                <form id="site-branding-form" action="config.html" method="post" enctype="multipart/form-data">
+                    <fieldset><legend>Logótipo</legend>
+                        <div class="admin-field"><label for="setting-logo-file">Carregar novo logótipo</label><input id="setting-logo-file" name="logo_file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><p id="setting-logo-upload-help">O servidor deverá validar conteúdo real, tamanho e formato.</p></div>
+                        <div class="admin-field"><label for="setting-logo-url">Endereço do logótipo atual</label><input id="setting-logo-url" name="logo_url" type="url" data-setting-field="brand.logo_url"></div>
+                        <figure id="setting-logo-preview-region"><img id="setting-logo-preview" alt="Pré-visualização do logótipo atual" width="320" height="120"><figcaption id="setting-logo-preview-caption">Nenhum logótipo carregado.</figcaption></figure>
+                        <button type="button" data-action="upload-logo">Selecionar logótipo</button><button type="button" data-action="remove-logo">Remover logótipo</button>
+                    </fieldset>
+                    <fieldset><legend>Ícone do site</legend>
+                        <div class="admin-field"><label for="setting-favicon-file">Ficheiro do ícone</label><input id="setting-favicon-file" name="favicon_file" type="file" accept="image/png,image/svg+xml,image/x-icon"></div>
+                        <div class="admin-field"><label for="setting-favicon-url">Endereço do ícone atual</label><input id="setting-favicon-url" name="favicon_url" type="url" data-setting-field="brand.favicon_url"></div>
+                        <figure id="setting-favicon-preview-region"><img id="setting-favicon-preview" alt="Pré-visualização do ícone" width="64" height="64"><figcaption>Pré-visualização do ícone.</figcaption></figure>
+                    </fieldset>
+                    <fieldset><legend>Cores institucionais</legend>
+                        <div class="admin-field"><label for="setting-primary-color">Cor principal</label><input id="setting-primary-color" name="primary_color" type="text" placeholder="#000000" pattern="#[0-9A-Fa-f]{6}" data-setting-field="brand.primary_color"></div>
+                        <div class="admin-field"><label for="setting-secondary-color">Cor secundária</label><input id="setting-secondary-color" name="secondary_color" type="text" placeholder="#000000" pattern="#[0-9A-Fa-f]{6}" data-setting-field="brand.secondary_color"></div>
+                        <div class="admin-field"><label for="setting-accent-color">Cor de destaque</label><input id="setting-accent-color" name="accent_color" type="text" placeholder="#000000" pattern="#[0-9A-Fa-f]{6}" data-setting-field="brand.accent_color"></div>
+                        <div class="admin-field"><label for="setting-surface-color">Cor de superfície</label><input id="setting-surface-color" name="surface_color" type="text" placeholder="#FFFFFF" pattern="#[0-9A-Fa-f]{6}" data-setting-field="brand.surface_color"></div>
+                    </fieldset>
+                    <button type="submit" data-action="save-branding">Guardar marca e aparência</button>
+                </form>
+            </section>
+
+            <!-- NAVEGAÇÃO: ligações internas e externas, rótulo, ícone, ordem e visibilidade. -->
+            <section id="site-navigation-section" aria-labelledby="site-navigation-title">
+                <header><p class="admin-eyebrow">Arquitetura de navegação</p><h2 id="site-navigation-title">Links e menus</h2><p>Os itens do menu não substituem as rotas nem as regras de autorização.</p></header>
+                <form id="site-navigation-form" action="config.html" method="post">
+                    <div class="admin-field"><label for="setting-navigation-label">Nome do menu</label><input id="setting-navigation-label" name="navigation_label" type="text" value="Navegação principal" data-setting-field="navigation.label"></div>
+                    <div id="settings-navigation-items" data-setting-collection="navigation.items" aria-labelledby="settings-navigation-items-title">
+                        <h3 id="settings-navigation-items-title">Itens do menu principal</h3>
+                        <ol id="settings-navigation-list"><li><fieldset><legend>Item de navegação</legend>
+                            <label for="navigation-item-label-1">Texto apresentado</label><input id="navigation-item-label-1" name="navigation[0][label]" type="text" value="Início">
+                            <label for="navigation-item-url-1">Destino</label><input id="navigation-item-url-1" name="navigation[0][url]" type="text" value="inicio.html">
+                            <label for="navigation-item-icon-1">Identificador do ícone</label><input id="navigation-item-icon-1" name="navigation[0][icon]" type="text">
+                            <label for="navigation-item-order-1">Ordem</label><input id="navigation-item-order-1" name="navigation[0][order]" type="number" min="0" value="1">
+                            <label for="navigation-item-visible-1"><input id="navigation-item-visible-1" type="checkbox" name="navigation[0][visible]" checked> Apresentar no menu</label>
+                            <div role="group" aria-label="Ações do item de navegação"><button type="button" data-action="move-navigation-item-up">Mover para cima</button><button type="button" data-action="move-navigation-item-down">Mover para baixo</button><button type="button" data-action="remove-navigation-item">Remover item</button></div>
+                        </fieldset></li></ol>
+                        <button type="button" data-action="add-navigation-item">Adicionar item de navegação</button>
+                    </div>
+                    <button type="submit" data-action="save-navigation">Guardar navegação</button>
+                </form>
+            </section>
+
+            <!-- VISIBILIDADE: ocultar não deve apagar dados nem substituir autorização. -->
+            <section id="site-visibility-section" aria-labelledby="site-visibility-title">
+                <header><p class="admin-eyebrow">Publicação da estrutura</p><h2 id="site-visibility-title">Visibilidade de páginas e secções</h2><p>Ocultar uma página não elimina o conteúdo nem controla o acesso a rotas privadas.</p></header>
+                <form id="site-visibility-form" action="config.html" method="post">
+                    <fieldset><legend>Páginas públicas</legend>
+                        <div id="settings-pages-list" class="admin-visibility-list" data-setting-collection="pages">
+                            <div><input id="visibility-page-home" type="checkbox" name="pages[inicio][visible]" checked data-setting-visibility="page" data-page-key="inicio"><label for="visibility-page-home">Página inicial <code>pages/inicio.html</code></label><select id="visibility-page-home-state" name="pages[inicio][state]"><option value="published">Publicada</option><option value="maintenance">Manutenção</option><option value="hidden">Oculta</option></select></div>
+                            <div><input id="visibility-page-articles" type="checkbox" name="pages[artigos][visible]" checked data-setting-visibility="page" data-page-key="artigos"><label for="visibility-page-articles">Artigos <code>pages/artigos.html</code></label><select id="visibility-page-articles-state" name="pages[artigos][state]"><option value="published">Publicada</option><option value="maintenance">Manutenção</option><option value="hidden">Oculta</option></select></div>
+                            <div><input id="visibility-page-projects" type="checkbox" name="pages[projectos][visible]" checked data-setting-visibility="page" data-page-key="projectos"><label for="visibility-page-projects">Projetos <code>pages/projectos.html</code></label><select id="visibility-page-projects-state" name="pages[projectos][state]"><option value="published">Publicada</option><option value="maintenance">Manutenção</option><option value="hidden">Oculta</option></select></div>
+                            <div><input id="visibility-page-feedbacks" type="checkbox" name="pages[feedbacks][visible]" checked data-setting-visibility="page" data-page-key="feedbacks"><label for="visibility-page-feedbacks">Feedbacks <code>pages/feedbacks.html</code></label><select id="visibility-page-feedbacks-state" name="pages[feedbacks][state]"><option value="published">Publicada</option><option value="maintenance">Manutenção</option><option value="hidden">Oculta</option></select></div>
+                            <div><input id="visibility-page-about" type="checkbox" name="pages[sobreMe][visible]" checked data-setting-visibility="page" data-page-key="sobreMe"><label for="visibility-page-about">Sobre mim <code>pages/sobreMe.html</code></label><select id="visibility-page-about-state" name="pages[sobreMe][state]"><option value="published">Publicada</option><option value="maintenance">Manutenção</option><option value="hidden">Oculta</option></select></div>
+                            <div><input id="visibility-page-contact" type="checkbox" name="pages[speaking][visible]" checked data-setting-visibility="page" data-page-key="speaking"><label for="visibility-page-contact">Fale comigo <code>pages/speaking.html</code></label><select id="visibility-page-contact-state" name="pages[speaking][state]"><option value="published">Publicada</option><option value="maintenance">Manutenção</option><option value="hidden">Oculta</option></select></div>
+                            <div><input id="visibility-page-tools" type="checkbox" name="pages[ferramentas][visible]" checked data-setting-visibility="page" data-page-key="ferramentas"><label for="visibility-page-tools">Ferramentas <code>pages/ferramentas.html</code></label><select id="visibility-page-tools-state" name="pages[ferramentas][state]"><option value="published">Publicada</option><option value="maintenance">Manutenção</option><option value="hidden">Oculta</option></select></div>
+                        </div>
+                    </fieldset>
+                    <fieldset><legend>Secções por página</legend>
+                        <div id="settings-sections-list" class="admin-visibility-list" data-setting-collection="page-sections">
+                            <div><input id="visibility-home-stories" type="checkbox" checked data-setting-visibility="section" data-page-key="inicio" data-section-key="stories"><label for="visibility-home-stories">Início — histórias em destaque</label></div>
+                            <div><input id="visibility-about-principles" type="checkbox" checked data-setting-visibility="section" data-page-key="sobreMe" data-section-key="principles"><label for="visibility-about-principles">Sobre mim — princípios</label></div>
+                            <div><input id="visibility-about-current" type="checkbox" checked data-setting-visibility="section" data-page-key="sobreMe" data-section-key="current"><label for="visibility-about-current">Sobre mim — atividade atual</label></div>
+                            <div><input id="visibility-feedback-campaigns" type="checkbox" checked data-setting-visibility="section" data-page-key="feedbacks" data-section-key="campaigns"><label for="visibility-feedback-campaigns">Feedbacks — iniciativas</label></div>
+                            <div><input id="visibility-contact-channels" type="checkbox" checked data-setting-visibility="section" data-page-key="speaking" data-section-key="channels"><label for="visibility-contact-channels">Fale comigo — canais de contacto</label></div>
+                        </div>
+                    </fieldset>
+                    <button type="submit" data-action="save-visibility-settings">Guardar visibilidade</button>
+                </form>
+            </section>
+
+            <!-- CONTEÚDO CONFIGURÁVEL: seletor da página e regiões de edição por domínio. -->
+            <section id="page-content-section" aria-labelledby="page-content-title">
+                <header><p class="admin-eyebrow">Conteúdo dinâmico</p><h2 id="page-content-title">Conteúdos das páginas</h2><p>Edita apenas os campos autorizados pelo contrato de conteúdo da página selecionada.</p></header>
+                <form id="page-content-selector" action="config.html" method="get">
+                    <div class="admin-field"><label for="content-page-selector">Página a configurar</label><select id="content-page-selector" name="page">
+                        <option value="inicio">Página inicial</option><option value="sobreMe">Sobre mim</option><option value="projectos">Projetos</option><option value="feedbacks">Feedbacks</option><option value="speaking">Fale comigo</option><option value="artigos">Artigos</option><option value="ferramentas">Ferramentas</option></select></div>
+                    <div class="admin-field"><label for="content-section-selector">Secção</label><select id="content-section-selector" name="section"><option value="all">Todas as secções configuráveis</option></select></div>
+                    <button type="submit" data-action="load-page-content">Carregar campos</button>
+                </form>
+
+                <!-- Os campos das páginas são enviados como um conjunto de configurações de conteúdo. -->
+                <form id="page-content-form" action="config.html" method="post" enctype="multipart/form-data">
+                <!-- INÍCIO: correspondência com data-admin-field e data-admin-collection atuais. -->
+                <section id="page-content-home" data-page-content="inicio" aria-labelledby="page-content-home-title">
+                    <header><h3 id="page-content-home-title">Página inicial</h3><p>Campos dinâmicos já identificados no documento público.</p></header>
+                    <fieldset><legend>Indicadores da página inicial</legend>
+                        <div class="admin-field"><label for="home-stat-articles">Número apresentado de artigos</label><input id="home-stat-articles" name="home[articles_count]" type="text" data-setting-field="home.articles-count" aria-describedby="home-stat-articles-hook"><p id="home-stat-articles-hook">Hook público: <code>data-admin-field="articles-count"</code>.</p></div>
+                        <div class="admin-field"><label for="home-stat-readers">Número apresentado de leitores</label><input id="home-stat-readers" name="home[readers_count]" type="text" data-setting-field="home.readers-count" aria-describedby="home-stat-readers-hook"><p id="home-stat-readers-hook">Hook público: <code>data-admin-field="readers-count"</code>.</p></div>
+                        <div class="admin-field"><label for="home-stat-projects">Número apresentado de projetos</label><input id="home-stat-projects" name="home[projects_count]" type="text" data-setting-field="home.projects-count" aria-describedby="home-stat-projects-hook"><p id="home-stat-projects-hook">Hook público: <code>data-admin-field="projects-count"</code>.</p></div>
+                    </fieldset>
+                    <fieldset><legend>Histórias apresentadas na página inicial</legend>
+                        <div id="settings-home-stories" data-setting-collection="home-stories" aria-describedby="home-stories-hook"><p id="home-stories-hook">Coleção pública atual: <code>data-admin-collection="home-stories"</code> no elemento <code>#stories-list</code>.</p>
+                            <ol id="settings-home-stories-list"><li>Os registos serão carregados a partir da fonte editorial.</li></ol></div>
+                        <div class="admin-field"><label for="home-story-links">Links associados às histórias</label><textarea id="home-story-links" name="home[story_links]" rows="4" data-setting-field="home.story-links"></textarea><p>Hook público: <code>data-admin-field="story-links"</code> em <code>#story-links</code>.</p></div>
+                        <button type="button" data-action="manage-home-stories">Gerir histórias da página inicial</button>
+                    </fieldset>
+                </section>
+
+                <!-- SOBRE MIM: campos individuais e três coleções públicas já mapeadas. -->
+                <section id="page-content-about" data-page-content="sobreMe" aria-labelledby="page-content-about-title">
+                    <header><h3 id="page-content-about-title">Página Sobre mim</h3><p>Conteúdo biográfico, áreas de interesse, princípios e foco atual.</p></header>
+                    <fieldset><legend>Campos de texto e imagem</legend>
+                        <div class="admin-field"><label for="about-headline">Título principal</label><textarea id="about-headline" name="about[headline]" rows="2" data-setting-field="about.headline"></textarea><p>Hook público: <code>data-admin-field="about-headline"</code> em <code>#about-title</code>.</p></div>
+                        <div class="admin-field"><label for="about-introduction">Introdução</label><textarea id="about-introduction" name="about[introduction]" rows="5" data-setting-field="about.introduction"></textarea><p>Hook público: <code>data-admin-field="about-introduction"</code>.</p></div>
+                        <div class="admin-field"><label for="about-portrait-file">Imagem de apresentação</label><input id="about-portrait-file" name="about[portrait_file]" type="file" accept="image/png,image/jpeg,image/webp,image/avif"></div>
+                        <div class="admin-field"><label for="about-portrait-url">Endereço da imagem atual</label><input id="about-portrait-url" name="about[portrait_url]" type="url" data-setting-field="about.portrait"><p>Hook público: <code>data-admin-field="about-portrait"</code>.</p></div>
+                        <div class="admin-field"><label for="about-story-content">Texto da secção narrativa</label><textarea id="about-story-content" name="about[story_content]" rows="8" data-setting-field="about.story-content"></textarea><p>Hook público: <code>data-admin-field="about-story-content"</code>.</p></div>
+                    </fieldset>
+                    <fieldset><legend>Coleções da página Sobre mim</legend>
+                        <div id="about-fields-collection" data-setting-collection="about-fields"><h4>Áreas de interesse</h4><p>Hook público: <code>data-admin-collection="about-fields"</code>.</p>
+                            <ul id="about-fields-list"><li>Desenvolvimento — <code>data-admin-item="development"</code></li><li>Design — <code>data-admin-item="design"</code></li><li>Escrita — <code>data-admin-item="writing"</code></li></ul><button type="button" data-action="manage-about-fields">Gerir áreas</button></div>
+                        <div id="about-principles-collection" data-setting-collection="about-principles"><h4>Princípios</h4><p>Hook público: <code>data-admin-collection="about-principles"</code>.</p><ol id="about-principles-list"><li>Os princípios serão carregados da fonte de conteúdo.</li></ol><button type="button" data-action="manage-about-principles">Gerir princípios</button></div>
+                        <div id="about-current-focus-collection" data-setting-collection="about-current-focus"><h4>Foco atual</h4><p>Hook público: <code>data-admin-collection="about-current-focus"</code>.</p><ol id="about-current-focus-list"><li>Os itens serão carregados da fonte de conteúdo.</li></ol><button type="button" data-action="manage-about-current-focus">Gerir foco atual</button></div>
+                    </fieldset>
+                </section>
+
+                <!-- PROJETOS: resumo dos hooks atuais; gestão de registos fica em módulo próprio. -->
+                <section id="page-content-projects" data-page-content="projectos" aria-labelledby="page-content-projects-title">
+                    <header><h3 id="page-content-projects-title">Página Projetos</h3><p>Resumo dos campos dinâmicos encontrados no portefólio público.</p></header>
+                    <div id="projects-content-contract"><p>Coleção pública: <code>data-admin-collection="portfolio-projects"</code> no elemento <code>#projects-grid</code>.</p>
+                        <dl><div><dt>PlayDex</dt><dd>playdex-cover, playdex.title, playdex.description, playdex.stack e playdex.status.</dd></div>
+                            <div><dt>Entrelinhas</dt><dd>entrelinhas-cover, entrelinhas.title, entrelinhas.description e entrelinhas.stack; o estado aparenta reutilizar a chave playdex.status.</dd></div>
+                            <div><dt>Tira o Cocô do Meio</dt><dd>tira-coco-cover, tira-coco.title, tira-coco.description e tira-coco.stack; o estado aparenta reutilizar a chave playdex.status.</dd></div>
+                            <div><dt>NEXATEACH</dt><dd>nexateach-cover, nexateach.title, nexateach.description, nexateach.stack e nexateach.status.</dd></div></dl>
+                        <p class="admin-warning-note">Nota de auditoria: os estados dos cartões Entrelinhas e Tira o Cocô do Meio parecem usar incorretamente <code>playdex.status</code>. Corrigir o hook público e o contrato de dados em conjunto.</p>
+                        <p>Gestão detalhada de projetos será disponibilizada num módulo administrativo próprio, num lote posterior.</p>
+                    </div>
+                </section>
+
+                <!-- FEEDBACKS: conteúdo da campanha e coleção geridos separadamente das respostas. -->
+                <section id="page-content-feedbacks" data-page-content="feedbacks" aria-labelledby="page-content-feedbacks-title">
+                    <header><h3 id="page-content-feedbacks-title">Página Feedbacks</h3><p>Introdução e campanhas de participação.</p></header>
+                    <div class="admin-field"><label for="feedbacks-introduction">Texto introdutório</label><textarea id="feedbacks-introduction" name="feedbacks[introduction]" rows="5" data-setting-field="feedbacks.introduction"></textarea><p>Hook público: <code>data-admin-field="feedbacks.introduction"</code>.</p></div>
+                    <div id="feedback-campaigns-collection" data-setting-collection="feedback-campaigns"><h4>Campanhas de feedback</h4><p>Hook público: <code>data-admin-collection="feedback-campaigns"</code> em <code>#feedbacks-grid</code>.</p>
+                        <ul id="feedback-campaigns-list"><li>Conteúdos: <code>conteudos.title</code>, <code>conteudos.description</code>, <code>conteudos.status</code>.</li><li>Projetos: <code>projetos.title</code>, <code>projetos.description</code>, <code>projetos.status</code>.</li><li>Sugestões: <code>sugestoes.title</code>, <code>sugestoes.description</code>, <code>sugestoes.status</code>.</li></ul>
+                        <a href="actividades.html">Gerir respostas e interações</a></div>
+                </section>
+
+                <!-- CONTACTO: dois campos admin-field foram efetivamente encontrados. -->
+                <section id="page-content-contact" data-page-content="speaking" aria-labelledby="page-content-contact-title">
+                    <header><h3 id="page-content-contact-title">Página Fale comigo</h3><p>Mensagens principais e introdução dos canais de contacto.</p></header>
+                    <div class="admin-field"><label for="contact-headline">Título principal</label><textarea id="contact-headline" name="contact[headline]" rows="2" data-setting-field="contact.headline"></textarea><p>Hook público: <code>data-admin-field="contact.headline"</code> em <code>#contact-title</code>.</p></div>
+                    <div class="admin-field"><label for="contact-introduction">Introdução</label><textarea id="contact-introduction" name="contact[introduction]" rows="5" data-setting-field="contact.introduction"></textarea><p>Hook público: <code>data-admin-field="contact.introduction"</code>.</p></div>
+                    <p class="admin-warning-note">Os endereços e textos de WhatsApp, Facebook e Instagram estão no HTML público, mas não possuem data-admin-field. Para os gerir dinamicamente, será necessário acrescentar hooks e fechar o contrato de configuração.</p>
+                    <a href="../speaking.html" target="_blank" rel="noopener noreferrer">Consultar página pública</a>
+                </section>
+
+                <!-- ARTIGOS: gestão editorial separada e reutilização dos mesmos dados no leitor público. -->
+                <section id="page-content-articles" data-page-content="artigos" aria-labelledby="page-content-articles-title">
+                    <header><h3 id="page-content-articles-title">Página Artigos</h3><p>Cartões, categorias, leitor e modelos de leitura são controlados pelo módulo editorial.</p></header>
+                    <dl><div><dt>Listas públicas</dt><dd>All, Design, Development e Stories.</dd></div><div><dt>Cartões</dt><dd>data-article-card, data-article-id, data-article-title e data-article-summary.</dd></div>
+                        <div><dt>Leitor</dt><dd>Título, introdução, corpo, tópicos, galeria, artigos relacionados e comentários.</dd></div><div><dt>Hook administrativo identificado</dt><dd>copyright-year.</dd></div></dl>
+                    <a href="articles.html">Abrir gestão editorial</a>
+                </section>
+
+                <!-- FERRAMENTAS: não foram detetados hooks de conteúdo além do copyright-year. -->
+                <section id="page-content-tools" data-page-content="ferramentas" aria-labelledby="page-content-tools-title">
+                    <header><h3 id="page-content-tools-title">Página Ferramentas</h3><p>O HTML público atual não expõe campos administráveis além do ano de direitos de autor.</p></header>
+                    <p>Antes de disponibilizar edição, identificar os campos configuráveis e adicionar hooks explícitos ao documento público.</p>
+                    <a href="../ferramentas.html" target="_blank" rel="noopener noreferrer">Consultar página pública</a>
+                </section>
+
+                <!-- Campo partilhado do rodapé, identificado em vários documentos públicos. -->
+                <section id="site-copyright-settings" aria-labelledby="site-copyright-title"><h3 id="site-copyright-title">Direitos de autor</h3>
+                    <div class="admin-field"><label for="setting-copyright-year">Ano apresentado no rodapé</label><input id="setting-copyright-year" name="copyright_year" type="number" min="2000" max="2100" data-setting-field="site.copyright-year"><p>Hook público: <code>data-admin-field="copyright-year"</code>.</p></div></section>
+            </section>
+
+            <!-- REDES E CONTACTOS: lista editável, URLs e rótulos acessíveis. -->
+            <section id="site-social-section" aria-labelledby="site-social-title">
+                <header><p class="admin-eyebrow">Presença digital</p><h2 id="site-social-title">Redes sociais e contactos</h2></header>
+                <div id="settings-social-links" data-setting-collection="social-links"><h3 id="settings-social-links-title">Ligações sociais</h3><p>Lista que poderá alimentar cabeçalhos, rodapés e página de contacto.</p>
+                    <ol id="settings-social-links-list"><li>As ligações serão carregadas quando existir uma configuração guardada.</li></ol>
+                    <button type="button" data-action="add-social-link">Adicionar ligação</button>
+                    <template id="social-link-template"><li data-social-link-id=""><fieldset><legend>Ligação social</legend>
+                        <label>Plataforma <input type="text" data-field="platform"></label><label>Endereço <input type="url" data-field="url"></label>
+                        <label>Texto acessível <input type="text" data-field="accessible-label"></label><label>Ícone <input type="text" data-field="icon"></label>
+                        <label><input type="checkbox" data-field="visible"> Apresentar publicamente</label><button type="button" data-action="remove-social-link">Remover ligação</button>
+                    </fieldset></li></template>
+                </div>
+                <div id="site-contact-settings" aria-labelledby="site-contact-settings-title"><h3 id="site-contact-settings-title">Dados de contacto</h3>
+                    <div class="admin-field"><label for="setting-contact-email">Endereço de email público</label><input id="setting-contact-email" name="contact_email" type="email" data-setting-field="contact.email"></div>
+                    <div class="admin-field"><label for="setting-contact-whatsapp">Ligação WhatsApp</label><input id="setting-contact-whatsapp" name="contact_whatsapp" type="url" data-setting-field="contact.whatsapp"></div>
+                    <div class="admin-field"><label for="setting-contact-facebook">Ligação Facebook</label><input id="setting-contact-facebook" name="contact_facebook" type="url" data-setting-field="contact.facebook"></div>
+                    <div class="admin-field"><label for="setting-contact-instagram">Ligação Instagram</label><input id="setting-contact-instagram" name="contact_instagram" type="url" data-setting-field="contact.instagram"></div>
+                </div>
+            </section>
+
+            <!-- SEO e metadados padrão para páginas sem informação individual. -->
+            <section id="site-seo-section" aria-labelledby="site-seo-title"><header><p class="admin-eyebrow">Descoberta e partilha</p><h2 id="site-seo-title">SEO e metadados gerais</h2></header>
+                <form id="site-seo-form" action="config.html" method="post">
+                    <div class="admin-field"><label for="setting-default-meta-title">Título padrão</label><input id="setting-default-meta-title" name="default_meta_title" type="text" maxlength="70" data-setting-field="seo.default_title"></div>
+                    <div class="admin-field"><label for="setting-default-meta-description">Descrição padrão</label><textarea id="setting-default-meta-description" name="default_meta_description" rows="4" maxlength="180" data-setting-field="seo.default_description"></textarea></div>
+                    <div class="admin-field"><label for="setting-site-canonical">URL base do site</label><input id="setting-site-canonical" name="canonical_base" type="url" data-setting-field="seo.canonical_base"></div>
+                    <div class="admin-field"><label for="setting-social-default-image">Imagem padrão de partilha</label><input id="setting-social-default-image" name="social_default_image" type="url" data-setting-field="seo.default_social_image"></div>
+                    <div class="admin-field"><label for="setting-robots-default">Política padrão de indexação</label><select id="setting-robots-default" name="robots_default" data-setting-field="seo.robots_default"><option value="index,follow">Indexar páginas públicas</option><option value="noindex,follow">Não indexar por padrão</option></select></div>
+                    <button type="submit" data-action="save-seo-settings">Guardar SEO</button>
+                </form>
+            </section>
+
+            <!-- Preferências técnicas: não substituem a configuração de servidor. -->
+            <section id="site-technical-section" aria-labelledby="site-technical-title"><header><p class="admin-eyebrow">Comportamento geral</p><h2 id="site-technical-title">Preferências técnicas</h2></header>
+                <form id="site-technical-form" action="config.html" method="post">
+                    <fieldset><legend>Preferências de apresentação</legend>
+                        <div class="admin-field"><label for="setting-default-theme">Tema padrão</label><select id="setting-default-theme" name="default_theme" data-setting-field="appearance.default_theme"><option value="light">Claro</option><option value="dark">Escuro</option><option value="system">Preferência do dispositivo</option></select></div>
+                        <div class="admin-field"><label for="setting-date-format">Formato de data</label><select id="setting-date-format" name="date_format" data-setting-field="locale.date_format"><option value="dd/mm/yyyy">DD/MM/AAAA</option><option value="yyyy-mm-dd">AAAA-MM-DD</option></select></div>
+                    </fieldset>
+                    <fieldset><legend>Estado operacional público</legend>
+                        <div class="admin-field"><label for="setting-maintenance-message">Mensagem de manutenção</label><textarea id="setting-maintenance-message" name="maintenance_message" rows="3" data-setting-field="site.maintenance_message"></textarea></div>
+                        <div class="admin-field"><label for="setting-maintenance-mode"><input id="setting-maintenance-mode" name="maintenance_mode" type="checkbox" data-setting-field="site.maintenance_mode"> Ativar modo de manutenção</label></div>
+                    </fieldset>
+                    <button type="submit" data-action="save-technical-settings">Guardar preferências técnicas</button>
+                </form>
+            </section>
+
+            <!-- Histórico de versões e alterações das configurações. -->
+            <section id="config-history-section" aria-labelledby="config-history-title"><header><p class="admin-eyebrow">Rastreabilidade</p><h2 id="config-history-title">Histórico de configurações</h2></header>
+                <div class="admin-table-wrapper" role="region" aria-label="Histórico das configurações" tabindex="0">
+                    <table id="config-history-table"><caption>Alterações realizadas às definições do site</caption>
+                        <thead><tr><th scope="col">Data</th><th scope="col">Responsável</th><th scope="col">Área</th><th scope="col">Alteração</th><th scope="col">Versão</th><th scope="col">Operações</th></tr></thead>
+                        <tbody id="config-history-table-body"><tr><td colspan="6">O histórico será apresentado quando existir registo de auditoria.</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Zona sensível: a confirmação deverá indicar o âmbito exato da reposição. -->
+            <section id="config-danger-zone" aria-labelledby="config-danger-zone-title"><h2 id="config-danger-zone-title">Operações sensíveis</h2>
+                <details id="config-reset-confirmation"><summary>Preparar reposição das configurações</summary>
+                    <p id="config-reset-warning">A reposição deverá indicar se afeta apenas a secção, a página ou todo o site.</p>
+                    <div class="admin-field"><label for="config-reset-scope">Âmbito da reposição</label><select id="config-reset-scope" name="reset_scope"><option value="current-section">Secção atual</option><option value="current-page">Página atual</option><option value="all-settings">Todas as configurações</option></select></div>
+                    <button type="button" data-action="confirm-reset-settings">Confirmar reposição</button><button type="button" data-action="cancel-reset-settings">Cancelar</button>
+                </details>
+            </section>
+
+            <!-- Template genérico para itens de coleções; não representa um registo real. -->
+            <template id="settings-collection-item-template"><li data-collection-item-id=""><fieldset><legend data-field="item-legend">Item configurável</legend>
+                <label>Identificador <input type="text" data-field="key"></label><label>Título <input type="text" data-field="title"></label>
+                <label>Descrição <textarea data-field="description" rows="3"></textarea></label><label>Ordem <input type="number" min="0" data-field="order"></label>
+                <label><input type="checkbox" data-field="visible"> Visível publicamente</label><button type="button" data-action="move-collection-item-up">Mover para cima</button>
+                <button type="button" data-action="move-collection-item-down">Mover para baixo</button><button type="button" data-action="remove-collection-item">Remover item</button>
+            </fieldset></li></template>
+        </main>
+    </div>
+    <footer id="admin-footer" class="admin-footer" role="contentinfo"><p>Área de administração SLEYDEX.</p><p id="admin-footer-version">Versão da aplicação: não disponibilizada.</p></footer>
+</body>
+</html>

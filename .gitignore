@@ -1,0 +1,103 @@
+node_modules
+doc
+.cursor
+
+# ==========================================
+# SISTEMA OPERACIONAL
+# ==========================================
+
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==========================================
+# EDITORES E IDE
+# ==========================================
+
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+.idea/
+*.sublime-workspace
+*.code-workspace
+
+# ==========================================
+# DEPENDÊNCIAS
+# ==========================================
+
+node_modules/
+bower_components/
+
+# ==========================================
+# VARIÁVEIS DE AMBIENTE E SEGURANÇA
+# ==========================================
+
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+*.crt
+
+# ==========================================
+# LOGS E DEPURAÇÃO
+# ==========================================
+
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+debug.log
+
+# ==========================================
+# CACHE E FICHEIROS TEMPORÁRIOS
+# ==========================================
+
+.cache/
+.temp/
+.tmp/
+temp/
+tmp/
+
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# ==========================================
+# BUILD E DISTRIBUIÇÃO
+# ==========================================
+
+dist/
+build/
+out/
+coverage/
+
+# ==========================================
+# TESTES E AUTOMAÇÃO
+# ==========================================
+
+playwright-report/
+test-results/
+.nyc_output/
+
+# ==========================================
+# SISTEMAS DE DEPLOY
+# ==========================================
+
+.netlify/
+.vercel/
+
+# ==========================================
+# FICHEIROS LOCAIS
+# ==========================================
+
+*.local
