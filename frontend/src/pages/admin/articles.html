@@ -2,13 +2,26 @@
 <html lang="pt-PT" data-theme="dark">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111111">
-    <meta name="description" content="Gestão editorial de artigos: criação, edição, revisão, pré-visualização e publicação.">
-    <title>Artigos e conteúdos | Administração SLEYDEX</title>
+    <meta name="viewport" content="{{data:text-width-device-width-initial-scale-1}}">
+    <meta name="theme-color" content="{{data:text-111111}}">
+    <meta name="description" content="{{data:text-gestao-editorial-de-artigos-criacao-edicao-revis}}">
+    <title>{{data:text-artigos-e-conteudos-administracao-sleydex}}</title>
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
     <link href="../../styles/pages/admin/index.css" rel="stylesheet">
     <link rel="stylesheet" href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
-    <script src="../../javascript/admin/index.js" type="module" defer></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "swup": "../../../node_modules/swup/dist/Swup.modern.js",
+            "delegate-it": "../../../node_modules/delegate-it/index.js",
+            "path-to-regexp": "../../../node_modules/path-to-regexp/dist.es2015/index.js",
+            "@swup/plugin": "../../../node_modules/@swup/plugin/dist/index.modern.js",
+            "@swup/body-class-plugin": "../../../node_modules/@swup/body-class-plugin/dist/index.modern.js",
+            "@swup/head-plugin": "../../../node_modules/@swup/head-plugin/dist/index.modern.js"
+        }
+    }
+    </script>
+    <script src="../../javascript/admin/admin.js" type="module" defer></script>
 </head>
 <body class="admin-page admin-articles-page" data-admin-shell="true" data-admin-page="articles">
     <!--
@@ -16,7 +29,7 @@
         REQUISITOS ORIGINAIS: criar, editar, eliminar, agendar, guardar rascunhos,
         pré-visualizar durante a escrita e na finalização; gerir conteúdos editoriais.
 
-        CONTEXTO PÚBLICO: pages/artigos.html contém as categorias All, Design,
+        CONTEXTO PÚBLICO: pages/public/articles.html contém as categorias All, Design,
         Development e Stories, cartões identificados por article-*, leitor de artigo,
         modelos de leitura, tópicos, galeria, artigos relacionados e comentários.
         Esta página deve gerir os dados que alimentam essas regiões.
@@ -32,282 +45,282 @@
         estrutura e contexto acessível. Nenhum seletor deste HTML representa lógica
         já implementada. Este documento contém exclusivamente HTML.
     -->
-    <a class="skip-link" href="#main-content">Saltar para o conteúdo principal</a>
+    <a class="skip-link" href="#main-content">{{data:text-saltar-para-o-conteudo-principal}}</a>
 
     <!-- Cabeçalho comum aos módulos administrativos. -->
     <header id="admin-header" class="admin-header" role="banner">
         <div class="admin-brand">
-            <a id="admin-brand-link" class="admin-brand-link" href="admin.html" aria-label="SLEYDEX — painel geral">
-            <span class="admin-brand-name">SLEYDEX</span>
-            <span class="admin-brand-context">Administração</span>
+            <a id="admin-brand-link" class="admin-brand-link" href="dashboard.html" aria-label="{{data:text-sleydex-painel-geral}}">
+            <span class="admin-brand-name">{{data:text-sleydex}}</span>
+            <span class="admin-brand-context">{{data:text-administracao}}</span>
         </a>
         <button type="button" class="admin-brand-theme" id="theme-toggle">
         </button>
     </div>
-        <div class="admin-header-context"><p class="admin-environment-label">Área reservada</p><p id="admin-current-section">Artigos e conteúdos</p></div>
-        <div id="admin-header-actions" class="admin-header-actions" role="group" aria-label="Ações globais">
-            <a id="admin-view-site" href="../artigos.html" target="_blank" rel="noopener noreferrer">Ver página pública</a>
-            <button id="admin-logout" type="button" data-action="logout">Terminar sessão</button>
+        <div class="admin-header-context"><p class="admin-environment-label">{{data:text-area-reservada}}</p><p id="admin-current-section">{{data:text-artigos-e-conteudos}}</p></div>
+        <div id="admin-header-actions" class="admin-header-actions" role="group" aria-label="{{data:text-acoes-globais}}">
+            <a id="admin-view-site" href="../public/articles.html" target="_blank" rel="noopener noreferrer">{{data:text-ver-pagina-publica}}</a>
+            <button id="admin-logout" type="button" data-action="logout">{{data:text-terminar-sessao}}</button>
         </div>
     </header>
 
     <div id="admin-layout" class="admin-layout">
-        <aside id="admin-sidebar" class="admin-sidebar" aria-label="Navegação administrativa">
-            <nav id="admin-navigation" class="admin-navigation" aria-label="Módulos administrativos">
-                <p class="admin-navigation-heading">Gestão do site</p>
+        <aside id="admin-sidebar" class="admin-sidebar" aria-label="{{data:text-navegacao-administrativa}}">
+            <nav id="admin-navigation" class="admin-navigation" aria-label="{{data:text-modulos-administrativos}}">
+                <p class="admin-navigation-heading">{{data:text-gestao-do-site}}</p>
                 <ul class="admin-navigation-list">
-                    <li><a href="admin.html">Visão geral</a></li>
-                    <li><a class="is-current" href="articles.html" aria-current="page">Artigos e conteúdos</a></li>
-                    <li><a href="config.html">Configurações</a></li>
-                    <li><a href="actividades.html">Atividades</a></li>
-                    <li><a href="seguranca.html">Segurança</a></li>
-                    <li><a href="Vendas.html">Marketing e vendas</a></li>
+                    <li><a href="dashboard.html">{{data:text-visao-geral}}</a></li>
+                    <li><a class="is-current" href="articles.html" aria-current="page">{{data:text-artigos-e-conteudos}}</a></li>
+                    <li><a href="settings.html">{{data:text-configuracoes}}</a></li>
+                    <li><a href="activities.html">{{data:text-atividades}}</a></li>
+                    <li><a href="security.html">{{data:text-seguranca}}</a></li>
+                    <li><a href="campaigns.html">{{data:text-marketing-e-vendas}}</a></li>
                 </ul>
-                <p class="admin-navigation-heading">Páginas públicas</p>
-                <ul class="admin-navigation-list"><li><a href="../artigos.html">Artigos</a></li><li><a href="../inicio.html">Início</a></li><li><a href="../projectos.html">Projetos</a></li></ul>
+                <p class="admin-navigation-heading">{{data:text-paginas-publicas}}</p>
+                <ul class="admin-navigation-list"><li><a href="../public/articles.html">{{data:text-artigos}}</a></li><li><a href="../public/index.html">{{data:text-inicio}}</a></li><li><a href="../public/projects.html">{{data:text-projetos}}</a></li></ul>
             </nav>
             <section id="admin-account-summary" class="admin-account-summary" aria-labelledby="admin-account-heading">
-                <h2 id="admin-account-heading">Sessão administrativa</h2><p id="admin-account-name">Nome do administrador</p><p id="admin-account-role">Perfil de acesso</p>
-                <p id="admin-session-status" role="status" aria-live="polite">Estado da sessão por confirmar.</p>
+                <h2 id="admin-account-heading">{{data:text-sessao-administrativa}}</h2><p id="admin-account-name">{{data:text-nome-do-administrador}}</p><p id="admin-account-role">{{data:text-perfil-de-acesso}}</p>
+                <p id="admin-session-status" role="status" aria-live="polite">{{data:text-estado-da-sessao-por-confirmar}}</p>
             </section>
         </aside>
 
         <main id="main-content" class="admin-main" tabindex="-1">
-            <nav id="admin-breadcrumbs" aria-label="Localização"><ol><li><a href="admin.html">Administração</a></li><li aria-current="page">Artigos e conteúdos</li></ol></nav>
+            <nav id="admin-breadcrumbs" aria-label="{{data:text-localizacao}}"><ol><li><a href="dashboard.html">{{data:text-administracao}}</a></li><li aria-current="page">{{data:text-artigos-e-conteudos}}</li></ol></nav>
             <header id="articles-page-heading" class="admin-page-heading">
-                <div><p class="admin-eyebrow">Gestão editorial</p><h1 id="articles-page-title">Artigos e conteúdos</h1>
-                    <p id="articles-page-description">Organiza os artigos, acompanha o estado editorial e prepara cada publicação para a experiência de leitura pública.</p></div>
-                <div class="admin-page-heading-actions" role="group" aria-label="Ações editoriais principais">
-                    <button id="articles-create-button" type="button" data-action="create-article">Criar artigo</button>
-                    <button type="button" data-action="open-article-guide">Guia editorial</button>
+                <div><p class="admin-eyebrow">{{data:text-gestao-editorial}}</p><h1 id="articles-page-title">{{data:text-artigos-e-conteudos}}</h1>
+                    <p id="articles-page-description">{{data:text-organiza-os-artigos-acompanha-o-estado-editorial}}</p></div>
+                <div class="admin-page-heading-actions" role="group" aria-label="{{data:text-acoes-editoriais-principais}}">
+                    <button id="articles-create-button" type="button" data-action="create-article">{{data:text-criar-artigo}}</button>
+                    <button type="button" data-action="open-article-guide">{{data:text-guia-editorial}}</button>
                 </div>
             </header>
-            <section id="articles-feedback-region" aria-label="Estado da gestão editorial" aria-live="polite" aria-atomic="true">
-                <p id="articles-feedback">A gestão editorial ainda não está ligada a um serviço de dados.</p>
+            <section id="articles-feedback-region" aria-label="{{data:text-estado-da-gestao-editorial}}" aria-live="polite" aria-atomic="true">
+                <p id="articles-feedback">{{data:text-a-gestao-editorial-ainda-nao-esta-ligada-a-um-se}}</p>
             </section>
 
             <!-- Indicadores de estado da biblioteca editorial. -->
             <section id="articles-kpi-section" aria-labelledby="articles-kpi-title">
-                <header><p class="admin-eyebrow">Estado da biblioteca</p><h2 id="articles-kpi-title">Resumo editorial</h2></header>
+                <header><p class="admin-eyebrow">{{data:text-estado-da-biblioteca}}</p><h2 id="articles-kpi-title">{{data:text-resumo-editorial}}</h2></header>
                 <div id="articles-kpi-grid" class="admin-kpi-grid" data-articles-widget="summary">
-                    <article class="admin-kpi-card"><h3>Todos os artigos</h3><output id="articles-total-count" aria-live="polite">—</output><p>Registos editoriais existentes.</p></article>
-                    <article class="admin-kpi-card"><h3>Publicados</h3><output id="articles-published-count" aria-live="polite">—</output><p>Conteúdos visíveis ao público.</p></article>
-                    <article class="admin-kpi-card"><h3>Rascunhos</h3><output id="articles-draft-count" aria-live="polite">—</output><p>Conteúdos ainda não publicados.</p></article>
-                    <article class="admin-kpi-card"><h3>Agendados</h3><output id="articles-scheduled-count" aria-live="polite">—</output><p>Conteúdos com publicação futura definida.</p></article>
-                    <article class="admin-kpi-card"><h3>A aguardar revisão</h3><output id="articles-review-count" aria-live="polite">—</output><p>Conteúdos que precisam de validação editorial.</p></article>
-                    <article class="admin-kpi-card"><h3>Arquivados</h3><output id="articles-archived-count" aria-live="polite">—</output><p>Conteúdos retirados da publicação ativa.</p></article>
+                    <article class="admin-kpi-card"><h3>{{data:text-todos-os-artigos}}</h3><output id="articles-total-count" aria-live="polite">{{data:text-content}}</output><p>{{data:text-registos-editoriais-existentes}}</p></article>
+                    <article class="admin-kpi-card"><h3>{{data:text-publicados}}</h3><output id="articles-published-count" aria-live="polite">{{data:text-content}}</output><p>{{data:text-conteudos-visiveis-ao-publico}}</p></article>
+                    <article class="admin-kpi-card"><h3>{{data:text-rascunhos}}</h3><output id="articles-draft-count" aria-live="polite">{{data:text-content}}</output><p>{{data:text-conteudos-ainda-nao-publicados}}</p></article>
+                    <article class="admin-kpi-card"><h3>{{data:text-agendados}}</h3><output id="articles-scheduled-count" aria-live="polite">{{data:text-content}}</output><p>{{data:text-conteudos-com-publicacao-futura-definida}}</p></article>
+                    <article class="admin-kpi-card"><h3>{{data:text-a-aguardar-revisao}}</h3><output id="articles-review-count" aria-live="polite">{{data:text-content}}</output><p>{{data:text-conteudos-que-precisam-de-validacao-editorial}}</p></article>
+                    <article class="admin-kpi-card"><h3>{{data:text-arquivados}}</h3><output id="articles-archived-count" aria-live="polite">{{data:text-content}}</output><p>{{data:text-conteudos-retirados-da-publicacao-ativa}}</p></article>
                 </div>
             </section>
 
             <!-- Navegação interna por âncoras HTML, utilizável mesmo sem JavaScript. -->
-            <nav id="articles-workspace-navigation" class="articles-workspace-navigation" aria-label="Áreas da gestão editorial">
-                <ul><li><a href="#articles-library-section">Biblioteca</a></li><li><a href="#article-editor-section">Editor</a></li><li><a href="#article-preview-section">Pré-visualização</a></li>
-                    <li><a href="#article-scheduling-section">Agendamento</a></li><li><a href="#article-taxonomy-section">Categorias e etiquetas</a></li><li><a href="#article-history-section">Histórico</a></li></ul>
+            <nav id="articles-workspace-navigation" class="articles-workspace-navigation" aria-label="{{data:text-areas-da-gestao-editorial}}">
+                <ul><li><a href="#articles-library-section">{{data:text-biblioteca}}</a></li><li><a href="#article-editor-section">{{data:text-editor}}</a></li><li><a href="#article-preview-section">{{data:text-pre-visualizacao}}</a></li>
+                    <li><a href="#article-scheduling-section">{{data:text-agendamento}}</a></li><li><a href="#article-taxonomy-section">{{data:text-categorias-e-etiquetas}}</a></li><li><a href="#article-history-section">{{data:text-historico}}</a></li></ul>
             </nav>
 
             <!-- BIBLIOTECA: pesquisa, filtros, ações em lote, tabela e paginação. -->
             <section id="articles-library-section" aria-labelledby="articles-library-title">
-                <header><p class="admin-eyebrow">Biblioteca editorial</p><h2 id="articles-library-title">Artigos existentes</h2>
-                    <p id="articles-library-description">Pesquisa e filtra os conteúdos por título, categoria, estado ou autor.</p><p id="articles-result-count" aria-live="polite">Resultados: —</p></header>
+                <header><p class="admin-eyebrow">{{data:text-biblioteca-editorial}}</p><h2 id="articles-library-title">{{data:text-artigos-existentes}}</h2>
+                    <p id="articles-library-description">{{data:text-pesquisa-e-filtra-os-conteudos-por-titulo-catego}}</p><p id="articles-result-count" aria-live="polite">{{data:text-resultados}}</p></header>
                 <form id="article-filters" action="articles.html" method="get">
-                    <div class="admin-field"><label for="articles-search">Pesquisar artigos</label><input id="articles-search" name="q" type="search" placeholder="Título, resumo ou palavra-chave" autocomplete="off"></div>
-                    <div class="admin-field"><label for="articles-status-filter">Estado editorial</label>
-                        <select id="articles-status-filter" name="status" data-article-filter="status"><option value="all">Todos os estados</option><option value="draft">Rascunho</option><option value="review">Em revisão</option><option value="scheduled">Agendado</option><option value="published">Publicado</option><option value="archived">Arquivado</option></select></div>
-                    <div class="admin-field"><label for="articles-category-filter">Categoria pública</label>
-                        <select id="articles-category-filter" name="category" data-article-filter="category"><option value="all">Todas as categorias</option><option value="design">Design</option><option value="development">Development</option><option value="stories">Stories</option><option value="uncategorized">Sem categoria</option></select></div>
-                    <div class="admin-field"><label for="articles-author-filter">Autor</label><select id="articles-author-filter" name="author" data-article-filter="author"><option value="all">Todos os autores</option></select></div>
-                    <div class="admin-field"><label for="articles-sort">Ordenar por</label>
-                        <select id="articles-sort" name="sort" data-article-filter="sort"><option value="updated-desc">Atualização mais recente</option><option value="created-desc">Criação mais recente</option><option value="title-asc">Título A–Z</option><option value="published-desc">Publicação mais recente</option></select></div>
-                    <div class="admin-form-actions"><button type="submit" data-action="filter-articles">Aplicar filtros</button><button type="reset" data-action="reset-article-filters">Limpar</button></div>
+                    <div class="admin-field"><label for="articles-search">{{data:text-pesquisar-artigos}}</label><input id="articles-search" name="q" type="search" placeholder="{{data:text-titulo-resumo-ou-palavra-chave}}" autocomplete="off"></div>
+                    <div class="admin-field"><label for="articles-status-filter">{{data:text-estado-editorial}}</label>
+                        <select id="articles-status-filter" name="status" data-article-filter="status"><option value="{{data:text-all}}">{{data:text-todos-os-estados}}</option><option value="{{data:text-draft}}">{{data:text-rascunho}}</option><option value="{{data:text-review}}">{{data:text-em-revisao}}</option><option value="{{data:text-scheduled}}">{{data:text-agendado}}</option><option value="{{data:text-published}}">{{data:text-publicado}}</option><option value="{{data:text-archived}}">{{data:text-arquivado}}</option></select></div>
+                    <div class="admin-field"><label for="articles-category-filter">{{data:text-categoria-publica}}</label>
+                        <select id="articles-category-filter" name="category" data-article-filter="category"><option value="{{data:text-all}}">{{data:text-todas-as-categorias}}</option><option value="{{data:text-perspectivas}}">{{data:text-perspectivas-2}}</option><option value="{{data:text-orientacao}}">{{data:text-orientacao-2}}</option><option value="{{data:text-aprendizagem}}">{{data:text-aprendizagem-2}}</option><option value="{{data:text-oportunidades}}">{{data:text-oportunidades-2}}</option><option value="{{data:text-uncategorized}}">{{data:text-sem-categoria}}</option></select></div>
+                    <div class="admin-field"><label for="articles-author-filter">{{data:text-autor}}</label><select id="articles-author-filter" name="author" data-article-filter="author"><option value="{{data:text-all}}">{{data:text-todos-os-autores}}</option></select></div>
+                    <div class="admin-field"><label for="articles-sort">{{data:text-ordenar-por}}</label>
+                        <select id="articles-sort" name="sort" data-article-filter="sort"><option value="{{data:text-updated-desc}}">{{data:text-atualizacao-mais-recente}}</option><option value="{{data:text-created-desc}}">{{data:text-criacao-mais-recente}}</option><option value="{{data:text-title-asc}}">{{data:text-titulo-az}}</option><option value="{{data:text-published-desc}}">{{data:text-publicacao-mais-recente}}</option></select></div>
+                    <div class="admin-form-actions"><button type="submit" data-action="filter-articles">{{data:text-aplicar-filtros}}</button><button type="reset" data-action="reset-article-filters">{{data:text-limpar}}</button></div>
                 </form>
-                <div id="articles-bulk-actions" role="group" aria-label="Ações em lote">
-                    <p id="articles-selection-count" aria-live="polite">Nenhum artigo selecionado.</p>
-                    <button type="button" data-action="bulk-change-status" disabled>Alterar estado</button>
-                    <button type="button" data-action="bulk-archive-articles" disabled>Arquivar selecionados</button>
-                    <button type="button" data-action="bulk-delete-articles" disabled>Eliminar selecionados</button>
+                <div id="articles-bulk-actions" role="group" aria-label="{{data:text-acoes-em-lote}}">
+                    <p id="articles-selection-count" aria-live="polite">{{data:text-nenhum-artigo-selecionado}}</p>
+                    <button type="button" data-action="bulk-change-status" disabled>{{data:text-alterar-estado}}</button>
+                    <button type="button" data-action="bulk-archive-articles" disabled>{{data:text-arquivar-selecionados}}</button>
+                    <button type="button" data-action="bulk-delete-articles" disabled>{{data:text-eliminar-selecionados}}</button>
                 </div>
-                <div class="admin-table-wrapper" role="region" aria-label="Biblioteca de artigos" tabindex="0">
+                <div class="admin-table-wrapper" role="region" aria-label="{{data:text-biblioteca-de-artigos}}" tabindex="0">
                     <table id="articles-table">
-                        <caption>Lista editorial e respetivo estado de publicação</caption>
-                        <thead><tr><th scope="col"><label for="articles-select-all">Selecionar todos</label><input id="articles-select-all" type="checkbox" data-action="select-all-articles" aria-label="Selecionar todos os artigos visíveis"></th>
-                            <th scope="col">Título</th><th scope="col">Categoria</th><th scope="col">Estado</th><th scope="col">Autor</th><th scope="col">Atualizado</th><th scope="col">Publicação</th><th scope="col">Ações</th></tr></thead>
-                        <tbody id="articles-table-body" aria-live="polite"><tr><td colspan="8">A lista será carregada quando o serviço editorial estiver disponível.</td></tr></tbody>
+                        <caption>{{data:text-lista-editorial-e-respetivo-estado-de-publicacao}}</caption>
+                        <thead><tr><th scope="col"><label for="articles-select-all">{{data:text-selecionar-todos}}</label><input id="articles-select-all" type="checkbox" data-action="select-all-articles" aria-label="{{data:text-selecionar-todos-os-artigos-visiveis}}"></th>
+                            <th scope="col">{{data:text-titulo}}</th><th scope="col">{{data:text-categoria}}</th><th scope="col">{{data:text-estado}}</th><th scope="col">{{data:text-autor}}</th><th scope="col">{{data:text-atualizado}}</th><th scope="col">{{data:text-publicacao}}</th><th scope="col">{{data:text-acoes}}</th></tr></thead>
+                        <tbody id="articles-table-body" aria-live="polite"><tr><td colspan="8">{{data:text-a-lista-sera-carregada-quando-o-servico-editoria}}</td></tr></tbody>
                     </table>
                 </div>
-                <nav id="articles-pagination" aria-label="Paginação da biblioteca de artigos"><p id="articles-pagination-status">Página — de —</p>
-                    <div role="group" class="group-buttons" aria-label="Controlos de paginação"><button type="button" data-action="articles-previous-page" disabled>Anterior</button><button type="button" data-action="articles-next-page" disabled>Seguinte</button></div></nav>
+                <nav id="articles-pagination" aria-label="{{data:text-paginacao-da-biblioteca-de-artigos}}"><p id="articles-pagination-status">{{data:text-pagina-de}}</p>
+                    <div role="group" class="group-buttons" aria-label="{{data:text-controlos-de-paginacao}}"><button type="button" data-action="articles-previous-page" disabled>{{data:text-anterior}}</button><button type="button" data-action="articles-next-page" disabled>{{data:text-seguinte}}</button></div></nav>
             </section>
 
             <!-- EDITOR DE ARTIGO: cada campo tem ID único e label associado. -->
             <section id="article-editor-section" aria-labelledby="article-editor-heading">
-                <header><p class="admin-eyebrow">Composição editorial</p><h2 id="article-editor-heading">Editor de artigo</h2>
-                    <p id="article-editor-help">Preenche os dados, organiza o conteúdo e guarda uma versão antes de publicar.</p>
-                    <p id="article-editor-status" role="status" aria-live="polite">Nenhum artigo selecionado</p></header>
+                <header><p class="admin-eyebrow">{{data:text-composicao-editorial}}</p><h2 id="article-editor-heading">{{data:text-editor-de-artigo}}</h2>
+                    <p id="article-editor-help">{{data:text-preenche-os-dados-organiza-o-conteudo-e-guarda-u}}</p>
+                    <p id="article-editor-status" role="status" aria-live="polite">{{data:text-nenhum-artigo-selecionado-2}}</p></header>
                 <form id="article-editor-form" action="articles.html" method="post" enctype="multipart/form-data">
                     <input id="article-editor-id" name="article_id" type="hidden" value=""><input id="article-editor-version" name="version" type="hidden" value="">
-                    <fieldset id="article-basic-information"><legend>Identificação do artigo</legend>
-                        <div class="admin-field"><label for="article-editor-title">Título principal *</label><input id="article-editor-title" name="title" type="text" maxlength="180" required aria-describedby="article-title-help"><p id="article-title-help">Título apresentado no cartão e no leitor público.</p></div>
-                        <div class="admin-field"><label for="article-editor-subtitle">Subtítulo</label><input id="article-editor-subtitle" name="subtitle" type="text" maxlength="240"></div>
-                        <div class="admin-field"><label for="article-editor-slug">Endereço / slug</label><input id="article-editor-slug" name="slug" type="text" maxlength="180" autocomplete="off" aria-describedby="article-slug-help"><p id="article-slug-help">Deve ser único, legível e estável.</p></div>
-                        <div class="admin-field"><label for="article-editor-summary">Resumo</label><textarea id="article-editor-summary" name="summary" rows="4" maxlength="500" aria-describedby="article-summary-help"></textarea><p id="article-summary-help">Texto curto dos cartões e metadados de partilha.</p></div>
+                    <fieldset id="article-basic-information"><legend>{{data:text-identificacao-do-artigo}}</legend>
+                        <div class="admin-field"><label for="article-editor-title">{{data:text-titulo-principal}}</label><input id="article-editor-title" name="title" type="text" maxlength="180" required aria-describedby="article-title-help"><p id="article-title-help">{{data:text-titulo-apresentado-no-cartao-e-no-leitor-publico}}</p></div>
+                        <div class="admin-field"><label for="article-editor-subtitle">{{data:text-subtitulo}}</label><input id="article-editor-subtitle" name="subtitle" type="text" maxlength="240"></div>
+                        <div class="admin-field"><label for="article-editor-slug">{{data:text-endereco-slug}}</label><input id="article-editor-slug" name="slug" type="text" maxlength="180" autocomplete="off" aria-describedby="article-slug-help"><p id="article-slug-help">{{data:text-deve-ser-unico-legivel-e-estavel}}</p></div>
+                        <div class="admin-field"><label for="article-editor-summary">{{data:text-resumo}}</label><textarea id="article-editor-summary" name="summary" rows="4" maxlength="500" aria-describedby="article-summary-help"></textarea><p id="article-summary-help">{{data:text-texto-curto-dos-cartoes-e-metadados-de-partilha}}</p></div>
                     </fieldset>
-                    <fieldset id="article-taxonomy-fields"><legend>Organização do conteúdo</legend>
-                        <div class="admin-field"><label for="article-editor-category">Categoria principal</label><select id="article-editor-category" name="category"><option value="">Selecionar categoria</option><option value="design">Design</option><option value="development">Development</option><option value="stories">Stories</option></select></div>
-                        <div class="admin-field"><label for="article-editor-tags">Etiquetas</label><input id="article-editor-tags" name="tags" type="text" aria-describedby="article-tags-help"><p id="article-tags-help">As etiquetas devem ser guardadas como registos relacionados.</p></div>
-                        <div class="admin-field"><label for="article-editor-content-type">Modelo de apresentação</label><select id="article-editor-content-type" name="content_type"><option value="standard">Artigo padrão</option><option value="story">História</option><option value="learning">Conteúdo de aprendizagem</option></select></div>
-                        <div class="admin-field"><label for="article-editor-featured">Destaque editorial</label><select id="article-editor-featured" name="featured"><option value="false">Não destacar</option><option value="true">Destacar</option></select></div>
+                    <fieldset id="article-taxonomy-fields"><legend>{{data:text-organizacao-do-conteudo}}</legend>
+                        <div class="admin-field"><label for="article-editor-category">{{data:text-categoria-principal}}</label><select id="article-editor-category" name="category"><option value="">{{data:text-selecionar-categoria}}</option><option value="{{data:text-perspectivas}}">{{data:text-perspectivas-2}}</option><option value="{{data:text-orientacao}}">{{data:text-orientacao-2}}</option><option value="{{data:text-aprendizagem}}">{{data:text-aprendizagem-2}}</option><option value="{{data:text-oportunidades}}">{{data:text-oportunidades-2}}</option></select></div>
+                        <div class="admin-field"><label for="article-editor-tags">{{data:text-etiquetas}}</label><input id="article-editor-tags" name="tags" type="text" aria-describedby="article-tags-help"><p id="article-tags-help">{{data:text-as-etiquetas-devem-ser-guardadas-como-registos-r}}</p></div>
+                        <div class="admin-field"><label for="article-editor-content-type">{{data:text-modelo-de-apresentacao}}</label><select id="article-editor-content-type" name="content_type"><option value="{{data:text-standard}}">{{data:text-artigo-padrao}}</option><option value="{{data:text-story}}">{{data:text-historia}}</option><option value="{{data:text-learning}}">{{data:text-conteudo-de-aprendizagem}}</option></select></div>
+                        <div class="admin-field"><label for="article-editor-featured">{{data:text-destaque-editorial}}</label><select id="article-editor-featured" name="featured"><option value="{{data:text-false}}">{{data:text-nao-destacar}}</option><option value="{{data:text-true}}">{{data:text-destacar}}</option></select></div>
                     </fieldset>
-                    <fieldset id="article-cover-fields"><legend>Capa e imagem principal</legend>
-                        <div class="admin-field"><label for="article-editor-cover-file">Selecionar ficheiro de capa</label><input id="article-editor-cover-file" name="cover_file" type="file" accept="image/png,image/jpeg,image/webp,image/avif"><p id="article-cover-upload-help">A validação real deverá ocorrer no servidor.</p></div>
-                        <div class="admin-field"><label for="article-editor-cover-url">Endereço da capa existente</label><input id="article-editor-cover-url" name="cover_url" type="url" inputmode="url"></div>
-                        <div class="admin-field"><label for="article-editor-cover-alt">Texto alternativo da capa</label><input id="article-editor-cover-alt" name="cover_alt" type="text" maxlength="300"></div>
-                        <figure id="article-editor-cover-preview-region"><img id="article-editor-cover-preview" alt="Pré-visualização da capa selecionada" width="640" height="360"><figcaption id="article-editor-cover-caption">Nenhuma imagem selecionada.</figcaption></figure>
+                    <fieldset id="article-cover-fields"><legend>{{data:text-capa-e-imagem-principal}}</legend>
+                        <div class="admin-field"><label for="article-editor-cover-file">{{data:text-selecionar-ficheiro-de-capa}}</label><input id="article-editor-cover-file" name="cover_file" type="file" accept="image/png,image/jpeg,image/webp,image/avif"><p id="article-cover-upload-help">{{data:text-a-validacao-real-devera-ocorrer-no-servidor}}</p></div>
+                        <div class="admin-field"><label for="article-editor-cover-url">{{data:text-endereco-da-capa-existente}}</label><input id="article-editor-cover-url" name="cover_url" type="url" inputmode="url"></div>
+                        <div class="admin-field"><label for="article-editor-cover-alt">{{data:text-texto-alternativo-da-capa}}</label><input id="article-editor-cover-alt" name="cover_alt" type="text" maxlength="300"></div>
+                        <figure id="article-editor-cover-preview-region"><img id="article-editor-cover-preview" alt="{{data:text-pre-visualizacao-da-capa-selecionada}}" width="640" height="360"><figcaption id="article-editor-cover-caption">{{data:text-nenhuma-imagem-selecionada}}</figcaption></figure>
                     </fieldset>
-                    <fieldset id="article-body-fields"><legend>Corpo do artigo</legend>
-                        <div class="admin-field"><label for="article-editor-content">Conteúdo principal *</label><textarea id="article-editor-content" name="content" rows="24" required aria-describedby="article-content-help"></textarea>
-                            <p id="article-content-help">A futura camada editorial deverá suportar blocos estruturados, validação, sanitização e hierarquia semântica.</p></div>
-                        <div id="article-content-tools" role="group" aria-label="Tipos de bloco de conteúdo">
-                            <button type="button" data-action="insert-block" data-block-type="paragraph">Adicionar parágrafo</button><button type="button" data-action="insert-block" data-block-type="heading">Adicionar título</button>
-                            <button type="button" data-action="insert-block" data-block-type="quote">Adicionar citação</button><button type="button" data-action="insert-block" data-block-type="list">Adicionar lista</button>
-                            <button type="button" data-action="insert-block" data-block-type="image">Adicionar imagem</button><button type="button" data-action="insert-block" data-block-type="video">Adicionar vídeo</button>
-                            <button type="button" data-action="insert-block" data-block-type="code">Adicionar bloco de código</button>
+                    <fieldset id="article-body-fields"><legend>{{data:text-corpo-do-artigo}}</legend>
+                        <div class="admin-field"><label for="article-editor-content">{{data:text-conteudo-principal}}</label><textarea id="article-editor-content" name="content" rows="24" required aria-describedby="article-content-help"></textarea>
+                            <p id="article-content-help">{{data:text-a-futura-camada-editorial-devera-suportar-blocos}}</p></div>
+                        <div id="article-content-tools" role="group" aria-label="{{data:text-tipos-de-bloco-de-conteudo}}">
+                            <button type="button" data-action="insert-block" data-block-type="paragraph">{{data:text-adicionar-paragrafo}}</button><button type="button" data-action="insert-block" data-block-type="heading">{{data:text-adicionar-titulo}}</button>
+                            <button type="button" data-action="insert-block" data-block-type="quote">{{data:text-adicionar-citacao}}</button><button type="button" data-action="insert-block" data-block-type="list">{{data:text-adicionar-lista}}</button>
+                            <button type="button" data-action="insert-block" data-block-type="image">{{data:text-adicionar-imagem}}</button><button type="button" data-action="insert-block" data-block-type="video">{{data:text-adicionar-video}}</button>
+                            <button type="button" data-action="insert-block" data-block-type="code">{{data:text-adicionar-bloco-de-codigo}}</button>
                         </div>
                     </fieldset>
-                    <fieldset id="article-outline-fields"><legend>Estrutura e tópicos</legend>
-                        <div class="admin-field"><label for="article-editor-introduction">Introdução / abertura</label><textarea id="article-editor-introduction" name="introduction" rows="5"></textarea></div>
-                        <div class="admin-field"><label for="article-editor-outline">Índice e tópicos</label><textarea id="article-editor-outline" name="outline" rows="8" aria-describedby="article-outline-help"></textarea><p id="article-outline-help">Cada tópico deverá ter identificador, título, ordem e conteúdo associado.</p></div>
-                        <div class="admin-field"><label for="article-editor-key-points">Pontos-chave</label><textarea id="article-editor-key-points" name="key_points" rows="5"></textarea></div>
+                    <fieldset id="article-outline-fields"><legend>{{data:text-estrutura-e-topicos}}</legend>
+                        <div class="admin-field"><label for="article-editor-introduction">{{data:text-introducao-abertura}}</label><textarea id="article-editor-introduction" name="introduction" rows="5"></textarea></div>
+                        <div class="admin-field"><label for="article-editor-outline">{{data:text-indice-e-topicos}}</label><textarea id="article-editor-outline" name="outline" rows="8" aria-describedby="article-outline-help"></textarea><p id="article-outline-help">{{data:text-cada-topico-devera-ter-identificador-titulo-orde}}</p></div>
+                        <div class="admin-field"><label for="article-editor-key-points">{{data:text-pontos-chave}}</label><textarea id="article-editor-key-points" name="key_points" rows="5"></textarea></div>
                     </fieldset>
-                    <fieldset id="article-gallery-fields"><legend>Galeria de imagens</legend>
-                        <div class="admin-field"><label for="article-gallery-items">Itens da galeria</label><textarea id="article-gallery-items" name="gallery_items" rows="6" aria-describedby="article-gallery-help"></textarea><p id="article-gallery-help">Permitir ordenar, legendar, substituir e remover cada item.</p></div>
-                        <div class="admin-field"><label for="article-gallery-navigation">Navegação da galeria</label><select id="article-gallery-navigation" name="gallery_navigation"><option value="enabled">Ativa</option><option value="disabled">Desativada</option></select></div>
+                    <fieldset id="article-gallery-fields"><legend>{{data:text-galeria-de-imagens}}</legend>
+                        <div class="admin-field"><label for="article-gallery-items">{{data:text-itens-da-galeria}}</label><textarea id="article-gallery-items" name="gallery_items" rows="6" aria-describedby="article-gallery-help"></textarea><p id="article-gallery-help">{{data:text-permitir-ordenar-legendar-substituir-e-remover-c}}</p></div>
+                        <div class="admin-field"><label for="article-gallery-navigation">{{data:text-navegacao-da-galeria}}</label><select id="article-gallery-navigation" name="gallery_navigation"><option value="{{data:text-enabled}}">{{data:text-ativa}}</option><option value="{{data:text-disabled}}">{{data:text-desativada}}</option></select></div>
                     </fieldset>
-                    <fieldset id="article-engagement-fields"><legend>Interação e complementos</legend>
-                        <div class="admin-field"><label for="article-editor-comments-mode">Comentários destacados</label><select id="article-editor-comments-mode" name="comments_mode"><option value="none">Sem comentários destacados</option><option value="selected">Selecionar comentários aprovados</option></select></div>
-                        <div class="admin-field"><label for="article-editor-related">Artigos relacionados</label><textarea id="article-editor-related" name="related_articles" rows="4"></textarea></div>
-                        <div class="admin-field"><label for="article-editor-audio">Recurso de áudio associado</label><input id="article-editor-audio" name="audio_url" type="url" inputmode="url"></div>
-                        <div class="admin-field"><label for="article-editor-reading-time">Tempo de leitura estimado</label><input id="article-editor-reading-time" name="reading_time" type="number" min="1" step="1"></div>
+                    <fieldset id="article-engagement-fields"><legend>{{data:text-interacao-e-complementos}}</legend>
+                        <div class="admin-field"><label for="article-editor-comments-mode">{{data:text-comentarios-destacados}}</label><select id="article-editor-comments-mode" name="comments_mode"><option value="{{data:text-none}}">{{data:text-sem-comentarios-destacados}}</option><option value="{{data:text-selected}}">{{data:text-selecionar-comentarios-aprovados}}</option></select></div>
+                        <div class="admin-field"><label for="article-editor-related">{{data:text-artigos-relacionados}}</label><textarea id="article-editor-related" name="related_articles" rows="4"></textarea></div>
+                        <div class="admin-field"><label for="article-editor-audio">{{data:text-recurso-de-audio-associado}}</label><input id="article-editor-audio" name="audio_url" type="url" inputmode="url"></div>
+                        <div class="admin-field"><label for="article-editor-reading-time">{{data:text-tempo-de-leitura-estimado}}</label><input id="article-editor-reading-time" name="reading_time" type="number" min="1" step="1"></div>
                     </fieldset>
-                    <fieldset id="article-publication-fields"><legend>Autoria e publicação</legend>
-                        <div class="admin-field"><label for="article-editor-author">Autor</label><input id="article-editor-author" name="author" type="text" maxlength="120"></div>
-                        <div class="admin-field"><label for="article-editor-state">Estado editorial</label><select id="article-editor-state" name="status"><option value="draft">Rascunho</option><option value="review">Em revisão</option><option value="scheduled">Agendado</option><option value="published">Publicado</option><option value="archived">Arquivado</option></select></div>
-                        <div class="admin-field"><label for="article-editor-published-at">Data de publicação</label><input id="article-editor-published-at" name="published_at" type="datetime-local"></div>
-                        <div class="admin-field"><label for="article-editor-expiry">Data de despublicação</label><input id="article-editor-expiry" name="expires_at" type="datetime-local"></div>
-                        <div class="admin-field"><label for="article-editor-reviewer">Responsável pela revisão</label><input id="article-editor-reviewer" name="reviewer" type="text" maxlength="120"></div>
+                    <fieldset id="article-publication-fields"><legend>{{data:text-autoria-e-publicacao}}</legend>
+                        <div class="admin-field"><label for="article-editor-author">{{data:text-autor}}</label><input id="article-editor-author" name="author" type="text" maxlength="120"></div>
+                        <div class="admin-field"><label for="article-editor-state">{{data:text-estado-editorial}}</label><select id="article-editor-state" name="status"><option value="{{data:text-draft}}">{{data:text-rascunho}}</option><option value="{{data:text-review}}">{{data:text-em-revisao}}</option><option value="{{data:text-scheduled}}">{{data:text-agendado}}</option><option value="{{data:text-published}}">{{data:text-publicado}}</option><option value="{{data:text-archived}}">{{data:text-arquivado}}</option></select></div>
+                        <div class="admin-field"><label for="article-editor-published-at">{{data:text-data-de-publicacao}}</label><input id="article-editor-published-at" name="published_at" type="datetime-local"></div>
+                        <div class="admin-field"><label for="article-editor-expiry">{{data:text-data-de-despublicacao}}</label><input id="article-editor-expiry" name="expires_at" type="datetime-local"></div>
+                        <div class="admin-field"><label for="article-editor-reviewer">{{data:text-responsavel-pela-revisao}}</label><input id="article-editor-reviewer" name="reviewer" type="text" maxlength="120"></div>
                     </fieldset>
-                    <fieldset id="article-seo-fields"><legend>Pesquisa e partilha</legend>
-                        <div class="admin-field"><label for="article-seo-title">Título para motores de pesquisa</label><input id="article-seo-title" name="seo_title" type="text" maxlength="70"></div>
-                        <div class="admin-field"><label for="article-seo-description">Descrição para motores de pesquisa</label><textarea id="article-seo-description" name="seo_description" rows="3" maxlength="180"></textarea></div>
-                        <div class="admin-field"><label for="article-canonical-url">URL canónico</label><input id="article-canonical-url" name="canonical_url" type="url" inputmode="url"></div>
-                        <div class="admin-field"><label for="article-social-image">Imagem para partilha</label><input id="article-social-image" name="social_image" type="url" inputmode="url"></div>
-                        <div class="admin-field"><label for="article-robots-policy">Indexação</label><select id="article-robots-policy" name="robots"><option value="index,follow">Indexar e seguir ligações</option><option value="noindex,follow">Não indexar, seguir ligações</option></select></div>
+                    <fieldset id="article-seo-fields"><legend>{{data:text-pesquisa-e-partilha}}</legend>
+                        <div class="admin-field"><label for="article-seo-title">{{data:text-titulo-para-motores-de-pesquisa}}</label><input id="article-seo-title" name="seo_title" type="text" maxlength="70"></div>
+                        <div class="admin-field"><label for="article-seo-description">{{data:text-descricao-para-motores-de-pesquisa}}</label><textarea id="article-seo-description" name="seo_description" rows="3" maxlength="180"></textarea></div>
+                        <div class="admin-field"><label for="article-canonical-url">{{data:text-url-canonico}}</label><input id="article-canonical-url" name="canonical_url" type="url" inputmode="url"></div>
+                        <div class="admin-field"><label for="article-social-image">{{data:text-imagem-para-partilha}}</label><input id="article-social-image" name="social_image" type="url" inputmode="url"></div>
+                        <div class="admin-field"><label for="article-robots-policy">{{data:text-indexacao}}</label><select id="article-robots-policy" name="robots"><option value="{{data:text-index-follow}}">{{data:text-indexar-e-seguir-ligacoes}}</option><option value="{{data:text-noindex-follow}}">{{data:text-nao-indexar-seguir-ligacoes}}</option></select></div>
                     </fieldset>
-                    <div id="article-editor-actions" class="admin-form-actions" role="group" aria-label="Ações do editor">
-                        <button type="submit" name="intent" value="draft" data-action="save-draft">Guardar rascunho</button>
-                        <button type="button" data-action="preview-article">Pré-visualizar</button>
-                        <button type="submit" name="intent" value="review" data-action="send-article-review">Enviar para revisão</button>
-                        <button type="submit" name="intent" value="publish" data-action="publish-article">Publicar</button>
-                        <button type="button" data-action="schedule-article">Agendar publicação</button>
-                        <button type="button" data-action="delete-article">Eliminar artigo</button>
+                    <div id="article-editor-actions" class="admin-form-actions" role="group" aria-label="{{data:text-acoes-do-editor}}">
+                        <button type="submit" name="intent" value="{{data:text-draft}}" data-action="save-draft">{{data:text-guardar-rascunho}}</button>
+                        <button type="button" data-action="preview-article">{{data:text-pre-visualizar}}</button>
+                        <button type="submit" name="intent" value="{{data:text-review}}" data-action="send-article-review">{{data:text-enviar-para-revisao}}</button>
+                        <button type="submit" name="intent" value="{{data:text-publish}}" data-action="publish-article">{{data:text-publicar}}</button>
+                        <button type="button" data-action="schedule-article">{{data:text-agendar-publicacao}}</button>
+                        <button type="button" data-action="delete-article">{{data:text-eliminar-artigo}}</button>
                     </div>
                 </form>
             </section>
 
             <!-- Pré-visualização com estrutura textual semelhante ao leitor público. -->
             <section id="article-preview-section" aria-labelledby="article-preview-heading">
-                <header><p class="admin-eyebrow">Verificação antes da publicação</p><h2 id="article-preview-heading">Pré-visualização</h2><p id="article-preview-description">Confirma hierarquia, textos, recursos visuais e adaptação do conteúdo.</p>
-                    <div role="group" aria-label="Modo de pré-visualização"><button type="button" data-action="preview-desktop">Ecrã largo</button><button type="button" data-action="preview-tablet">Tablet</button><button type="button" data-action="preview-mobile">Telemóvel</button></div></header>
-                <article id="article-preview" aria-label="Pré-visualização do artigo">
-                    <header><p id="article-preview-category">Categoria</p><h3 id="article-preview-title">O título do artigo será apresentado aqui.</h3><p id="article-preview-subtitle">Subtítulo</p>
-                        <p id="article-preview-summary">Resumo</p><p id="article-preview-byline">Autor e data de publicação.</p>
-                        <figure><img id="article-preview-cover" alt="Pré-visualização da capa" width="960" height="540"><figcaption id="article-preview-cover-caption">Legenda da capa.</figcaption></figure></header>
-                    <div id="article-preview-content"><p>O conteúdo final será apresentado nesta região após a ligação do editor.</p></div>
-                    <footer><div id="article-preview-tags" aria-label="Etiquetas do artigo"></div><div id="article-preview-related" aria-label="Artigos relacionados"></div></footer>
+                <header><p class="admin-eyebrow">{{data:text-verificacao-antes-da-publicacao}}</p><h2 id="article-preview-heading">{{data:text-pre-visualizacao}}</h2><p id="article-preview-description">{{data:text-confirma-hierarquia-textos-recursos-visuais-e-ad}}</p>
+                    <div role="group" aria-label="{{data:text-modo-de-pre-visualizacao}}"><button type="button" data-action="preview-desktop">{{data:text-ecra-largo}}</button><button type="button" data-action="preview-tablet">{{data:text-tablet}}</button><button type="button" data-action="preview-mobile">{{data:text-telemovel}}</button></div></header>
+                <article id="article-preview" aria-label="{{data:text-pre-visualizacao-do-artigo}}">
+                    <header><p id="article-preview-category">{{data:text-categoria}}</p><h3 id="article-preview-title">{{data:text-o-titulo-do-artigo-sera-apresentado-aqui}}</h3><p id="article-preview-subtitle">{{data:text-subtitulo}}</p>
+                        <p id="article-preview-summary">{{data:text-resumo}}</p><p id="article-preview-byline">{{data:text-autor-e-data-de-publicacao}}</p>
+                        <figure><img id="article-preview-cover" alt="{{data:text-pre-visualizacao-da-capa}}" width="960" height="540"><figcaption id="article-preview-cover-caption">{{data:text-legenda-da-capa}}</figcaption></figure></header>
+                    <div id="article-preview-content"><p>{{data:text-o-conteudo-final-sera-apresentado-nesta-regiao-a}}</p></div>
+                    <footer><div id="article-preview-tags" aria-label="{{data:text-etiquetas-do-artigo}}"></div><div id="article-preview-related" aria-label="{{data:text-artigos-relacionados}}"></div></footer>
                 </article>
             </section>
 
             <!-- Agendamento com data, hora e fuso horário explícito. -->
             <section id="article-scheduling-section" aria-labelledby="article-scheduling-title">
-                <header><p class="admin-eyebrow">Publicação programada</p><h2 id="article-scheduling-title">Agendamento</h2></header>
+                <header><p class="admin-eyebrow">{{data:text-publicacao-programada}}</p><h2 id="article-scheduling-title">{{data:text-agendamento}}</h2></header>
                 <form id="article-scheduling-form" action="articles.html" method="post">
                     <div class="admin-field-row">
-                        <div class="admin-field"><label for="article-schedule-date">Data de publicação</label><input id="article-schedule-date" name="schedule_date" type="date" required></div>
-                        <div class="admin-field"><label for="article-schedule-time">Hora de publicação</label><input id="article-schedule-time" name="schedule_time" type="time" required></div>
-                        <div class="admin-field"><label for="article-schedule-timezone">Fuso horário</label><input id="article-schedule-timezone" name="timezone" type="text" value="Africa/Luanda" readonly aria-describedby="article-timezone-help"><p id="article-timezone-help">A aplicação deverá confirmar o fuso horário no servidor.</p></div>
+                        <div class="admin-field"><label for="article-schedule-date">{{data:text-data-de-publicacao}}</label><input id="article-schedule-date" name="schedule_date" type="date" required></div>
+                        <div class="admin-field"><label for="article-schedule-time">{{data:text-hora-de-publicacao}}</label><input id="article-schedule-time" name="schedule_time" type="time" required></div>
+                        <div class="admin-field"><label for="article-schedule-timezone">{{data:text-fuso-horario}}</label><input id="article-schedule-timezone" name="timezone" type="text" value="{{data:text-africa-luanda}}" readonly aria-describedby="article-timezone-help"><p id="article-timezone-help">{{data:text-a-aplicacao-devera-confirmar-o-fuso-horario-no-s}}</p></div>
                     </div>
-                    <div class="admin-field"><label for="article-schedule-note">Nota interna</label><textarea id="article-schedule-note" name="schedule_note" rows="3"></textarea></div>
-                    <button type="submit" data-action="confirm-article-schedule">Guardar agendamento</button><button type="button" data-action="cancel-article-schedule">Cancelar agendamento</button>
+                    <div class="admin-field"><label for="article-schedule-note">{{data:text-nota-interna}}</label><textarea id="article-schedule-note" name="schedule_note" rows="3"></textarea></div>
+                    <button type="submit" data-action="confirm-article-schedule">{{data:text-guardar-agendamento}}</button><button type="button" data-action="cancel-article-schedule">{{data:text-cancelar-agendamento}}</button>
                 </form>
-                <div id="article-scheduled-records" aria-labelledby="article-scheduled-records-title"><h3 id="article-scheduled-records-title">Publicações agendadas</h3>
-                    <ol id="article-scheduled-list"><li>A lista será preenchida com os agendamentos existentes.</li></ol></div>
+                <div id="article-scheduled-records" aria-labelledby="article-scheduled-records-title"><h3 id="article-scheduled-records-title">{{data:text-publicacoes-agendadas}}</h3>
+                    <ol id="article-scheduled-list"><li>{{data:text-a-lista-sera-preenchida-com-os-agendamentos-exis}}</li></ol></div>
             </section>
 
             <!-- Categorias e etiquetas são entidades próprias e devem ser reutilizáveis. -->
             <section id="article-taxonomy-section" aria-labelledby="article-taxonomy-title">
-                <header><p class="admin-eyebrow">Organização e descoberta</p><h2 id="article-taxonomy-title">Categorias e etiquetas</h2></header>
+                <header><p class="admin-eyebrow">{{data:text-organizacao-e-descoberta}}</p><h2 id="article-taxonomy-title">{{data:text-categorias-e-etiquetas}}</h2></header>
                 <div class="admin-two-column-grid">
-                    <section id="article-categories-manager" aria-labelledby="article-categories-title"><h3 id="article-categories-title">Categorias</h3>
+                    <section id="article-categories-manager" aria-labelledby="article-categories-title"><h3 id="article-categories-title">{{data:text-categorias}}</h3>
                         <form id="article-category-form" action="articles.html" method="post">
-                            <div class="admin-field"><label for="article-category-name">Nome da categoria</label><input id="article-category-name" name="category_name" type="text" maxlength="80"></div>
-                            <div class="admin-field"><label for="article-category-slug">Slug</label><input id="article-category-slug" name="category_slug" type="text" maxlength="80"></div>
-                            <div class="admin-field"><label for="article-category-description">Descrição</label><textarea id="article-category-description" name="category_description" rows="3"></textarea></div>
-                            <button type="submit" data-action="save-article-category">Guardar categoria</button>
-                        </form><ul id="article-categories-list"><li>As categorias serão carregadas a partir do serviço editorial.</li></ul></section>
-                    <section id="article-tags-manager" aria-labelledby="article-tags-title"><h3 id="article-tags-title">Etiquetas</h3>
+                            <div class="admin-field"><label for="article-category-name">{{data:text-nome-da-categoria}}</label><input id="article-category-name" name="category_name" type="text" maxlength="80"></div>
+                            <div class="admin-field"><label for="article-category-slug">{{data:text-slug}}</label><input id="article-category-slug" name="category_slug" type="text" maxlength="80"></div>
+                            <div class="admin-field"><label for="article-category-description">{{data:text-descricao}}</label><textarea id="article-category-description" name="category_description" rows="3"></textarea></div>
+                            <button type="submit" data-action="save-article-category">{{data:text-guardar-categoria}}</button>
+                        </form><ul id="article-categories-list"><li>{{data:text-as-categorias-serao-carregadas-a-partir-do-servi}}</li></ul></section>
+                    <section id="article-tags-manager" aria-labelledby="article-tags-title"><h3 id="article-tags-title">{{data:text-etiquetas}}</h3>
                         <form id="article-tag-form" action="articles.html" method="post">
-                            <div class="admin-field"><label for="article-tag-name">Nome da etiqueta</label><input id="article-tag-name" name="tag_name" type="text" maxlength="60"></div>
-                            <div class="admin-field"><label for="article-tag-slug">Slug</label><input id="article-tag-slug" name="tag_slug" type="text" maxlength="60"></div>
-                            <button type="submit" data-action="save-article-tag">Guardar etiqueta</button>
-                        </form><ul id="article-tags-list"><li>As etiquetas serão carregadas a partir do serviço editorial.</li></ul></section>
+                            <div class="admin-field"><label for="article-tag-name">{{data:text-nome-da-etiqueta}}</label><input id="article-tag-name" name="tag_name" type="text" maxlength="60"></div>
+                            <div class="admin-field"><label for="article-tag-slug">{{data:text-slug}}</label><input id="article-tag-slug" name="tag_slug" type="text" maxlength="60"></div>
+                            <button type="submit" data-action="save-article-tag">{{data:text-guardar-etiqueta}}</button>
+                        </form><ul id="article-tags-list"><li>{{data:text-as-etiquetas-serao-carregadas-a-partir-do-servic}}</li></ul></section>
                 </div>
             </section>
 
             <!-- Histórico de versões e alterações editoriais. -->
             <section id="article-history-section" aria-labelledby="article-history-title">
-                <header><p class="admin-eyebrow">Rastreabilidade</p><h2 id="article-history-title">Histórico de alterações</h2></header>
-                <div class="admin-table-wrapper" role="region" aria-label="Histórico de alterações de artigos" tabindex="0">
-                    <table id="article-history-table"><caption>Registo de versões e ações editoriais</caption>
-                        <thead><tr><th scope="col">Data</th><th scope="col">Versão</th><th scope="col">Responsável</th><th scope="col">Ação</th><th scope="col">Resumo</th><th scope="col">Operações</th></tr></thead>
-                        <tbody id="article-history-table-body"><tr><td colspan="6">O histórico ficará disponível quando existir persistência de versões.</td></tr></tbody>
+                <header><p class="admin-eyebrow">{{data:text-rastreabilidade}}</p><h2 id="article-history-title">{{data:text-historico-de-alteracoes}}</h2></header>
+                <div class="admin-table-wrapper" role="region" aria-label="{{data:text-historico-de-alteracoes-de-artigos}}" tabindex="0">
+                    <table id="article-history-table"><caption>{{data:text-registo-de-versoes-e-acoes-editoriais}}</caption>
+                        <thead><tr><th scope="col">{{data:text-data}}</th><th scope="col">{{data:text-versao}}</th><th scope="col">{{data:text-responsavel}}</th><th scope="col">{{data:text-acao}}</th><th scope="col">{{data:text-resumo}}</th><th scope="col">{{data:text-operacoes}}</th></tr></thead>
+                        <tbody id="article-history-table-body"><tr><td colspan="6">{{data:text-o-historico-ficara-disponivel-quando-existir-per}}</td></tr></tbody>
                     </table>
                 </div>
-                <p id="article-history-retention-note">A política de retenção das versões deverá ser definida no backend.</p>
+                <p id="article-history-retention-note">{{data:text-a-politica-de-retencao-das-versoes-devera-ser-de}}</p>
             </section>
 
             <!-- Confirmações nativas, acessíveis e sem comportamento JS nesta etapa. -->
-            <section id="article-confirmation-area" aria-labelledby="article-confirmation-title"><h2 id="article-confirmation-title">Confirmações e operações sensíveis</h2>
-                <details id="article-delete-confirmation"><summary>Preparar confirmação de eliminação</summary><p id="article-delete-warning">Identificar o artigo afetado e distinguir remoção definitiva de arquivo.</p>
-                    <button type="button" data-action="confirm-delete-article">Confirmar eliminação</button><button type="button" data-action="cancel-delete-article">Cancelar</button></details>
-                <details id="article-publish-confirmation"><summary>Preparar confirmação de publicação</summary><p id="article-publish-warning">Confirmar título, conteúdo, categoria, imagem, ligações e metadados essenciais.</p>
-                    <button type="button" data-action="confirm-publish-article">Confirmar publicação</button><button type="button" data-action="cancel-publish-article">Voltar ao editor</button></details>
+            <section id="article-confirmation-area" aria-labelledby="article-confirmation-title"><h2 id="article-confirmation-title">{{data:text-confirmacoes-e-operacoes-sensiveis}}</h2>
+                <details id="article-delete-confirmation"><summary>{{data:text-preparar-confirmacao-de-eliminacao}}</summary><p id="article-delete-warning">{{data:text-identificar-o-artigo-afetado-e-distinguir-remoca}}</p>
+                    <button type="button" data-action="confirm-delete-article">{{data:text-confirmar-eliminacao}}</button><button type="button" data-action="cancel-delete-article">{{data:text-cancelar}}</button></details>
+                <details id="article-publish-confirmation"><summary>{{data:text-preparar-confirmacao-de-publicacao}}</summary><p id="article-publish-warning">{{data:text-confirmar-titulo-conteudo-categoria-imagem-ligac}}</p>
+                    <button type="button" data-action="confirm-publish-article">{{data:text-confirmar-publicacao}}</button><button type="button" data-action="cancel-publish-article">{{data:text-voltar-ao-editor}}</button></details>
             </section>
 
-            <!-- Relação entre o módulo editorial e elementos identificados em pages/artigos.html. -->
+            <!-- Relação entre o módulo editorial e elementos identificados em pages/public/articles.html. -->
             <section id="article-data-contract" aria-labelledby="article-data-contract-title">
-                <h2 id="article-data-contract-title">Elementos públicos alimentados por artigos</h2>
-                <p>Este resumo documenta os destinos públicos identificados na inspeção do projeto.</p>
+                <h2 id="article-data-contract-title">{{data:text-elementos-publicos-alimentados-por-artigos}}</h2>
+                <p>{{data:text-este-resumo-documenta-os-destinos-publicos-ident}}</p>
                 <dl>
-                    <div><dt>Listas por categoria</dt><dd><code>section-all</code>, <code>section-design</code>, <code>section-development</code>, <code>section-stories</code>.</dd></div>
-                    <div><dt>Cartões</dt><dd><code>data-article-card</code>, <code>data-article-id</code>, <code>data-article-title</code>, <code>data-article-summary</code>.</dd></div>
-                    <div><dt>Leitor</dt><dd><code>article-reader</code>, título, introdução, corpo, tópicos, galeria e artigos relacionados.</dd></div>
-                    <div><dt>Modelos</dt><dd>Artigo padrão, conteúdo de aprendizagem e história.</dd></div>
-                    <div><dt>Interação editorial</dt><dd>Comentários destacados, autoria e metadados associados ao artigo.</dd></div>
+                    <div><dt>{{data:text-listas-por-categoria}}</dt><dd><code>{{data:text-section-all}}</code>{{data:text-content-2}}<code>{{data:text-section-perspectivas}}</code>{{data:text-content-2}}<code>{{data:text-section-orientacao}}</code>{{data:text-content-2}}<code>{{data:text-section-aprendizagem}}</code>{{data:text-content-3}}</dd></div>
+                    <div><dt>{{data:text-cartoes}}</dt><dd><code>{{data:text-data-article-card}}</code>{{data:text-content-2}}<code>{{data:text-data-article-id}}</code>{{data:text-content-2}}<code>{{data:text-data-article-title}}</code>{{data:text-content-2}}<code>{{data:text-data-article-summary}}</code>{{data:text-content-3}}</dd></div>
+                    <div><dt>{{data:text-leitor}}</dt><dd><code>{{data:text-article-reader}}</code>{{data:text-titulo-introducao-corpo-topicos-galeria-e-artigo}}</dd></div>
+                    <div><dt>{{data:text-modelos}}</dt><dd>{{data:text-artigo-padrao-conteudo-de-aprendizagem-e-histori}}</dd></div>
+                    <div><dt>{{data:text-interacao-editorial}}</dt><dd>{{data:text-comentarios-destacados-autoria-e-metadados-assoc}}</dd></div>
                 </dl>
             </section>
 
             <!-- Modelos para renderização futura. Estes elementos não são registos reais. -->
             <template id="article-table-row-template">
                 <tr data-article-row data-article-id="">
-                    <td><input type="checkbox" data-field="selected" aria-label="Selecionar artigo"></td>
-                    <th scope="row"><a href="#" data-field="title">Título do artigo</a><p data-field="summary">Resumo do artigo</p></th>
-                    <td data-field="category">Categoria</td><td data-field="status">Estado</td><td data-field="author">Autor</td>
-                    <td><time data-field="updated-at" datetime="">Data de atualização</time></td><td><time data-field="published-at" datetime="">Data de publicação</time></td>
-                    <td><button type="button" data-action="edit-article">Editar</button><button type="button" data-action="preview-article">Pré-visualizar</button><button type="button" data-action="delete-article">Eliminar</button></td>
+                    <td><input type="checkbox" data-field="selected" aria-label="{{data:text-selecionar-artigo}}"></td>
+                    <th scope="row"><a href="#" data-field="title">{{data:text-titulo-do-artigo}}</a><p data-field="summary">{{data:text-resumo-do-artigo}}</p></th>
+                    <td data-field="category">{{data:text-categoria}}</td><td data-field="status">{{data:text-estado}}</td><td data-field="author">{{data:text-autor}}</td>
+                    <td><time data-field="updated-at" datetime="">{{data:text-data-de-atualizacao}}</time></td><td><time data-field="published-at" datetime="">{{data:text-data-de-publicacao}}</time></td>
+                    <td><button type="button" data-action="edit-article">{{data:text-editar}}</button><button type="button" data-action="preview-article">{{data:text-pre-visualizar}}</button><button type="button" data-action="delete-article">{{data:text-eliminar}}</button></td>
                 </tr>
             </template>
-            <template id="article-tag-template"><li data-tag-id=""><span data-field="name">Etiqueta</span><button type="button" data-action="edit-tag">Editar etiqueta</button><button type="button" data-action="delete-tag">Eliminar etiqueta</button></li></template>
+            <template id="article-tag-template"><li data-tag-id=""><span data-field="name">{{data:text-etiqueta}}</span><button type="button" data-action="edit-tag">{{data:text-editar-etiqueta}}</button><button type="button" data-action="delete-tag">{{data:text-eliminar-etiqueta}}</button></li></template>
         </main>
     </div>
-    <footer id="admin-footer" class="admin-footer" role="contentinfo"><p>Área de administração SLEYDEX.</p><p id="admin-footer-version">Versão da aplicação: não disponibilizada.</p></footer>
+    <footer id="admin-footer" class="admin-footer" role="contentinfo"><p>{{data:text-area-de-administracao-sleydex}}</p><p id="admin-footer-version">{{data:text-versao-da-aplicacao-nao-disponibilizada}}</p></footer>
 </body>
 </html>

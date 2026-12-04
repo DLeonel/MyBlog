@@ -7,7 +7,6 @@ body.admin-page {
     position: relative;
     isolation: isolate;
     min-height: 100dvh;
-    overflow-x: clip;
     color: var(--c-tx-1);
     background:
         radial-gradient(ellipse at 10% 0%, var(--admin-glow-crimson), transparent 32rem),
@@ -43,6 +42,41 @@ body.admin-page::after {
     background-image: radial-gradient(rgb(255 255 255 / .25) .65px, transparent .65px);
     background-size: 22px 22px;
     mask-image: linear-gradient(130deg, transparent 15%, #000 55%, transparent 100%);
+}
+
+html.is-changing.to-overlay::after {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(135deg, var(--c-primary), var(--c-secondary));
+    transform: translateY(100%);
+    transition: transform 480ms cubic-bezier(.76, 0, .24, 1);
+}
+
+html.is-animating.to-overlay::after {
+    transform: translateY(0);
+}
+
+html.is-rendering.to-overlay::after {
+    transform: translateY(-100%);
+}
+
+html.is-changing.to-overlay .admin-main {
+    transition: opacity 240ms ease, transform 240ms ease;
+}
+
+html.is-animating.to-overlay .admin-main {
+    opacity: 0;
+    transform: translateY(.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.is-changing.to-overlay::after,
+    html.is-changing.to-overlay .admin-main {
+        transition: none;
+    }
 }
 
 .admin-page a {

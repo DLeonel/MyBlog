@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="{{data:text-width-device-width-initial-scale-1-0}}">
+    <meta name="robots" content="{{data:text-noindex-follow}}">
+    <meta name="description" content="{{data:text-a-pagina-que-procuras-nao-foi-encontrada-continu}}">
+    <title>{{data:text-pagina-nao-encontrada-sleydex}}</title>
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../styles/base/index.css">
+    <link rel="stylesheet" href="../../styles/pages/public/site.css">
+    <link rel="stylesheet" href="../../styles/pages/public/not-found.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "swup": "../../../node_modules/swup/dist/Swup.modern.js",
+            "delegate-it": "../../../node_modules/delegate-it/index.js",
+            "path-to-regexp": "../../../node_modules/path-to-regexp/dist.es2015/index.js",
+            "@swup/plugin": "../../../node_modules/@swup/plugin/dist/index.modern.js",
+            "@swup/body-class-plugin": "../../../node_modules/@swup/body-class-plugin/dist/index.modern.js",
+            "@swup/fragment-plugin": "../../../node_modules/@swup/fragment-plugin/dist/index.modern.js",
+            "@swup/head-plugin": "../../../node_modules/@swup/head-plugin/dist/index.modern.js",
+            "@swup/parallel-plugin": "../../../node_modules/@swup/parallel-plugin/dist/index.modern.js",
+            "gsap": "../../../node_modules/gsap/index.js"
+        }
+    }
+    </script>
+    <script type="module" src="../../javascript/actions/app.js"></script>
+</head>
+<body class="not-found-page">
+    <header class="site-header error-header" id="site-header">
+        <a class="error-brand" href="./index.html">{{data:text-sleydex}}<span>{{data:text-content}}</span></a>
+        <div class="header-actions" id="header-actions">
+            <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="{{data:text-abrir-menu}}" aria-controls="site-menu" aria-expanded="false">
+                <span aria-hidden="true">{{data:text-content-2}}</span><span aria-hidden="true">{{data:text-content-2}}</span>
+            </button>
+        </div>
+    </header>
+    <nav class="site-menu is-hidden" id="site-menu" data-menu-container aria-label="{{data:text-navegacao-principal}}"></nav>
+
+    <main class="not-found-main transition-main" id="main-content">
+        <section class="not-found-content" aria-labelledby="error-title">
+            <p class="eyebrow"><i class="bi bi-compass" aria-hidden="true"></i>{{data:text-perdido-por-aqui}}</p>
+            <p class="error-code" aria-hidden="true">{{data:text-404}}</p>
+            <h1 id="error-title">{{data:text-esta-pagina-saiu-do-mapa}}</h1>
+            <p class="error-description">{{data:text-o-endereco-pode-estar-incorreto-ou-a-pagina-pode}}</p>
+            <div class="error-actions">
+                <a class="error-primary-action" href="./index.html"><i class="bi bi-house-door" aria-hidden="true"></i>{{data:text-voltar-ao-inicio}}</a>
+                <a class="error-secondary-action" href="./articles.html">{{data:text-explorar-artigos}}<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+            <nav class="quick-links" aria-label="{{data:text-outras-paginas}}">
+                <a href="./about.html"><i class="bi bi-person" aria-hidden="true"></i>{{data:text-sobre-mim}}</a>
+                <a href="./projects.html"><i class="bi bi-grid" aria-hidden="true"></i>{{data:text-projetos}}</a>
+                <a href="./contact.html"><i class="bi bi-chat-dots" aria-hidden="true"></i>{{data:text-fale-comigo}}</a>
+            </nav>
+        </section>
+        <div class="error-decoration" aria-hidden="true"><span>{{data:text-404}}</span><span>{{data:text-page-not-found}}</span></div>
+    </main>
+</body>
+</html>

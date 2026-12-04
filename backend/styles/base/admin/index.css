@@ -1,0 +1,223 @@
+@import url("./reset.css");
+
+/* ======================================================================
+   SLEYDEX — DESIGN TOKENS GLOBAIS
+   Tema escuro por defeito. Atributo [data-theme="light"] ativa a variante clara.
+   Este ficheiro define apenas variáveis; não contém componentes de página.
+   ====================================================================== */
+
+:root {
+    color-scheme: dark;
+
+    /* Tipografia: preservar a identidade tipográfica já utilizada no site. */
+    --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+    --font-body: "Poppins", "Segoe UI", sans-serif;
+    --font-mono: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+
+    --fw-thin: 100;
+    --fw-extralight: 200;
+    --fw-light: 300;
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+    --fw-extrabold: 800;
+
+    /* Escala tipográfica fluida. */
+    --fs-2xs: clamp(.625rem, .60rem + .10vw, .75rem);
+    --fs-xs: clamp(.6875rem, .65rem + .12vw, .8125rem);
+    --fs-sm: clamp(.75rem, .70rem + .16vw, .875rem);
+    --fs-md: clamp(.875rem, .82rem + .18vw, 1rem);
+    --fs-lg: clamp(1rem, .94rem + .24vw, 1.125rem);
+    --fs-xl: clamp(1.125rem, 1rem + .42vw, 1.375rem);
+    --fs-2xl: clamp(1.25rem, 1.05rem + .65vw, 1.75rem);
+    --fs-3xl: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+    --fs-4xl: clamp(1.875rem, 1.35rem + 1.75vw, 3rem);
+    --fs-5xl: clamp(2.25rem, 1.5rem + 2.5vw, 4rem);
+    --fs-6xl: clamp(2.625rem, 1.65rem + 3.25vw, 5rem);
+    --fs-7xl: clamp(3rem, 1.75rem + 4.2vw, 6rem);
+    --fs-display: clamp(3rem, 1.6rem + 5vw, 7.5rem);
+
+    /* Espaçamento e dimensões. */
+    --space-1: .25rem;
+    --space-2: .5rem;
+    --space-3: .75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --page-pad: clamp(1rem, .5rem + 2vw, 2.5rem);
+    --admin-sidebar-width: 17.25rem;
+    --admin-content-max: 96rem;
+
+    /* Ritmo de leitura. */
+    --lh-tight: 1.12;
+    --lh-snug: 1.3;
+    --lh-normal: 1.55;
+    --lh-loose: 1.75;
+    --ls-tight: -.035em;
+    --ls-normal: 0;
+
+    /* Geometria. */
+    --radius-xs: .25rem;
+    --radius-sm: .375rem;
+    --radius-md: .625rem;
+    --radius-lg: .875rem;
+    --radius-xl: 1.125rem;
+    --radius-2xl: 1.5rem;
+    --radius-3xl: 2rem;
+    --radius-pill: 999px;
+    --radius-round: 50%;
+
+    /* Paleta noturna — carvão, carmesim e luz lunar. */
+    --c-bg-0: #09090e;
+    --c-bg-1: #111117;
+    --c-bg-2: #191821;
+    --c-bg-3: #24212d;
+    --c-bg-inverse: #f7f1f4;
+    --c-surface-glass: rgb(17 17 24 / .82);
+
+    --c-tx-1: #f4eff3;
+    --c-tx-2: #c7bdc9;
+    --c-tx-3: #928895;
+    --c-tx-disabled: #69616d;
+    --c-tx-inverse: #17131a;
+
+    --c-primary: #bd2844;
+    --c-primary-hover: #d93654;
+    --c-primary-active: #8d1d34;
+    --c-primary-soft: rgb(189 40 68 / .14);
+    --c-primary-border: rgb(189 40 68 / .42);
+    --c-primary-text: #f3b8c5;
+    --c-secondary: #a99acb;
+    --c-secondary-hover: #c0b4dc;
+    --c-secondary-soft: rgb(169 154 203 / .13);
+
+    --c-border: #39313d;
+    --c-border-subtle: #292530;
+    --c-border-strong: #574b5b;
+    --c-focus: #e66b83;
+    --c-overlay: rgb(3 3 7 / .76);
+
+    --c-success: #66bd91;
+    --c-success-soft: rgb(55 150 98 / .15);
+    --c-warning: #e5b66a;
+    --c-warning-soft: rgb(211 151 58 / .15);
+    --c-danger: #f07882;
+    --c-danger-soft: rgb(194 54 69 / .16);
+    --c-info: #91b9df;
+    --c-info-soft: rgb(83 143 196 / .15);
+
+    /* Superfícies, efeitos e sombras. */
+    --shadow-header: 0 12px 38px rgb(0 0 0 / .28);
+    --shadow-card: 0 18px 50px rgb(0 0 0 / .20);
+    --shadow-card-hover: 0 22px 60px rgb(0 0 0 / .34);
+    --shadow-popover: 0 24px 70px rgb(0 0 0 / .5);
+    --shadow-crimson: 0 12px 34px rgb(189 40 68 / .16);
+    --shadow-inset: inset 0 1px 0 rgb(255 255 255 / .035);
+
+    /* Motivos visuais: nuvem carmesim e brilho astral. */
+    --admin-cloud-watermark: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMjEwIj4KPHBhdGggZD0iTTY4IDE2MGMtMjkgMC01MC0yMC01MC00NyAwLTI2IDIwLTQ2IDQ4LTQ3IDUtMzAgMjktNTAgNTktNTAgMTcgMCAzMyA3IDQ0IDE5IDEyLTE4IDMyLTI4IDU1LTI4IDM0IDAgNjEgMjMgNjYgNTUgMjQgMyA0MyAyMyA0MyA0OCAwIDI4LTIyIDUwLTUxIDUwSDY4WiIgZmlsbD0iIzExMTAxNiIgZmlsbC1vcGFjaXR5PSIuNjIiIHN0cm9rZT0iI2JkMjg0NCIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik02NSAxMTZjMTgtMiAyMy0xOCAxMy0zMC04LTktMjEtOC0yOS0xTTE2NCA4N2MtMiAxNi0xNiAyNy0zMSAyNC0xMi0yLTE5LTEyLTE5LTIzTTI2OCAxMTFjLTE5LTEtMjctMTYtMTktMzEgNS05IDE3LTEzIDI3LTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JkMjg0NCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGNpcmNsZSBjeD0iMzA2IiBjeT0iMzEiIHI9IjUiIGZpbGw9IiNiOGE4ZDciLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjI0IiByPSIzIiBmaWxsPSIjYjhhOGQ3Ii8+PHBhdGggZD0iTTMyMyA3NWw1IDExIDExIDUtMTEgNS01IDExLTUtMTEtMTEtNSAxMS01WiIgZmlsbD0iI2I4YThkNyIgb3BhY2l0eT0iLjciLz4KPC9zdmc+");
+    --admin-glow-crimson: rgb(189 40 68 / .18);
+    --admin-glow-lunar: rgb(157 139 203 / .12);
+    --admin-panel-gradient: linear-gradient(145deg, rgb(30 27 38 / .96), rgb(16 15 22 / .97));
+    --admin-border-gradient: linear-gradient(135deg, rgb(189 40 68 / .38), rgb(169 154 203 / .12) 54%, rgb(255 255 255 / .04));
+}
+
+[data-theme="dark"] { color-scheme: dark; }
+
+[data-theme="light"] {
+    color-scheme: light;
+    --c-bg-0: #f3f0f3;
+    --c-bg-1: #fffdfd;
+    --c-bg-2: #f1ecf1;
+    --c-bg-3: #e8e0e8;
+    --c-bg-inverse: #17131a;
+    --c-surface-glass: rgb(255 253 253 / .88);
+    --c-tx-1: #211923;
+    --c-tx-2: #514655;
+    --c-tx-3: #776c7b;
+    --c-tx-disabled: #a69ba8;
+    --c-tx-inverse: #fff;
+    --c-primary: #a51f3d;
+    --c-primary-hover: #bd2844;
+    --c-primary-active: #79182e;
+    --c-primary-soft: rgb(165 31 61 / .09);
+    --c-primary-border: rgb(165 31 61 / .25);
+    --c-primary-text: #8f1c36;
+    --c-secondary: #78669e;
+    --c-secondary-hover: #625184;
+    --c-secondary-soft: rgb(120 102 158 / .10);
+    --c-border: #d8cfd9;
+    --c-border-subtle: #e8e0e8;
+    --c-border-strong: #b6a9b9;
+    --c-focus: #a51f3d;
+    --c-overlay: rgb(30 20 34 / .45);
+    --c-success: #26784c;
+    --c-success-soft: #e7f5ec;
+    --c-warning: #986116;
+    --c-warning-soft: #fff4de;
+    --c-danger: #b42335;
+    --c-danger-soft: #fff0f1;
+    --c-info: #286c9d;
+    --c-info-soft: #eaf4fb;
+    --shadow-header: 0 8px 28px rgb(40 25 40 / .08);
+    --shadow-card: 0 14px 35px rgb(40 25 40 / .07);
+    --shadow-card-hover: 0 18px 42px rgb(40 25 40 / .12);
+    --shadow-popover: 0 18px 50px rgb(40 25 40 / .16);
+    --shadow-crimson: 0 10px 26px rgb(165 31 61 / .10);
+    --admin-panel-gradient: linear-gradient(145deg, rgb(255 253 253 / .98), rgb(244 238 245 / .98));
+}
+
+
+/* Estilos-base historicamente fornecidos por este ficheiro.
+   Mantêm compatibilidade com as páginas públicas que já o carregam. */
+body {
+    color: var(--c-tx-1);
+    font-family: var(--font-body);
+    font-weight: var(--fw-regular);
+}
+
+a {
+    color: inherit;
+    cursor: pointer;
+    font-weight: var(--fw-medium);
+    text-decoration: none;
+    text-underline-offset: .18em;
+    text-decoration-thickness: .08em;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: var(--font-mono);
+}
+
+button {
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.90);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: inherit;
+    font-family: var(--font-display);
+    font-weight: var(--fw-semibold);
+    letter-spacing: var(--ls-tight);
+}
+
+h1 { font-size: var(--fs-5xl); line-height: var(--lh-tight); }
+h2 { font-size: var(--fs-4xl); line-height: var(--lh-tight); }
+h3 { font-size: var(--fs-2xl); line-height: var(--lh-snug); }
+h4 { font-size: var(--fs-xl); line-height: var(--lh-snug); }
+h5, h6 { font-size: var(--fs-lg); line-height: var(--lh-snug); letter-spacing: var(--ls-normal); }
+p { font-size: var(--fs-md); text-wrap: pretty; }
+strong, b { font-weight: var(--fw-semibold); }
+.dont { font-family: var(--font-mono); }
+

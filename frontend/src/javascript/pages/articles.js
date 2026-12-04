@@ -1,18 +1,34 @@
 /** Interações exclusivas da página de artigos. */
-export function initArticlesPage() {
+export function initArticlesPage({ refreshCategoryOnly = false } = {}) {
   const categoryNav = document.querySelector("#article-category-nav");
   const articleListing = document.querySelector("#article-listing");
+  const articleViewToggle = document.querySelector("#article-view-toggle");
   const articleReader = document.querySelector("#article-reader");
   const backButton = document.querySelector("#article-back-button");
+  const readerToolbar = document.querySelector("#article-reader-toolbar");
+  const actionsTrigger = document.querySelector("#article-actions-trigger");
+  const actionsPanel = document.querySelector("#article-reader-actions");
+  const actionStatus = document.querySelector("#article-action-status");
+  const socialShareStatus = document.querySelector("#article-social-share-status");
+  const shareFallback = document.querySelector("#article-share-fallback");
+  const shareUrlInput = document.querySelector("#article-share-url");
+  const printLink = document.querySelector("#article-print-link");
+  const printQr = document.querySelector("#article-print-qr");
+  const relatedArticles = document.querySelector("#related-articles");
+  const relatedEmptyState = document.querySelector(".article-related-empty");
   const logo = document.querySelector("#site-logo");
   const headerActions = document.querySelector("#header-actions");
+  const headerNavigation = document.querySelector("#site-header .nav-destop");
 
   if (!categoryNav || !articleListing || !articleReader) return;
 
   const templates = [...articleReader.querySelectorAll("[data-template]")];
   const cards = [...articleListing.querySelectorAll("[data-article-card]")];
+  if (articleViewToggle) articleViewToggle.hidden = cards.length === 0;
   let activeCard = null;
   let activeTemplate = null;
+  let transitionTimeout = 0;
+  let relatedContentObserver;
 
   const setTemplate = (templateId) => {
     const selected = templates.find((template) => template.dataset.template === templateId)
@@ -29,6 +45,189 @@ export function initArticlesPage() {
     return selected;
   };
 
+  const setArticleView = (view) => {
+    if (view !== "cards" && view !== "list") return;
+    articleListing.classList.toggle("is-list-view", view === "list");
+    articleViewToggle?.querySelectorAll("[data-article-view]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.articleView === view));
+    });
+  };
+
+  const setReadingPalette = (palette) => {
+    if (!["paper", "sepia", "night"].includes(palette)) return;
+    articleReader.dataset.readingPalette = palette;
+    actionsPanel?.querySelectorAll("[data-reading-palette]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.readingPalette === palette));
+    });
+  };
+
+  const articleUrl = (card = activeCard) => {
+    const url = new URL(window.location.href);
+    const panel = card?.closest("[data-article-category]");
+    if (panel?.id.startsWith("section-")) {
+      url.searchParams.set("category", panel.id.slice("section-".length));
+    }
+    if (card?.id) url.hash = card.id;
+    return url;
+  };
+
+  const setArticleLocation = (card) => {
+    const url = articleUrl(card);
+    window.history.replaceState(window.history.state, "", url);
+  };
+
+  const closeActionsPanel = (returnFocus = false) => {
+    if (!actionsPanel || !actionsTrigger) return;
+    actionsPanel.hidden = true;
+    actionsTrigger.setAttribute("aria-expanded", "false");
+    if (returnFocus) actionsTrigger.focus();
+  };
+
+  const setActionStatus = (message) => {
+    if (actionStatus) actionStatus.textContent = message;
+  };
+
+  const prepareArticleShare = () => {
+    const url = articleUrl();
+    if (shareUrlInput) shareUrlInput.value = url.href;
+    if (shareFallback) shareFallback.hidden = true;
+    setActionStatus("");
+    return {
+      title: activeTemplate?.querySelector("h1")?.textContent.trim() || "Artigo Sleydex",
+      url
+    };
+  };
+
+  const copyArticleLink = async () => {
+    const { url } = prepareArticleShare();
+    if (!navigator.clipboard?.writeText) {
+      if (shareFallback) shareFallback.hidden = false;
+      shareUrlInput?.focus();
+      shareUrlInput?.select();
+      setActionStatus("A cópia automática não está disponível. Copia a ligação no campo.");
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(url.href);
+      setActionStatus("Ligação copiada.");
+      return true;
+    } catch (error) {
+      if (shareFallback) shareFallback.hidden = false;
+      shareUrlInput?.focus();
+      shareUrlInput?.select();
+      setActionStatus("Não foi possível copiar automaticamente. Copia a ligação no campo.");
+      return false;
+    }
+  };
+
+  const setSocialShareStatus = (message) => {
+    if (socialShareStatus) socialShareStatus.textContent = message;
+  };
+
+  const shareArticleToNetwork = async (network) => {
+    const { title, url } = prepareArticleShare();
+    const text = `Lê este artigo no Sleydex: ${title}`;
+
+    if (network === "instagram") {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url: url.href });
+          setSocialShareStatus("Partilha concluída.");
+          return;
+        } catch (error) {
+          if (error?.name === "AbortError") return;
+        }
+      }
+
+      const copied = await copyArticleLink();
+      setSocialShareStatus(copied
+        ? "Ligação copiada. Cola-a na publicação do Instagram."
+        : "Copia a ligação do campo de partilha e cola-a no Instagram.");
+      return;
+    }
+
+    const shareUrl = network === "threads"
+      ? new URL("https://www.threads.net/intent/post")
+      : new URL("https://www.facebook.com/sharer/sharer.php");
+    if (network === "threads") shareUrl.searchParams.set("text", `${text} ${url.href}`);
+    else {
+      shareUrl.searchParams.set("u", url.href);
+      shareUrl.searchParams.set("quote", text);
+    }
+
+    window.open(shareUrl.href, "_blank", "noopener,noreferrer");
+    setSocialShareStatus(`A abrir a partilha no ${network === "threads" ? "Threads" : "Facebook"}.`);
+  };
+
+  const shareArticle = async () => {
+    const { title, url } = prepareArticleShare();
+    const shareData = {
+      title,
+      text: `Lê este artigo no Sleydex: ${title}`,
+      url: url.href
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        setActionStatus("Artigo partilhado.");
+      } catch (error) {
+        if (error?.name === "AbortError") return;
+        if (shareFallback) shareFallback.hidden = false;
+        shareUrlInput?.focus();
+        shareUrlInput?.select();
+        setActionStatus("A partilha não foi concluída. Copia a ligação no campo.");
+      }
+      return;
+    }
+
+    await copyArticleLink();
+  };
+
+  const saveArticlePdf = async () => {
+    const url = articleUrl();
+    if (!printQr || !printLink) {
+      setActionStatus("Não foi possível preparar o PDF e o código QR.");
+      return;
+    }
+
+    try {
+      const { default: qrGenerator } = await import("qrcode-generator");
+      const qr = qrGenerator(0, "M");
+      qr.addData(url.href);
+      qr.make();
+      printQr.src = qr.createDataURL(5, 2);
+      printLink.href = url.href;
+      printLink.textContent = url.href;
+      await printQr.decode();
+    } catch (error) {
+      setActionStatus("Não foi possível gerar o código QR para o PDF.");
+      return;
+    }
+
+    const originalTitle = document.title;
+    const title = activeTemplate?.querySelector("h1")?.textContent.trim() || "Artigo Sleydex";
+    const restoreTitle = () => {
+      document.title = originalTitle;
+      document.body.classList.remove("article-pdf-print");
+      window.removeEventListener("afterprint", restoreTitle);
+    };
+
+    closeActionsPanel();
+    setActionStatus("");
+    document.body.classList.add("article-pdf-print");
+    document.title = `${title} | Sleydex`;
+    window.addEventListener("afterprint", restoreTitle, { once: true });
+
+    try {
+      window.print();
+    } catch (error) {
+      restoreTitle();
+      setActionStatus("Não foi possível abrir a janela de impressão.");
+    }
+  };
+
   const updateText = (root, selector, value) => {
     const element = root?.querySelector(selector);
     if (element && value) element.textContent = value;
@@ -40,6 +239,21 @@ export function initArticlesPage() {
     if (!image || !cardImage) return;
     image.src = cardImage.getAttribute("src") || image.src;
     image.alt = cardImage.alt || `Imagem de capa: ${card.dataset.articleTitle || "artigo"}`;
+  };
+
+  const updateCategoryHeading = (categoryId) => {
+    const heading = document.querySelector("#article-category-heading");
+    if (!heading) return;
+
+    const headings = {
+      "section-all": 'Há conhecimento em todo o sítio. Nem sempre há<span class="word-accent"> direção.</span>',
+      "section-perspectivas": 'Novos caminhos começam com uma <span class="word-accent">perspectiva.</span>',
+      "section-orientacao": 'Conhecimento ganha sentido com <span class="word-accent">orientação.</span>',
+      "section-aprendizagem": 'Aprender transforma <span class="word-accent">experiências.</span>',
+      "section-oportunidades": 'Toda ideia pode tornar-se uma <span class="word-accent">oportunidade.</span>'
+    };
+
+    heading.innerHTML = headings[categoryId] || headings["section-all"];
   };
 
   const updateGallery = (root) => {
@@ -79,17 +293,62 @@ export function initArticlesPage() {
     render();
   };
 
+  const transitionArticleView = (entering, leaving, onComplete) => {
+    window.clearTimeout(transitionTimeout);
+    [entering, leaving].forEach((element) => {
+      element.classList.remove("is-changing", "is-animating", "is-next-container", "is-leaving");
+    });
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      entering.classList.remove("is-hidden");
+      leaving.classList.add("is-hidden");
+      onComplete?.();
+      return;
+    }
+
+    entering.classList.remove("is-hidden");
+    entering.classList.add("is-changing", "is-next-container");
+    leaving.classList.add("is-changing", "is-leaving");
+
+    if (entering === articleReader) {
+      const { width, height } = entering.getBoundingClientRect();
+      entering.style.setProperty("--article-reveal-radius", `${Math.ceil(Math.hypot(width, height))}px`);
+    }
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        entering.classList.remove("is-next-container");
+        entering.classList.add("is-animating");
+      });
+    });
+
+    transitionTimeout = window.setTimeout(() => {
+      leaving.classList.add("is-hidden");
+      [entering, leaving].forEach((element) => {
+        element.classList.remove("is-changing", "is-animating", "is-next-container", "is-leaving");
+      });
+      onComplete?.();
+    }, 520);
+  };
+
   const showListing = () => {
-    articleListing.classList.remove("is-hidden");
-    articleReader.classList.add("is-hidden");
+    closeActionsPanel();
+    readerToolbar?.classList.add("is-hidden");
+    transitionArticleView(articleListing, articleReader, () => {
+      if (activeCard?.isConnected) activeCard.focus();
+      else articleListing.querySelector('[data-article-category]:not(.is-hidden) [data-article-card]')?.focus();
+    });
     articleReader.setAttribute("aria-hidden", "true");
     logo?.classList.remove("is-hidden");
     headerActions?.classList.remove("is-hidden");
+    headerNavigation?.classList.remove("is-hidden");
     backButton?.classList.add("is-hidden");
     document.body.classList.remove("article-is-open");
     document.title = "Artigos | Sleydex";
-    if (activeCard?.isConnected) activeCard.focus();
-    else articleListing.querySelector('[data-article-category]:not(.is-hidden) [data-article-card]')?.focus();
+    const url = new URL(window.location.href);
+    url.hash = "";
+    window.history.replaceState(window.history.state, "", url);
   };
 
   const showReader = (card) => {
@@ -117,12 +376,15 @@ export function initArticlesPage() {
     }
 
     articleReader.dataset.activeArticle = articleId;
-    articleListing.classList.add("is-hidden");
-    articleReader.classList.remove("is-hidden");
+    setArticleLocation(card);
+    transitionArticleView(articleReader, articleListing);
     articleReader.setAttribute("aria-hidden", "false");
     logo?.classList.add("is-hidden");
     headerActions?.classList.add("is-hidden");
-    backButton?.classList.remove("is-hidden");
+    headerNavigation?.classList.add("is-hidden");
+    readerToolbar?.classList.remove("is-hidden");
+    closeActionsPanel();
+    if (socialShareStatus) socialShareStatus.textContent = "";
     document.body.classList.add("article-is-open");
     document.title = `${title} | Sleydex`;
     articleReader.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -133,6 +395,8 @@ export function initArticlesPage() {
     const targetId = control.dataset.categoryTarget;
     const targetPanel = document.getElementById(targetId);
     if (!targetPanel) return;
+
+    updateCategoryHeading(targetId);
 
     categoryNav.querySelectorAll('[role="tab"]').forEach((tab) => {
       const selected = tab === control;
@@ -150,6 +414,37 @@ export function initArticlesPage() {
     if (moveFocus) targetPanel.querySelector("[data-article-card]")?.focus();
   };
 
+  const selectCategoryFromUrl = () => {
+    const category = new URLSearchParams(window.location.search).get("category") || "all";
+    const targetId = `section-${category}`;
+    const selectedTab = [...categoryNav.querySelectorAll('[role="tab"]')]
+      .find((tab) => tab.dataset.categoryTarget === targetId);
+    selectCategory(selectedTab || categoryNav.querySelector('[role="tab"]'));
+  };
+
+  if (refreshCategoryOnly) {
+    selectCategoryFromUrl();
+    return;
+  }
+
+  const updateRelatedEmptyState = () => {
+    if (relatedEmptyState) relatedEmptyState.hidden = Boolean(relatedArticles?.children.length);
+  };
+  updateRelatedEmptyState();
+  if (relatedArticles && relatedEmptyState) {
+    relatedContentObserver = new MutationObserver(updateRelatedEmptyState);
+    relatedContentObserver.observe(relatedArticles, { childList: true });
+  }
+
+  setArticleView("cards");
+  setReadingPalette("paper");
+  articleViewToggle?.addEventListener("click", (event) => {
+    const control = event.target.closest("[data-article-view]");
+    if (control && articleViewToggle.contains(control)) {
+      setArticleView(control.dataset.articleView);
+    }
+  });
+
   categoryNav.addEventListener("click", (event) => {
     const control = event.target.closest('[role="tab"][data-category-target]');
     if (control) selectCategory(control);
@@ -160,6 +455,12 @@ export function initArticlesPage() {
     const currentIndex = tabs.indexOf(document.activeElement);
     if (currentIndex < 0) return;
 
+    if (event.key === " ") {
+      event.preventDefault();
+      tabs[currentIndex].click();
+      return;
+    }
+
     let nextIndex = currentIndex;
     if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
     else if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
@@ -169,7 +470,7 @@ export function initArticlesPage() {
 
     event.preventDefault();
     tabs[nextIndex].focus();
-    selectCategory(tabs[nextIndex]);
+    tabs[nextIndex].click();
   });
 
   articleListing.addEventListener("click", (event) => {
@@ -185,6 +486,12 @@ export function initArticlesPage() {
   });
 
   articleReader.addEventListener("click", (event) => {
+    const shareControl = event.target.closest("[data-share-network]");
+    if (shareControl) {
+      void shareArticleToNetwork(shareControl.dataset.shareNetwork);
+      return;
+    }
+
     const relatedLink = event.target.closest("[data-open-article]");
     if (relatedLink) {
       event.preventDefault();
@@ -212,10 +519,62 @@ export function initArticlesPage() {
 
   backButton?.addEventListener("click", showListing);
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !articleReader.classList.contains("is-hidden")) showListing();
-  });
+  const handleToolbarClick = async (event) => {
+    const button = event.target.closest("button");
+    if (!button || !readerToolbar?.contains(button)) return;
+
+    if (button === actionsTrigger) {
+      if (!actionsPanel || !actionsTrigger) return;
+      const isOpen = !actionsPanel.hidden;
+      actionsPanel.hidden = isOpen;
+      actionsTrigger.setAttribute("aria-expanded", String(!isOpen));
+      return;
+    }
+
+    if (button.dataset.readingPalette) {
+      setReadingPalette(button.dataset.readingPalette);
+      return;
+    }
+
+    if (button.dataset.readerAction === "download-pdf") {
+      await saveArticlePdf();
+    } else if (button.dataset.readerAction === "share") {
+      await shareArticle();
+    } else if (button.dataset.readerAction === "copy-link") {
+      await copyArticleLink();
+    }
+  };
+
+  const handleOutsideActionClick = (event) => {
+    if (readerToolbar && !readerToolbar.contains(event.target)) closeActionsPanel();
+  };
+
+  readerToolbar?.addEventListener("click", handleToolbarClick);
+  document.addEventListener("click", handleOutsideActionClick);
+
+  const handleKeydown = (event) => {
+    if (event.key !== "Escape") return;
+    if (actionsPanel && !actionsPanel.hidden) {
+      closeActionsPanel(true);
+      event.stopPropagation();
+      return;
+    }
+    if (!articleReader.classList.contains("is-hidden")) showListing();
+  };
+  document.addEventListener("keydown", handleKeydown);
 
   updateGallery(articleReader.querySelector('[data-template="1"]'));
-  selectCategory(categoryNav.querySelector('[role="tab"][aria-selected="true"]') || categoryNav.querySelector('[role="tab"]'));
+  selectCategoryFromUrl();
+  const linkedCard = window.location.hash
+    ? document.getElementById(window.location.hash.slice(1))
+    : null;
+  if (linkedCard?.matches("[data-article-card]")) showReader(linkedCard);
+
+  return () => {
+    window.clearTimeout(transitionTimeout);
+    relatedContentObserver?.disconnect();
+    document.removeEventListener("keydown", handleKeydown);
+    document.removeEventListener("click", handleOutsideActionClick);
+    readerToolbar?.removeEventListener("click", handleToolbarClick);
+  };
 }

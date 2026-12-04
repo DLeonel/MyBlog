@@ -1,0 +1,22 @@
+export default {
+  "text-sleydex-pagina-inicial": "Sleydex — página inicial",
+  "text-sleydex": "Sleydex",
+  "text-content": ".",
+  "text-fechar-menu": "Fechar menu",
+  "text-content-2": "|",
+  "text-navegacao-do-site": "Navegação do site",
+  "text-inicio": "Início",
+  "text-projetos": "Projetos",
+  "text-artigos": "Artigos",
+  "text-sobre-mim": "Sobre mim",
+  "text-feedbacks": "Feedbacks",
+  "text-fale-comigo": "Fale comigo",
+  "text-terminar-sessao": "Terminar sessão",
+  "text-terminar-sessao-2": "\n        Terminar sessão ",
+  "text-iniciar-sessao": "\n        Iniciar sessão ",
+  "text-redes-sociais": "Redes sociais",
+  "text-facebook": "Facebook",
+  "text-instagram": "Instagram",
+  "text-threads": "Threads",
+  "text-github": "GitHub"
+};

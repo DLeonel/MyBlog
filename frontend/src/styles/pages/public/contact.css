@@ -12,7 +12,7 @@
 .contact-hero {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(16rem, .65fr);
-    align-items: end;
+    align-items: center;
     gap: clamp(2rem, 6vw, 7rem);
     padding: clamp(3rem, 8vw, 7.5rem) 0 clamp(4rem, 8vw, 7rem);
 }
@@ -62,10 +62,17 @@
 .contact-bottom-link {
     display: inline-flex;
     align-items: center;
+    padding: 1rem;
     gap: .75rem;
     margin-top: 1.8rem;
     font-size: var(--fs-sm);
     font-weight: var(--fw-semibold);
+    border-radius: var(--radius-lg)
+}
+
+.contact-bottom-link {
+    color: var(--c-bg-0) !important;
+    background: var(--c-bg-inverse);
 }
 
 .contact-text-link i,
@@ -73,10 +80,15 @@
     transition: transform 180ms ease;
 }
 
+
+.contact-bottom-link:hover,
 .contact-text-link:hover i,
-.contact-bottom-link:hover i {
+.contact-bottom-link:hover i  {
+    color: var(--c-bg-0);
+    background: var(--c-primary);
     transform: translate(3px, -3px);
 }
+
 
 .contact-hero-note {
     padding: clamp(1.5rem, 3vw, 2.5rem);
@@ -133,6 +145,7 @@
 
 .contact-section-heading>p:last-child,
 .contact-bottom-note>div>p:last-child {
+    display: none;
     max-width: 62ch;
     margin-top: 1rem;
     color: var(--c-tx-2);
@@ -215,7 +228,7 @@
     padding: clamp(1.4rem, 3vw, 2.75rem);
     border: 1px solid var(--c-border-subtle);
     border-radius: var(--radius-2xl);
-    background: var(--c-bg-1);
+    background: var(--c-bg-2);
 }
 
 .contact-panel[hidden] {
@@ -239,6 +252,7 @@
 
 .contact-panel-heading>p,
 .contact-panel>p {
+    display: none;
     max-width: 62ch;
     margin-top: .8rem;
     color: var(--c-tx-2);
@@ -366,6 +380,8 @@
     justify-content: space-between;
     gap: 2rem;
     margin: clamp(2rem, 6vw, 5rem) 0 clamp(4rem, 8vw, 7rem);
+    border: 1px solid var(--c-border-subtle);
+    box-shadow: var(--shadow-card-hover);
     padding: clamp(1.5rem, 4vw, 3.5rem);
     border-radius: var(--radius-2xl);
     background: var(--c-bg-2);
@@ -547,7 +563,17 @@
             #FCAF45);
 }
 
+/* Identidade Threads */
 
+.social-panel[data-social="threads"] {
+    --social-primary: #222;
+    --social-surface: #FCEAF1;
+    --social-text: #222;
+    --social-gradient: linear-gradient(135deg,
+            #000000a8,
+            #171718,
+            #1f1e20);
+}
 /* ==========================================
    CARD
 ========================================== */

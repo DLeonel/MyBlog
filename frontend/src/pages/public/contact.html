@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="{{data:text-width-device-width-initial-scale-1-0}}">
+    <meta name="description" content="{{data:text-entra-em-contacto-com-sleydex-por-email-whatsapp}}">
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../styles/base/index.css">
+    <link rel="stylesheet" href="../../styles/pages/public/site.css">
+    <link rel="stylesheet" href="../../styles/pages/public/contact.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "swup": "../../../node_modules/swup/dist/Swup.modern.js",
+            "delegate-it": "../../../node_modules/delegate-it/index.js",
+            "path-to-regexp": "../../../node_modules/path-to-regexp/dist.es2015/index.js",
+            "@swup/plugin": "../../../node_modules/@swup/plugin/dist/index.modern.js",
+            "@swup/body-class-plugin": "../../../node_modules/@swup/body-class-plugin/dist/index.modern.js",
+            "@swup/fragment-plugin": "../../../node_modules/@swup/fragment-plugin/dist/index.modern.js",
+            "@swup/head-plugin": "../../../node_modules/@swup/head-plugin/dist/index.modern.js",
+            "@swup/parallel-plugin": "../../../node_modules/@swup/parallel-plugin/dist/index.modern.js",
+            "gsap": "../../../node_modules/gsap/index.js"
+        }
+    }
+    </script>
+    <script type="module" src="../../javascript/actions/app.js"></script>
+    <title>{{data:text-fale-comigo-sleydex}}</title>
+</head>
+<body class="contact-page">
+    <img src="../../assets/img/header.png" alt="" class="bg-header">
+    <header class="site-header" id="site-header">
+        <a class="container-logotipo" href="./index.html" aria-label="{{data:text-sleydex-pagina-inicial}}">{{data:text-sleydex}}<span aria-hidden="true">{{data:text-content}}</span></a>
+                    <nav class="nav-destop" aria-label="{{data:text-navegacao-do-site}}">
+                        <ul id="container-menu-dekstop">
+                            <li><a href="./index.html" data-swup-animation="circle"><i class="bi-house" aria-hidden="false"></i><span
+                                         class="container">{{data:text-inicio}}</span></a></li>
+                            <li><a href="./projects.html" data-swup-animation="circle"><i class="bi-file" aria-hidden="false"></i><span
+                                         class="container">{{data:text-projetos}}</span></a></li>
+                            <li><a href="./articles.html" data-swup-animation="circle"><i class="bi-journal-text"
+                                         aria-hidden="false"></i><span class="container">{{data:text-artigos}}</span></a></li>
+                            <li><a href="./about.html" data-swup-animation="circle"><i class="bi-person" aria-hidden="false"></i><span
+                                         class="container">{{data:text-sobre-mim}}</span></a>
+                            </li>
+                            <li><a href="./feedback.html" data-swup-animation="circle"><i class="bi-person" aria-hidden="false"></i><span
+                                         class="container">{{data:text-feedbacks}}</span></a>
+                            </li>
+                            <li><a href="./contact.html" data-swup-animation="circle"><i class="bi-chat-dots" aria-hidden="false"></i><span
+                                         class="container">{{data:text-fale-comigo}}</span></a></li>
+                        </ul>
+                    </nav>
+        <div class="header-actions" id="header-actions">
+            <button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="{{data:text-alternar-tema}}" aria-pressed="false">
+                <i class="bi bi-brightness-high" aria-hidden="true" id="theme-icon"></i>
+            </button>
+            <button type="button" class="icon-button profile-user" id="user-auth" aria-label="{{data:text-perfil-do-usuario}}"><i
+                     class="bi bi-person"></i></button>
+            <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="{{data:text-abrir-menu}}" aria-controls="site-menu" aria-expanded="false">
+                <span aria-hidden="true">{{data:text-content-2}}</span><span aria-hidden="true">{{data:text-content-2}}</span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="site-menu is-hidden" id="site-menu" data-menu-container aria-label="{{data:text-navegacao-principal}}"></nav>
+
+    <main class="contact-main transition-main" id="main-content">
+        <section class="contact-hero" aria-labelledby="contact-title">
+            <div class="contact-hero-copy">
+                <p class="contact-eyebrow"><span aria-hidden="true"></span>{{data:text-conversas-ideias-colaboracoes}}</p>
+                <h1 id="contact-title" data-admin-field="contact.headline">{{data:text-toda-boa-conversa-comeca-com-um}}<em>{{data:text-ola}}</em></h1>
+                <p class="contact-introduction" data-admin-field="contact.introduction">{{data:text-tens-uma-pergunta-uma-ideia-uma-proposta-ou-simp}}</p>
+                <a class="contact-text-link" href="#contact-options">{{data:text-escolher-como-entrar-em-contacto}}<i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+            </div>
+            <aside class="contact-hero-note" aria-label="{{data:text-nota-sobre-contacto}}">
+                <span class="contact-note-icon" aria-hidden="true"><i class="bi bi-chat-heart"></i></span>
+                <p>{{data:text-estou-aberto-a-conversas-sobre-tecnologia-design}}</p>
+                <span class="contact-note-caption">{{data:text-vamos-comecar-por-uma-ideia}}</span>
+            </aside>
+        </section>
+
+        <section class="contact-workspace" id="contact-options" aria-labelledby="contact-options-title">
+            <div class="contact-section-heading">
+                <p class="contact-eyebrow">{{data:text-escolhe-o-teu-canal}}</p>
+                <h2 id="contact-options-title">{{data:text-como-preferes}}<span class="word-accent">{{data:text-falar-comigo}}</span></h2>
+                <p>{{data:text-o-email-esta-disponivel-atraves-do-formulario-ta}}</p>
+            </div>
+
+            <div class="contact-layout">
+                <nav class="contact-channel-list" aria-label="{{data:text-canais-de-contacto}}" role="tablist" aria-orientation="vertical">
+                    <button class="contact-channel is-active" id="contact-tab-email" type="button" role="tab" aria-selected="true" aria-controls="contact-panel-email" data-contact-tab="email">
+                        <span class="contact-channel-icon"><i class="bi bi-envelope" aria-hidden="true"></i></span>
+                        <span class="contact-channel-copy"><strong>{{data:text-email}}</strong><small>{{data:text-envia-uma-mensagem}}</small></span>
+                        <i class="bi bi-arrow-up-right contact-channel-arrow" aria-hidden="true"></i>
+                    </button>
+                    <button class="contact-channel" id="contact-tab-whatsapp" type="button" role="tab" aria-selected="false" aria-controls="contact-panel-whatsapp" data-contact-tab="whatsapp" tabindex="-1">
+                        <span class="contact-channel-icon"><i class="bi bi-whatsapp" aria-hidden="true"></i></span>
+                        <span class="contact-channel-copy"><strong>{{data:text-whatsapp}}</strong><small>{{data:text-conversa-direta}}</small></span>
+                        <i class="bi bi-arrow-up-right contact-channel-arrow" aria-hidden="true"></i>
+                    </button>
+                    <button class="contact-channel" id="contact-tab-facebook" type="button" role="tab" aria-selected="false" aria-controls="contact-panel-facebook" data-contact-tab="facebook" tabindex="-1">
+                        <span class="contact-channel-icon"><i class="bi bi-facebook" aria-hidden="true"></i></span>
+                        <span class="contact-channel-copy"><strong>{{data:text-facebook}}</strong><small>{{data:text-encontra-me-na-rede}}</small></span>
+                        <i class="bi bi-arrow-up-right contact-channel-arrow" aria-hidden="true"></i>
+                    </button>
+                    <button class="contact-channel" id="contact-tab-instagram" type="button" role="tab" aria-selected="false" aria-controls="contact-panel-instagram" data-contact-tab="instagram" tabindex="-1">
+                        <span class="contact-channel-icon"><i class="bi bi-instagram" aria-hidden="true"></i></span>
+                        <span class="contact-channel-copy"><strong>{{data:text-instagram}}</strong><small>{{data:text-mensagem-ou-interacao}}</small></span>
+                        <i class="bi bi-arrow-up-right contact-channel-arrow" aria-hidden="true"></i>
+                    </button>
+                                        <button class="contact-channel" id="contact-tab-threads" type="button" role="tab" aria-selected="false"
+                                             aria-controls="contact-panel-threads" data-contact-tab="threads" tabindex="-1">
+                                            <span class="contact-channel-icon"><i class="bi bi-threads" aria-hidden="true"></i></span>
+                                            <span class="contact-channel-copy"><strong>{{data:text-threads}}</strong><small>{{data:text-mensagem-ou-interacao}}</small></span>
+                                            <i class="bi bi-arrow-up-right contact-channel-arrow" aria-hidden="true"></i>
+                                        </button>
+                </nav>
+
+                <div class="contact-panels">
+                    <section class="contact-panel is-active" id="contact-panel-email" role="tabpanel" aria-labelledby="contact-tab-email" data-contact-panel="email">
+                        <div class="contact-panel-heading">
+                            <span class="contact-panel-kicker"><i class="bi-envelope"></i>{{data:text-e-mail}}</span>
+                            <h3>{{data:text-escreve-me-uma-mensagem}}</h3>
+                            <p>{{data:text-preenche-os-campos-abaixo-com-os-detalhes-da-tua}}</p>
+                        </div>
+                        <form class="contact-form" id="contact-email-form" data-contact-form data-contact-email="">
+                            <div class="contact-form-row">
+                                <label class="contact-field" for="contact-name">
+                                    <span>{{data:text-o-teu-nome}}</span>
+                                    <input type="text" id="contact-name" name="name" autocomplete="name" placeholder="{{data:text-como-te-chamas}}" required maxlength="100">
+                                </label>
+                                <label class="contact-field" for="contact-sender-email">
+                                    <span>{{data:text-o-teu-email}}</span>
+                                    <input type="email" id="contact-sender-email" name="email" autocomplete="email" placeholder="{{data:text-nome-exemplo-com}}" required maxlength="254">
+                                </label>
+                            </div>
+                            <label class="contact-field" for="contact-subject">
+                                <span>{{data:text-assunto}}</span>
+                                <input type="text" id="contact-subject" name="subject" placeholder="{{data:text-sobre-o-que-gostarias-de-falar}}" required maxlength="160">
+                            </label>
+                            <label class="contact-field" for="contact-message">
+                                <span>{{data:text-a-tua-mensagem}}</span>
+                                <textarea id="contact-message" name="message" rows="6" placeholder="{{data:text-escreve-aqui-a-tua-mensagem}}" required maxlength="5000"></textarea>
+                                <small class="contact-field-hint">{{data:text-ate-5-000-caracteres}}</small>
+                            </label>
+                            <div class="contact-form-footer">
+                                <p class="contact-form-privacy"><i class="bi bi-shield-check" aria-hidden="true"></i>{{data:text-os-teus-dados-serao-utilizados-apenas-para-respo}}</p>
+                                <button class="contact-submit" type="submit">{{data:text-enviar-mensagem}}<i class="bi bi-chat" aria-hidden="true"></i></button>
+                            </div>
+                            <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite"></p>
+                        </form>
+                    </section>
+
+<!-- WHATSAPP -->
+<section class="contact-panel social-panel" id="contact-panel-whatsapp" role="tabpanel"
+     aria-labelledby="contact-tab-whatsapp" data-contact-panel="whatsapp" data-social="whatsapp" hidden>
+    <article class="social-contact-card">
+
+        <figure class="social-card-cover">
+            <span class="social-platform-badge">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i>{{data:text-whatsapp-2}}</span>
+        </figure>
+
+        <div class="social-card-content">
+
+            <div class="social-profile">
+                <i class="bi bi-whatsapp social-profile-icon" aria-hidden="true"></i>
+
+                <div class="social-profile-identity">
+                    <h3>{{data:text-sleydex-2}}<i class="bi bi-check-circle-fill" aria-label="{{data:text-perfil-verificado}}"></i>
+                    </h3>
+                    <span>{{data:text-sleydex-3}}</span>
+                </div>
+            </div>
+
+            <p class="social-card-description">{{data:text-tens-uma-ideia-uma-duvida-ou-uma-proposta-vamos}}</p>
+
+            <a class="social-card-action" href="https://wa.me/message/INUOHG2HK3SMO1" target="_blank" rel="noopener noreferrer" data-contact-link="whatsapp">{{data:text-contactar}}<i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+            <p class="social-card-hint" data-contact-hint="whatsapp">{{data:text-disponibilidade-em-breve}}</p>
+
+        </div>
+    </article>
+</section>
+
+
+<!-- FACEBOOK -->
+<section class="contact-panel social-panel" id="contact-panel-facebook" role="tabpanel"
+     aria-labelledby="contact-tab-facebook" data-contact-panel="facebook" data-social="facebook" hidden>
+    <article class="social-contact-card">
+
+        <figure class="social-card-cover">
+            <span class="social-platform-badge">
+                <i class="bi bi-facebook" aria-hidden="true"></i>{{data:text-facebook-2}}</span>
+        </figure>
+
+        <div class="social-card-content">
+
+            <div class="social-profile">
+                <i class="bi bi-facebook social-profile-icon" aria-hidden="true"></i>
+
+                <div class="social-profile-identity">
+                    <h3>{{data:text-sleydex-2}}<i class="bi bi-check-circle-fill" aria-label="{{data:text-perfil-verificado}}"></i>
+                    </h3>
+                    <span>{{data:text-sleydex-3}}</span>
+                </div>
+            </div>
+
+            <p class="social-card-description">{{data:text-acompanha-as-minhas-publicacoes-descobre-novidad}}</p>
+
+            <a class="social-card-action" href="https://facebook.com/sleydex.slx" target="_blank" rel="noopener noreferrer" data-contact-link="facebook">{{data:text-visitar-perfil}}<i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+            <p class="social-card-hint" data-contact-hint="facebook">{{data:text-disponibilidade-em-breve}}</p>
+
+        </div>
+    </article>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="contact-panel social-panel" id="contact-panel-instagram" role="tabpanel"
+     aria-labelledby="contact-tab-instagram" data-contact-panel="instagram" data-social="instagram" hidden>
+    <article class="social-contact-card">
+
+        <figure class="social-card-cover">
+            <span class="social-platform-badge">
+                <i class="bi bi-instagram" aria-hidden="true"></i>{{data:text-instagram-2}}</span>
+        </figure>
+
+        <div class="social-card-content">
+
+            <div class="social-profile">
+                <i class="bi bi-instagram social-profile-icon" aria-hidden="true"></i>
+
+                <div class="social-profile-identity">
+                    <h3>{{data:text-sleydex-2}}<i class="bi bi-check-circle-fill" aria-label="{{data:text-perfil-verificado}}"></i>
+                    </h3>
+                    <span>{{data:text-sleydex-3}}</span>
+                </div>
+            </div>
+
+            <p class="social-card-description">{{data:text-explora-os-bastidores-acompanha-os-projetos-e-de}}</p>
+
+            <a class="social-card-action" href="https://instagram.com/sle.y.dex" target="_blank"
+                 rel="noopener noreferrer" data-contact-link="instagram">{{data:text-visitar-instagram}}<i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+            <p class="social-card-hint" data-contact-hint="instagram">{{data:text-disponibilidade-em-breve}}</p>
+
+        </div>
+    </article>
+</section>
+
+<!-- Treands -->
+<section class="contact-panel social-panel" id="contact-panel-threads" role="tabpanel"
+     aria-labelledby="contact-tab-threads" data-contact-panel="threads" data-social="threads" hidden>
+    <article class="social-contact-card">
+
+        <figure class="social-card-cover">
+            <span class="social-platform-badge">
+                <i class="bi bi-threads" aria-hidden="true"></i>{{data:text-threads-2}}</span>
+        </figure>
+
+        <div class="social-card-content">
+
+            <div class="social-profile">
+                <i class="bi bi-threads social-profile-icon" aria-hidden="true"></i>
+
+                <div class="social-profile-identity">
+                    <h3>{{data:text-sleydex-2}}<i class="bi bi-check-circle-fill" aria-label="{{data:text-perfil-verificado}}"></i>
+                    </h3>
+                    <span>{{data:text-sleydex-3}}</span>
+                </div>
+            </div>
+
+            <p class="social-card-description">{{data:text-interage-com-a-comunidade-acompanha-publicacoes}}</p>
+
+            <a class="social-card-action" href="https://instagram.com/sle.y.dex" target="_blank" rel="noopener noreferrer" data-contact-link="instagram">{{data:text-visitar-threads}}<i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+            <p class="social-card-hint" data-contact-hint="threads">{{data:text-disponibilidade-em-breve}}</p>
+
+        </div>
+    </article>
+</section>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-bottom-note" aria-labelledby="contact-bottom-title">
+            <div>
+                <p class="contact-eyebrow">{{data:text-nao-sabes-por-onde-comecar}}</p>
+                <h2 id="contact-bottom-title">{{data:text-nao-precisas-de-ter-tudo-definido-para-escrever}}</h2>
+                <p>{{data:text-uma-duvida-uma-ideia-ainda-incompleta-ou-uma-sim}}</p>
+            </div>
+            <a href="./projects.html" class="contact-bottom-link">{{data:text-explorar-os-meus-projetos}}<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </section>
+    </main>
+
+    <footer class="feedbacks-footer" id="site-footer" role="contentinfo">
+        <div class="feedbacks-footer-intro">
+            <a class="feedbacks-footer-brand" href="./index.html" data-swup-animation="overlay">{{data:text-sleydex}}<span aria-hidden="true">{{data:text-content}}</span></a>
+            <p>{{data:text-ideias-em-movimento-projetos-em-construcao}}</p>
+        </div>
+        <nav aria-label="{{data:text-navegacao-do-rodape}}">
+            <a href="./index.html" data-swup-animation="overlay">{{data:text-inicio}}</a>
+            <a href="./articles.html" data-swup-animation="overlay">{{data:text-artigos}}</a>
+            <a href="./projects.html" data-swup-animation="overlay">{{data:text-projetos}}</a>
+            <a href="./about.html" data-swup-animation="overlay">{{data:text-sobre-mim}}</a>
+            <a href="./feedback.html" data-swup-animation="overlay">{{data:text-feedbacks}}</a>
+            <a href="./contact.html" data-swup-animation="overlay">{{data:text-contacto}}</a>
+        </nav>
+        <nav class="feedbacks-footer-social" aria-label="Redes sociais">
+            <a href="https://threads.com/sle.y.dex" target="_blank" rel="noopener noreferrer"><i class="bi bi-threads" aria-hidden="true"></i>Threads</a>
+            <a href="https://instagram.com/sle.y.dex" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram" aria-hidden="true"></i>Instagram</a>
+            <a href="https://facebook.com/sleydex.slx" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook" aria-hidden="true"></i>Facebook</a>
+        </nav>
+        <small>{{data:text-content-3}}<span data-admin-field="copyright-year">{{data:text-2026}}</span>{{data:text-sleydex-todos-os-direitos-reservados}}</small>
+    </footer>
+</body>
+</html>

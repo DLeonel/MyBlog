@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="{{data:text-width-device-width-initial-scale-1-0}}">
+    <meta name="description" content="{{data:text-cria-a-tua-conta-para-acompanhar-novidades-parti}}">
+    <title>{{data:text-criar-conta-sleydex}}</title>
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../styles/pages/public/signup.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "swup": "../../../node_modules/swup/dist/Swup.modern.js",
+            "delegate-it": "../../../node_modules/delegate-it/index.js",
+            "path-to-regexp": "../../../node_modules/path-to-regexp/dist.es2015/index.js",
+            "@swup/plugin": "../../../node_modules/@swup/plugin/dist/index.modern.js",
+            "@swup/body-class-plugin": "../../../node_modules/@swup/body-class-plugin/dist/index.modern.js",
+            "@swup/fragment-plugin": "../../../node_modules/@swup/fragment-plugin/dist/index.modern.js",
+            "@swup/head-plugin": "../../../node_modules/@swup/head-plugin/dist/index.modern.js",
+            "@swup/parallel-plugin": "../../../node_modules/@swup/parallel-plugin/dist/index.modern.js",
+            "gsap": "../../../node_modules/gsap/index.js"
+        }
+    }
+    </script>
+    <script type="module" src="../../javascript/actions/app.js"></script>
+</head>
+<body class="auth-page signup-page">
+    <header class="site-header auth-header" id="site-header">
+        <a class="auth-brand" href="./index.html" aria-label="{{data:text-voltar-ao-inicio}}">{{data:text-sleydex}}<span>{{data:text-content}}</span></a>
+        <div class="header-actions" id="header-actions">
+            <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="{{data:text-abrir-menu}}" aria-controls="site-menu" aria-expanded="false">
+                <span aria-hidden="true">{{data:text-content-2}}</span><span aria-hidden="true">{{data:text-content-2}}</span>
+            </button>
+        </div>
+    </header>
+    <nav class="site-menu is-hidden" id="site-menu" data-menu-container aria-label="{{data:text-navegacao-principal}}"></nav>
+
+    <main class="auth-main transition-main" id="main-content">
+        <section class="auth-card" aria-labelledby="signup-title">
+            <div>
+                <div class="auth-intro">
+                <p class="eyebrow">{{data:text-faz-parte-deste-espaco}}</p>
+                <h1 id="signup-title">{{data:text-cria-a-tua-conta}}</h1>
+                <p>{{data:text-uma-forma-simples-de-acompanhar-o-que-publico-pa}}</p>
+            </div>
+
+            <form class="auth-form" id="signup-form" novalidate>
+                <div class="form-field">
+                    <label for="signup-name">{{data:text-nome}}</label>
+                    <input type="text" id="signup-name" name="name" placeholder="{{data:text-como-gostarias-de-ser-chamado}}" autocomplete="name" required minlength="2">
+                </div>
+                <div class="form-field">
+                    <label for="signup-email">{{data:text-endereco-de-email}}</label>
+                    <input type="email" id="signup-email" name="email" placeholder="{{data:text-nome-exemplo-com}}" autocomplete="email" required>
+                </div>
+                <label class="consent-field" for="signup-consent">
+                    <input type="checkbox" id="signup-consent" name="consent" required>
+                    <span>{{data:text-concordo-com-os}}<a href="#terms-note">{{data:text-termos-de-utilizacao}}</a>{{data:text-e-a}}<a href="#privacy-note">{{data:text-politica-de-privacidade}}</a>{{data:text-content}}</span>
+                </label>
+                <button class="auth-submit" type="submit">{{data:text-continuar}}<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+                <p class="form-feedback" id="signup-feedback" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="auth-divider"><span>{{data:text-ou-continua-com}}</span></div>
+            <div class="social-auth" aria-label="{{data:text-outras-opcoes-de-registo}}">
+                <button type="button" class="social-auth-button" data-auth-provider="google"><i class="bi bi-google" aria-hidden="true"></i>{{data:text-google}}</button>
+                <button type="button" class="social-auth-button" data-auth-provider="github"><i class="bi bi-github" aria-hidden="true"></i>{{data:text-github}}</button>
+                <button type="button" class="social-auth-button" data-auth-provider="apple">
+                    <i class="bi bi-apple" aria-hidden="true"></i>{{data:text-apple}}</button>
+            </div>
+            <p class="auth-switch">{{data:text-ja-tens-uma-conta}}<a href="./login.html">{{data:text-inicia-sessao}}</a></p>
+</div>
+            <figure class="container-img" data-auth-carousel="signup">
+                <img alt="" class="img-auth" data-carousel-image>
+                <figcaption class="auth-carousel-caption">
+                    <span class="auth-carousel-caption-text" data-carousel-caption aria-live="polite"></span>
+                    <div class="buttons-actions" role="group" aria-label="{{data:text-navegacao-das-imagens}}">
+                        <button class="icon-button" type="button" data-carousel-step="previous" aria-label="{{data:text-imagem-anterior}}">
+                            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                        </button>
+                        <span class="auth-carousel-position" data-carousel-position aria-hidden="true"></span>
+                        <button class="icon-button" type="button" data-carousel-step="next" aria-label="{{data:text-proxima-imagem}}">
+                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </figcaption>
+            </figure>
+        </section>
+
+        <section class="auth-card verification-card is-hidden" id="verification-step" aria-labelledby="verification-title" hidden>
+            <div>
+                <button class="back-link" type="button" id="back-to-signup"><i class="bi bi-arrow-left" aria-hidden="true"></i>{{data:text-voltar-ao-registo}}</button>
+            <div class="auth-intro">
+                <p class="eyebrow">{{data:text-confirmacao-de-email}}</p>
+                <h1 id="verification-title">{{data:text-confirma-o-teu-endereco}}</h1>
+                <p>{{data:text-introduz-o-codigo-de-seis-digitos-que-enviamos-p}}<strong id="verification-email">{{data:text-nome-exemplo-com}}</strong>{{data:text-content}}</p>
+            </div>
+            <form class="auth-form" id="verification-form" novalidate>
+                <fieldset class="otp-fieldset">
+                    <legend>{{data:text-codigo-de-confirmacao}}</legend>
+                    <div class="otp-inputs" id="otp-inputs" dir="ltr">
+                        <input class="otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="{{data:text-primeiro-digito}}" required>
+                        <input class="otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="{{data:text-segundo-digito}}" required>
+                        <input class="otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="{{data:text-terceiro-digito}}" required>
+                        <input class="otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="{{data:text-quarto-digito}}" required>
+                        <input class="otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="{{data:text-quinto-digito}}" required>
+                        <input class="otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="{{data:text-sexto-digito}}" required>
+                    </div>
+                </fieldset>
+                <p class="form-feedback" id="verification-feedback" role="status" aria-live="polite"></p>
+                <button class="auth-submit" type="submit">{{data:text-verificar-codigo}}<i class="bi bi-shield-check" aria-hidden="true"></i></button>
+            </form>
+            <p class="resend-code">{{data:text-nao-recebeste-o-codigo}}<button type="button" id="resend-code">{{data:text-reenviar-codigo}}</button></p>
+            <p class="auth-demo-note">{{data:text-ajuda-me}}</p>
+            </div>
+            <figure class="container-img" data-auth-carousel="verification">
+                <img alt="" class="img-auth" data-carousel-image>
+                <figcaption class="auth-carousel-caption">
+                    <span class="auth-carousel-caption-text" data-carousel-caption aria-live="polite"></span>
+                    <div class="buttons-actions" role="group" aria-label="{{data:text-navegacao-das-imagens}}">
+                        <button class="icon-button" type="button" data-carousel-step="previous" aria-label="{{data:text-imagem-anterior}}">
+                            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                        </button>
+                        <span class="auth-carousel-position" data-carousel-position aria-hidden="true"></span>
+                        <button class="icon-button" type="button" data-carousel-step="next" aria-label="{{data:text-proxima-imagem}}">
+                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </figcaption>
+            </figure>
+        </section>
+
+        <p class="auth-legal-note" id="terms-note"><!--A criação de conta e a confirmação por email serão ativadas com a integração de autenticação.--></p>
+        <span class="visually-hidden" id="privacy-note">{{data:text-politica-de-privacidade-a-definir}}</span>
+    </main>
+    <footer class="auth-footer"><p>{{data:text-content-3}}<span data-current-year>{{data:text-2026}}</span>{{data:text-sleydex-ideias-em-movimento}}</p></footer>
+</body>
+</html>

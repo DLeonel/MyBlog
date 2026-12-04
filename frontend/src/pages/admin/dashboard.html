@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="{{data:text-width-device-width-initial-scale-1}}">
+    <meta name="theme-color" content="{{data:text-111111}}">
+    <meta name="description" content="{{data:text-painel-administrativo-sleydex-visao-geral-metric}}">
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+    <link href="../../styles/pages/admin/index.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <title>{{data:text-painel-geral-administracao-sleydex}}</title>
+    <script type="importmap">
+    {
+        "imports": {
+            "swup": "../../../node_modules/swup/dist/Swup.modern.js",
+            "delegate-it": "../../../node_modules/delegate-it/index.js",
+            "path-to-regexp": "../../../node_modules/path-to-regexp/dist.es2015/index.js",
+            "@swup/plugin": "../../../node_modules/@swup/plugin/dist/index.modern.js",
+            "@swup/body-class-plugin": "../../../node_modules/@swup/body-class-plugin/dist/index.modern.js",
+            "@swup/head-plugin": "../../../node_modules/@swup/head-plugin/dist/index.modern.js"
+        }
+    }
+    </script>
+    <script src="../../javascript/admin/admin.js" type="module" defer></script>
+</head>
+<body class="admin-page admin-dashboard" data-admin-shell="true" data-admin-page="dashboard">
+    <!--
+        PÁGINA: PAINEL GERAL DO ADMINISTRADOR
+        OBJETIVO: apresentar visão geral, estatísticas do site, artigos e páginas
+        mais visitados, padrões horários, registos, atividade recente e tarefas.
+
+        Os valores e listas são pontos de receção de dados. O HTML não calcula
+        métricas nem consulta uma base de dados. A aplicação futura deverá fornecer
+        valores reais, intervalo temporal, origem e data da última atualização.
+
+        CONTRATO DOS SELETORES:
+        - id: identifica uma região única ou um destino de dados dinâmicos.
+        - data-action: indica uma ação que futuramente receberá um evento.
+        - data-range-filter: identifica o filtro temporal.
+        - data-dashboard-widget: identifica um bloco analítico independente.
+        - aria-*: descreve estrutura, relações, nomes e estados acessíveis.
+
+        ETAPA ATUAL: somente HTML. Sem CSS, JavaScript, bibliotecas, lógica,
+        chamadas de API ou números de exemplo apresentados como dados reais.
+    -->
+
+    <a class="skip-link" href="#main-content">{{data:text-saltar-para-o-conteudo-principal}}</a>
+
+    <!-- Cabeçalho global da área administrativa. -->
+    <header id="admin-header" class="admin-header" role="banner">
+        <div class="admin-brand" aria-label="{{data:text-identidade-da-administracao-sleydex}}">
+            <a id="admin-brand-link" class="admin-brand-link" href="dashboard.html" aria-label="{{data:text-sleydex-painel-geral}}">
+                <span class="admin-brand-name">{{data:text-sleydex}}</span>
+                <span class="admin-brand-context">{{data:text-administracao}}</span>
+            </a>
+            <button type="button" class="admin-brand-theme" id="theme-toggle">
+            </button>
+        </div>
+        <div class="admin-header-context">
+            <p class="admin-environment-label container-icon-word"><i class="bi bi-auth"></i>{{data:text-area-reservada}}</p>
+            <p id="admin-current-section" class="admin-current-section">{{data:text-painel-geral}}</p>
+        </div>
+        <div id="admin-header-actions" class="admin-header-actions" role="group" aria-label="{{data:text-acoes-globais}}">
+            <a id="admin-view-site" class="admin-header-link container-icon-word" href="../public/index.html" target="_blank" rel="noopener noreferrer">{{data:text-ver-site-publico}}<i class="bi-arrow-up-right"></i></a>
+            <button id="admin-logout" class="admin-button admin-button-secondary" type="button" data-action="logout">{{data:text-terminar-sessao}}</button>
+        </div>
+    </header>
+
+    <!-- Navegação comum aos seis módulos administrativos existentes. -->
+    <div id="admin-layout" class="admin-layout">
+        <aside id="admin-sidebar" class="admin-sidebar" aria-label="{{data:text-navegacao-administrativa}}">
+            <nav id="admin-navigation" class="admin-navigation" aria-label="{{data:text-modulos-administrativos}}">
+                <p class="admin-navigation-heading">{{data:text-gestao-do-site}}</p>
+                <ul class="admin-navigation-list">
+                    <li>
+                        <a class="admin-navigation-link is-current" href="dashboard.html" aria-current="page">
+                            <i class="bi bi-google-play"></i>{{data:text-visao-geral}}</a>
+                    </li>
+                    <li>
+                        <a class="admin-navigation-link" href="articles.html">
+                            <i class="bi bi-google-play"></i>{{data:text-artigos-e-conteudos}}</a>
+                    </li>
+                    <li>
+                        <a class="admin-navigation-link" href="settings.html">
+                            <i class="bi bi-google-play"></i>{{data:text-configuracoes}}</a>
+                    </li>
+                    <li>
+                        <a class="admin-navigation-link" href="activities.html">
+                            <i class="bi-google"></i>{{data:text-atividades}}</a>
+                    </li>
+                    <li>
+                        <a class="admin-navigation-link" href="security.html"><i class="bi bi-google-play"></i>{{data:text-seguranca}}</a>
+                    </li>
+                    <li>
+                        <a class="admin-navigation-link" href="campaigns.html">
+                            <i class="bi bi-google-play"></i>{{data:text-marketing-e-vendas}}</a></li>
+                </ul>
+                <p class="admin-navigation-heading">{{data:text-atalhos-publicos}}</p>
+                <ul class="admin-navigation-list">
+                    <li><a href="../public/index.html" target="_blank" rel="noopener noreferrer"><i class="bi-google"></i>{{data:text-pagina-inicial}}</a></li>
+                    <li><a href="../public/articles.html" target="_blank" rel="noopener noreferrer"><i class="bi-google"></i>{{data:text-artigos}}</a></li>
+                    <li><a href="../public/projects.html" target="_blank" rel="noopener noreferrer"><i class="bi-google"></i>{{data:text-portefolio}}</a></li>
+                </ul>
+            </nav>
+            <section id="admin-account-summary" class="admin-account-summary" aria-labelledby="admin-account-heading">
+                <h2 id="admin-account-heading">{{data:text-sessao-administrativa}}</h2>
+                <p id="admin-account-name">{{data:text-nome-do-administrador}}</p>
+                <p id="admin-account-role">{{data:text-perfil-de-acesso}}</p>
+                <p id="admin-session-status" role="status" aria-live="polite">{{data:text-estado-da-sessao-por-confirmar}}</p>
+            </section>
+        </aside>
+
+        <main id="main-content" class="admin-main" tabindex="-1">
+            <nav id="admin-breadcrumbs" class="admin-breadcrumbs" aria-label="{{data:text-localizacao}}">
+                <ol><li><a href="dashboard.html" aria-current="page">{{data:text-administracao}}</a></li><li aria-current="page">{{data:text-visao-geral-2}}</li></ol>
+            </nav>
+
+            <header id="dashboard-heading" class="admin-page-heading">
+                <div>
+                    <p class="admin-eyebrow">{{data:text-resumo-operacional}}</p>
+                    <h1 id="dashboard-title">{{data:text-visao-geral-do-site}}</h1>
+                    <p id="dashboard-introduction">{{data:text-acompanha-a-atividade-do-site-o-desempenho-dos-c}}</p>
+                </div>
+                <div class="admin-page-heading-actions" role="group" aria-label="{{data:text-acoes-do-painel}}">
+                    <button id="dashboard-refresh-button" class="admin-button" type="button" data-dashboard-refresh>{{data:text-atualizar-indicadores}}</button>
+                    <button class="admin-button admin-button-secondary" type="button" data-open-report="overview"><i class="bi-journal"></i>{{data:text-abrir-relatorio-geral}}</button>
+                </div>
+            </header>
+
+            <!-- Mensagens globais: carregamento, atualização, ausência de dados ou erro. -->
+            <section id="dashboard-feedback-region" class="admin-feedback-region" aria-label="{{data:text-estado-do-painel}}" aria-live="polite" aria-atomic="true">
+                <p id="dashboard-feedback">{{data:text-os-indicadores-serao-apresentados-quando-a-fonte}}</p>
+                <p id="dashboard-last-updated" class="admin-meta-text">{{data:text-ultima-atualizacao-ainda-nao-disponivel}}</p>
+            </section>
+
+            <!-- Filtros temporais aplicados a todos os indicadores comparáveis. -->
+            <section id="dashboard-filters-section" class="admin-panel" aria-labelledby="dashboard-filters-title">
+                <header class="admin-panel-heading">
+                    <div><p class="admin-eyebrow">{{data:text-ambito-da-analise}}</p><h2 id="dashboard-filters-title">{{data:text-periodo-e-comparacao}}</h2></div>
+                    <p id="dashboard-filter-help" class="admin-help-text">{{data:text-o-mesmo-intervalo-deve-ser-aplicado-a-todos-os-i}}</p>
+                </header>
+                <form id="dashboard-filters" class="admin-filter-form" action="dashboard.html" method="get">
+                    <fieldset>
+                        <legend>{{data:text-intervalo-temporal}}</legend>
+                        <label for="dashboard-range">{{data:text-periodo}}</label>
+                        <select id="dashboard-range" name="range" data-range-filter="dashboard" aria-describedby="dashboard-filter-help">
+                            <option value="{{data:text-7d}}">{{data:text-ultimos-7-dias}}</option><option value="{{data:text-30d}}" selected>{{data:text-ultimos-30-dias}}</option>
+                            <option value="{{data:text-90d}}">{{data:text-ultimos-90-dias}}</option><option value="{{data:text-12m}}">{{data:text-ultimos-12-meses}}</option>
+                            <option value="{{data:text-custom}}">{{data:text-intervalo-personalizado}}</option>
+                        </select>
+                    </fieldset>
+                    <fieldset id="dashboard-custom-range" class="admin-filter-group">
+                        <legend>{{data:text-intervalo-personalizado}}</legend>
+                        <div class="admin-field-row">
+                            <div class="admin-field"><label for="dashboard-date-from">{{data:text-data-inicial}}</label><input id="dashboard-date-from" name="from" type="date"></div>
+                            <div class="admin-field"><label for="dashboard-date-to">{{data:text-data-final}}</label><input id="dashboard-date-to" name="to" type="date"></div>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>{{data:text-comparacao}}</legend>
+                        <label for="dashboard-compare">{{data:text-comparar-com}}</label>
+                        <select id="dashboard-compare" name="compare">
+                            <option value="{{data:text-previous-period}}">{{data:text-periodo-anterior-equivalente}}</option>
+                            <option value="{{data:text-previous-year}}">{{data:text-mesmo-periodo-do-ano-anterior}}</option>
+                            <option value="{{data:text-none}}">{{data:text-sem-comparacao}}</option>
+                        </select>
+                    </fieldset>
+                    <div class="admin-form-actions">
+                        <button class="admin-button" type="submit" data-action="apply-dashboard-filters">{{data:text-aplicar-filtros}}</button>
+                        <button class="admin-button admin-button-text" type="reset" data-action="reset-dashboard-filters">{{data:text-limpar-filtros}}</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Indicadores principais. Cada output é um destino dinâmico único. -->
+            <section id="dashboard-kpi-section" class="admin-section" aria-labelledby="dashboard-kpi-title">
+                <header class="admin-section-heading">
+                    <div><p class="admin-eyebrow">{{data:text-indicadores-principais}}</p><h2 id="dashboard-kpi-title">{{data:text-o-site-em-numeros}}</h2></div>
+                    <p class="admin-section-description">{{data:text-os-totais-devem-respeitar-o-periodo-selecionado}}</p>
+                </header>
+                <div id="dashboard-kpi-grid" class="admin-kpi-grid" data-dashboard-widget="kpis">
+                    <article id="dashboard-visits-card" class="admin-kpi-card" aria-labelledby="dashboard-visits-label">
+                        <h3 id="dashboard-visits-label">{{data:text-visitas}}</h3><output id="dashboard-total-visits" aria-live="polite">{{data:text-content}}</output>
+                        <p id="dashboard-visits-change">{{data:text-variacao-indisponivel}}</p><p>{{data:text-total-de-sessoes-ou-visitas-segundo-a-metrica-de}}</p>
+                    </article>
+                    <article id="dashboard-articles-card" class="admin-kpi-card" aria-labelledby="dashboard-articles-label">
+                        <h3 id="dashboard-articles-label">{{data:text-artigos-publicados}}</h3><output id="dashboard-total-articles" aria-live="polite">{{data:text-content}}</output>
+                        <p id="dashboard-articles-change">{{data:text-variacao-indisponivel}}</p><p>{{data:text-quantidade-de-artigos-com-estado-publicado}}</p>
+                    </article>
+                    <article id="dashboard-users-card" class="admin-kpi-card" aria-labelledby="dashboard-users-label">
+                        <h3 id="dashboard-users-label">{{data:text-utilizadores-registados}}</h3><output id="dashboard-total-users" aria-live="polite">{{data:text-content}}</output>
+                        <p id="dashboard-users-change">{{data:text-variacao-indisponivel}}</p><p>{{data:text-total-de-contas-ou-novos-registos-conforme-a-def}}</p>
+                    </article>
+                    <article id="dashboard-pageviews-card" class="admin-kpi-card" aria-labelledby="dashboard-pageviews-label">
+                        <h3 id="dashboard-pageviews-label">{{data:text-paginas-visualizadas}}</h3><output id="dashboard-total-pageviews" aria-live="polite">{{data:text-content}}</output>
+                        <p id="dashboard-pageviews-change">{{data:text-variacao-indisponivel}}</p><p>{{data:text-numero-total-de-visualizacoes-de-paginas}}</p>
+                    </article>
+                    <article id="dashboard-registrations-card" class="admin-kpi-card" aria-labelledby="dashboard-registrations-label">
+                        <h3 id="dashboard-registrations-label">{{data:text-novos-registos}}</h3><output id="dashboard-new-registrations" aria-live="polite">{{data:text-content}}</output>
+                        <p id="dashboard-registrations-change">{{data:text-variacao-indisponivel}}</p><p>{{data:text-contas-criadas-dentro-do-intervalo-selecionado}}</p>
+                    </article>
+                    <article id="dashboard-feedback-card" class="admin-kpi-card" aria-labelledby="dashboard-feedback-label">
+                        <h3 id="dashboard-feedback-label">{{data:text-interacoes-por-tratar}}</h3><output id="dashboard-pending-interactions" aria-live="polite">{{data:text-content}}</output>
+                        <p id="dashboard-pending-interactions-note">{{data:text-estado-indisponivel}}</p><p>{{data:text-mensagens-comentarios-e-feedbacks-ainda-nao-reso}}</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Evolução do tráfego. A tabela textual é alternativa acessível a um gráfico futuro. -->
+            <section id="dashboard-traffic-section" class="admin-section" aria-labelledby="dashboard-traffic-title" data-dashboard-widget="traffic">
+                <header class="admin-section-heading">
+                    <div><p class="admin-eyebrow">{{data:text-aquisicao-e-utilizacao}}</p><h2 id="dashboard-traffic-title">{{data:text-evolucao-do-trafego}}</h2></div>
+                    <button class="admin-button admin-button-secondary" type="button" data-open-report="traffic">{{data:text-consultar-relatorio-de-trafego}}</button>
+                </header>
+                <div id="dashboard-traffic-summary" class="admin-summary-grid" aria-label="{{data:text-resumo-do-trafego}}">
+                    <dl><dt>{{data:text-visitantes-unicos}}</dt><dd id="dashboard-unique-visitors">{{data:text-content}}</dd></dl>
+                    <dl><dt>{{data:text-novos-visitantes}}</dt><dd id="dashboard-new-visitors">{{data:text-content}}</dd></dl>
+                    <dl><dt>{{data:text-visitantes-recorrentes}}</dt><dd id="dashboard-returning-visitors">{{data:text-content}}</dd></dl>
+                    <dl><dt>{{data:text-duracao-media-da-sessao}}</dt><dd id="dashboard-average-session">{{data:text-content}}</dd></dl>
+                    <dl><dt>{{data:text-paginas-por-sessao}}</dt><dd id="dashboard-pages-per-session">{{data:text-content}}</dd></dl>
+                    <dl><dt>{{data:text-taxa-de-rejeicao}}</dt><dd id="dashboard-bounce-rate">{{data:text-content}}</dd></dl>
+                </div>
+                <div id="dashboard-traffic-chart-region" class="admin-data-region" aria-labelledby="dashboard-traffic-table-title">
+                    <h3 id="dashboard-traffic-table-title">{{data:text-trafego-por-periodo}}</h3>
+                    <p id="dashboard-traffic-chart-description" class="admin-help-text">{{data:text-uma-representacao-grafica-futura-devera-manter-u}}</p>
+                    <div class="admin-table-wrapper" role="region" aria-label="{{data:text-tabela-de-evolucao-do-trafego}}" tabindex="0">
+                        <table id="dashboard-traffic-table" class="admin-table">
+                            <caption>{{data:text-visitas-e-visualizacoes-no-intervalo-selecionado}}</caption>
+                            <thead><tr><th scope="col">{{data:text-periodo}}</th><th scope="col">{{data:text-visitas}}</th><th scope="col">{{data:text-visualizacoes}}</th><th scope="col">{{data:text-visitantes-unicos}}</th><th scope="col">{{data:text-variacao}}</th></tr></thead>
+                            <tbody id="dashboard-traffic-table-body"><tr><td colspan="5">{{data:text-ainda-nao-existem-dados-de-trafego-ligados-ao-pa}}</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Distribuição das visitas por hora e dia. O fuso deve ser explícito. -->
+            <section id="dashboard-time-analysis" class="admin-section" aria-labelledby="dashboard-time-analysis-title" data-dashboard-widget="time-analysis">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">{{data:text-padroes-de-utilizacao}}</p><h2 id="dashboard-time-analysis-title">{{data:text-quando-o-publico-visita-o-site}}</h2></div>
+                    <p class="admin-section-description">{{data:text-a-analise-deve-respeitar-o-fuso-horario-configur}}</p></header>
+                <div class="admin-two-column-grid">
+                    <section id="dashboard-visits-by-hour" class="admin-subpanel" aria-labelledby="dashboard-visits-by-hour-title">
+                        <h3 id="dashboard-visits-by-hour-title">{{data:text-visitas-por-hora}}</h3>
+                        <div class="admin-table-wrapper" role="region" aria-label="{{data:text-visitas-por-hora}}" tabindex="0">
+                            <table class="admin-table"><thead><tr><th scope="col">{{data:text-hora}}</th><th scope="col">{{data:text-visitas}}</th><th scope="col">{{data:text-percentagem}}</th></tr></thead>
+                                <tbody id="dashboard-hourly-visits-body"><tr><td colspan="3">{{data:text-nao-existem-dados-horarios-disponiveis}}</td></tr></tbody></table>
+                        </div>
+                    </section>
+                    <section id="dashboard-visits-by-weekday" class="admin-subpanel" aria-labelledby="dashboard-visits-by-weekday-title">
+                        <h3 id="dashboard-visits-by-weekday-title">{{data:text-visitas-por-dia-da-semana}}</h3>
+                        <div class="admin-table-wrapper" role="region" aria-label="{{data:text-visitas-por-dia-da-semana}}" tabindex="0">
+                            <table class="admin-table"><thead><tr><th scope="col">{{data:text-dia}}</th><th scope="col">{{data:text-visitas}}</th><th scope="col">{{data:text-percentagem}}</th></tr></thead>
+                                <tbody id="dashboard-weekday-visits-body"><tr><td colspan="3">{{data:text-nao-existem-dados-por-dia-da-semana}}</td></tr></tbody></table>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <!-- Artigos mais visitados: lista dinâmica identificada pelo ID pedido no inventário. -->
+            <section id="dashboard-top-articles-section" class="admin-section" aria-labelledby="dashboard-top-articles-title" data-dashboard-widget="top-articles">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">{{data:text-desempenho-editorial}}</p><h2 id="dashboard-top-articles-title">{{data:text-artigos-mais-visualizados}}</h2></div>
+                    <a class="admin-text-link" href="articles.html">{{data:text-gerir-artigos}}</a></header>
+                <ol id="dashboard-top-articles" class="admin-ranked-list" aria-live="polite" aria-relevant="additions text">
+                    <li class="admin-empty-state">{{data:text-os-artigos-com-melhor-desempenho-serao-apresenta}}</li>
+                </ol>
+                <p id="dashboard-top-articles-updated" class="admin-meta-text">{{data:text-classificacao-ainda-nao-calculada}}</p>
+            </section>
+
+            <!-- Páginas mais visitadas: destino dinâmico independente da lista de artigos. -->
+            <section id="dashboard-top-pages-section" class="admin-section" aria-labelledby="dashboard-top-pages-title" data-dashboard-widget="top-pages">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">{{data:text-navegacao-do-publico}}</p><h2 id="dashboard-top-pages-title">{{data:text-paginas-mais-visitadas}}</h2></div>
+                    <button class="admin-button admin-button-secondary" type="button" data-open-report="pages">{{data:text-ver-analise-de-paginas}}</button></header>
+                <ol id="dashboard-top-pages" class="admin-ranked-list" aria-live="polite" aria-relevant="additions text">
+                    <li class="admin-empty-state">{{data:text-ainda-nao-ha-uma-classificacao-de-paginas-dispon}}</li>
+                </ol>
+            </section>
+
+            <!-- Origem, dispositivos e localização agregada, sem expor dados pessoais. -->
+            <section id="dashboard-acquisition-section" class="admin-section" aria-labelledby="dashboard-acquisition-title" data-dashboard-widget="acquisition">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">{{data:text-origem-do-publico}}</p><h2 id="dashboard-acquisition-title">{{data:text-como-os-visitantes-chegam-ao-site}}</h2></div></header>
+                <div class="admin-three-column-grid">
+                    <section id="dashboard-referrers" class="admin-subpanel" aria-labelledby="dashboard-referrers-title"><h3 id="dashboard-referrers-title">{{data:text-origem-referencia}}</h3>
+                        <ul id="dashboard-referrer-list"><li>{{data:text-os-canais-de-origem-serao-apresentados-quando-di}}</li></ul></section>
+                    <section id="dashboard-devices" class="admin-subpanel" aria-labelledby="dashboard-devices-title"><h3 id="dashboard-devices-title">{{data:text-dispositivos}}</h3>
+                        <ul id="dashboard-device-list"><li>{{data:text-os-dados-por-dispositivo-ainda-nao-estao-disponi}}</li></ul></section>
+                    <section id="dashboard-geography" class="admin-subpanel" aria-labelledby="dashboard-geography-title"><h3 id="dashboard-geography-title">{{data:text-localizacao-agregada}}</h3>
+                        <ul id="dashboard-geography-list"><li>{{data:text-os-dados-geograficos-ainda-nao-estao-disponiveis}}</li></ul>
+                        <p class="admin-help-text">{{data:text-nao-apresentar-dados-pessoais-nem-localizacao-pr}}</p></section>
+                </div>
+            </section>
+
+            <!-- Registos, comentários, feedbacks e mensagens. -->
+            <section id="dashboard-registration-section" class="admin-section" aria-labelledby="dashboard-registration-title" data-dashboard-widget="registrations">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">{{data:text-comunidade}}</p><h2 id="dashboard-registration-title">{{data:text-registos-e-participacao}}</h2></div></header>
+                <div class="admin-two-column-grid">
+                    <section class="admin-subpanel" aria-labelledby="dashboard-registration-trend-title"><h3 id="dashboard-registration-trend-title">{{data:text-evolucao-dos-registos}}</h3>
+                        <div class="admin-table-wrapper" role="region" aria-label="{{data:text-tabela-de-novos-registos}}" tabindex="0">
+                            <table class="admin-table"><thead><tr><th scope="col">{{data:text-periodo}}</th><th scope="col">{{data:text-novos-registos}}</th><th scope="col">{{data:text-total-acumulado}}</th></tr></thead>
+                                <tbody id="dashboard-registration-table-body"><tr><td colspan="3">{{data:text-nao-existem-registos-analiticos-disponiveis}}</td></tr></tbody></table>
+                        </div></section>
+                    <section class="admin-subpanel" aria-labelledby="dashboard-engagement-title"><h3 id="dashboard-engagement-title">{{data:text-interacao-com-conteudos}}</h3>
+                        <dl class="admin-definition-list">
+                            <div><dt>{{data:text-comentarios-recebidos}}</dt><dd id="dashboard-comments-count">{{data:text-content}}</dd></div>
+                            <div><dt>{{data:text-feedbacks-submetidos}}</dt><dd id="dashboard-feedbacks-count">{{data:text-content}}</dd></div>
+                            <div><dt>{{data:text-mensagens-recebidas}}</dt><dd id="dashboard-messages-count">{{data:text-content}}</dd></div>
+                            <div><dt>{{data:text-interacoes-pendentes}}</dt><dd id="dashboard-open-interactions-count">{{data:text-content}}</dd></div>
+                        </dl></section>
+                </div>
+            </section>
+
+            <!-- Tarefas que exigem atenção editorial ou operacional. -->
+            <section id="dashboard-tasks-section" class="admin-section" aria-labelledby="dashboard-tasks-title" data-dashboard-widget="tasks">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">{{data:text-organizacao}}</p><h2 id="dashboard-tasks-title">{{data:text-tarefas-que-exigem-atencao}}</h2></div>
+                    <p id="dashboard-task-count" class="admin-counter-label">{{data:text-quantidade-pendente}}</p></header>
+                <ul id="dashboard-pending-tasks" class="admin-task-list" aria-live="polite"><li class="admin-empty-state">{{data:text-as-tarefas-administrativas-serao-apresentadas-qu}}</li></ul>
+            </section>
+
+            <!-- Atividade recente transversal ao painel administrativo. -->
+            <section id="dashboard-recent-activity-section" class="admin-section" aria-labelledby="dashboard-recent-activity-title" data-dashboard-widget="recent-activity">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">{{data:text-registo-recente}}</p><h2 id="dashboard-recent-activity-title">{{data:text-atividade-recente}}</h2></div>
+                    <a class="admin-text-link" href="activities.html">{{data:text-abrir-caixa-de-atividades}}</a></header>
+                <ol id="dashboard-recent-activity" class="admin-activity-list" aria-live="polite" aria-relevant="additions text">
+                    <li class="admin-empty-state">{{data:text-ainda-nao-existem-eventos-recentes-para-apresent}}</li>
+                </ol>
+            </section>
+
+            <!-- Relatórios complementares preparados para expansão analítica. -->
+            <section id="dashboard-reports-section" class="admin-section" aria-labelledby="dashboard-reports-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">{{data:text-analise-aprofundada}}</p><h2 id="dashboard-reports-title">{{data:text-relatorios-disponiveis}}</h2></div></header>
+                <div class="admin-report-grid">
+                    <article class="admin-report-card">
+                        <h3>{{data:text-relatorio-de-trafego}}</h3><p>{{data:text-visitas-visitantes-unicos-paginas-visualizadas-o}}</p><button type="button" data-open-report="traffic"><i class="bi-journal"></i>{{data:text-abrir-relatorio}}</button></article>
+                    <article class="admin-report-card"><h3>{{data:text-relatorio-editorial}}</h3><p>{{data:text-artigos-publicados-rascunhos-desempenho-por-cate}}</p><button type="button" data-open-report="editorial"><i class="bi-journal"></i>{{data:text-abrir-relatorio}}</button></article>
+                    <article class="admin-report-card"><h3>{{data:text-relatorio-de-paginas}}</h3><p>{{data:text-desempenho-das-paginas-publicas-e-distribuicao-d}}</p><button type="button" data-open-report="pages"><i class="bi-journal"></i>{{data:text-abrir-relatorio}}</button></article>
+                    <article class="admin-report-card"><h3>{{data:text-relatorio-de-comunidade}}</h3><p>{{data:text-registos-mensagens-feedbacks-e-participacao-ao-l}}</p><button type="button" data-open-report="community"><i class="bi-journal"></i>{{data:text-abrir-relatorio}}</button></article>
+                </div>
+            </section>
+
+            <!-- Templates HTML: estruturas de referência para linhas futuras; não são dados atuais. -->
+            <template id="dashboard-top-article-template">
+                <li class="admin-ranked-item" data-record-type="article"><span data-field="position"></span>
+                    <div><a href="#" data-field="title">{{data:text-titulo-do-artigo}}</a><p data-field="category">{{data:text-categoria}}</p></div><output data-field="views">{{data:text-content}}</output></li>
+            </template>
+            <template id="dashboard-top-page-template">
+                <li class="admin-ranked-item" data-record-type="page"><span data-field="position"></span>
+                    <div><span data-field="label">{{data:text-nome-da-pagina}}</span><code data-field="path">{{data:text-caminho}}</code></div><output data-field="views">{{data:text-content}}</output></li>
+            </template>
+            <template id="dashboard-activity-template">
+                <li class="admin-activity-item" data-record-type="activity"><time data-field="datetime" datetime="">{{data:text-data-e-hora}}</time>
+                    <span data-field="description">{{data:text-descricao-da-atividade}}</span><span data-field="status">{{data:text-estado}}</span></li>
+            </template>
+            <template id="dashboard-task-template">
+                <li class="admin-task-item" data-record-type="task"><span data-field="priority">{{data:text-prioridade}}</span>
+                    <a href="#" data-field="title">{{data:text-tarefa}}</a><time data-field="due-date" datetime="">{{data:text-prazo}}</time></li>
+            </template>
+        </main>
+    </div>
+
+    <footer id="admin-footer" class="admin-footer" role="contentinfo">
+        <p>{{data:text-area-de-administracao-sleydex}}</p>
+        <p id="admin-footer-version">{{data:text-versao-da-aplicacao-nao-disponibilizada}}</p>
+        <p id="admin-footer-environment">{{data:text-ambiente-nao-identificado}}</p>
+    </footer>
+</body>
+</html>

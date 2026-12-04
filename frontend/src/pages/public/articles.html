@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="pt-PT">
+
+ <head>
+  <meta charset="utf-8">
+  <meta content="{{data:text-width-device-width-initial-scale-1-0}}" name="viewport">
+  <meta name="description" content="{{data:text-artigos-ideias-e-historias-sobre-tecnologia-cria}}">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <title>{{data:text-artigos-sleydex}}</title>
+  <link href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../../styles/base/index.css" rel="stylesheet">
+  <link href="../../styles/pages/public/site.css" rel="stylesheet">
+  <link href="../../styles/pages/public/articles.css" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "swup": "../../../node_modules/swup/dist/Swup.modern.js",
+      "delegate-it": "../../../node_modules/delegate-it/index.js",
+      "path-to-regexp": "../../../node_modules/path-to-regexp/dist.es2015/index.js",
+      "@swup/plugin": "../../../node_modules/@swup/plugin/dist/index.modern.js",
+      "@swup/body-class-plugin": "../../../node_modules/@swup/body-class-plugin/dist/index.modern.js",
+      "@swup/fragment-plugin": "../../../node_modules/@swup/fragment-plugin/dist/index.modern.js",
+      "@swup/head-plugin": "../../../node_modules/@swup/head-plugin/dist/index.modern.js",
+      "@swup/parallel-plugin": "../../../node_modules/@swup/parallel-plugin/dist/index.modern.js",
+      "gsap": "../../../node_modules/gsap/index.js",
+      "qrcode-generator": "../../../node_modules/qrcode-generator/dist/qrcode.mjs"
+    }
+  }
+  </script>
+  <script src="../../javascript/actions/app.js" type="module"></script>
+ </head>
+
+ <body>
+  <img src="../../assets/img/header.png" alt="" class="bg-header">
+  
+  <header id="site-header">
+   <!--CONTAINER LOGOTIPO-->
+  <a class="container-logotipo" href="./index.html" aria-label="{{data:text-sleydex-pagina-inicial}}" id="site-logo">{{data:text-sleydex}}<span
+         aria-hidden="true">{{data:text-content}}</span></a>
+                            <nav class="nav-destop" aria-label="{{data:text-navegacao-do-site}}">
+                              <ul id="container-menu-dekstop">
+                                <li><a href="./index.html" data-swup-animation="circle"><i class="bi-house" aria-hidden="false"></i><span
+                                         class="container">{{data:text-inicio}}</span></a></li>
+                                <li><a href="./projects.html" data-swup-animation="circle"><i class="bi-file" aria-hidden="false"></i><span
+                                         class="container">{{data:text-projetos}}</span></a></li>
+                                <li><a href="./articles.html" data-swup-animation="circle"><i class="bi-journal-text" aria-hidden="false"></i><span
+                                         class="container">{{data:text-artigos}}</span></a></li>
+                                <li><a href="./about.html" data-swup-animation="circle"><i class="bi-person" aria-hidden="false"></i><span
+                                         class="container">{{data:text-sobre-mim}}</span></a>
+                                </li>
+                                <li><a href="./feedback.html" data-swup-animation="circle"><i class="bi-person" aria-hidden="false"></i><span
+                                         class="container">{{data:text-feedbacks}}</span></a>
+                                </li>
+                                <li><a href="./contact.html" data-swup-animation="circle"><i class="bi-chat-dots" aria-hidden="false"></i><span
+                                         class="container">{{data:text-fale-comigo}}</span></a></li>
+                              </ul>
+                            </nav>
+   <div class="article-reader-toolbar is-hidden" id="article-reader-toolbar">
+    <button aria-label="{{data:text-voltar-a-lista-de-artigos}}" class="btn" id="article-back-button" type="button">
+     <i aria-hidden="true" class="bi-arrow-left-short"></i>
+    </button>
+    <button aria-controls="article-reader-actions" aria-expanded="false" aria-label="{{data:text-opcoes-do-artigo}}" class="btn" id="article-actions-trigger" type="button">
+     <i aria-hidden="true" class="bi-three-dots-vertical"></i>
+    </button>
+    <div aria-label="{{data:text-acoes-do-artigo}}" class="article-reader-actions" hidden id="article-reader-actions" role="group">
+     <button class="article-action-button" data-reader-action="download-pdf" type="button">
+      <i aria-hidden="true" class="bi-filetype-pdf"></i>
+      <span>{{data:text-guardar-artigo-em-pdf}}</span>
+     </button>
+     <button class="article-action-button" data-reader-action="share" type="button">
+      <i aria-hidden="true" class="bi-share"></i>
+      <span>{{data:text-partilhar-artigo}}</span>
+     </button>
+     <div class="article-reading-palettes" role="group" aria-label="{{data:text-paleta-do-fundo-da-leitura}}">
+      <span class="article-reading-palettes-label">{{data:text-fundo-da-leitura}}</span>
+      <button aria-pressed="true" class="article-palette-button" data-reading-palette="paper" type="button">{{data:text-claro}}</button>
+      <button aria-pressed="false" class="article-palette-button" data-reading-palette="sepia" type="button">{{data:text-sepia}}</button>
+      <button aria-pressed="false" class="article-palette-button" data-reading-palette="night" type="button">{{data:text-escuro}}</button>
+     </div>
+     <div class="article-share-fallback" hidden id="article-share-fallback">
+      <label for="article-share-url">{{data:text-ligacao-do-artigo}}</label>
+      <input id="article-share-url" readonly type="url">
+      <button class="article-action-button" data-reader-action="copy-link" type="button">
+       <i aria-hidden="true" class="bi-clipboard"></i>
+       <span>{{data:text-copiar-ligacao}}</span>
+      </button>
+     </div>
+     <p aria-live="polite" class="article-action-status" id="article-action-status"></p>
+    </div>
+   </div>
+   <!-- BUTTONS DE ACAO PADRAO-->
+        <div class="header-actions" id="header-actions">
+          <button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="{{data:text-alternar-tema}}" aria-pressed="false">
+            <i class="bi bi-brightness-high" aria-hidden="false" id="theme-icon"></i>
+          </button>
+            <button type="button" class="icon-button profile-user" id="user-auth" aria-label="{{data:text-perfil-do-usuario}}"><i
+                   class="bi bi-person"></i></button>
+          <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="{{data:text-abrir-menu}}"
+               aria-controls="site-menu" aria-expanded="false">
+            <span aria-hidden="true">{{data:text-content-2}}</span><span aria-hidden="true">{{data:text-content-2}}</span>
+          </button>
+        </div>
+  </header>
+  <div aria-hidden="true" aria-label="{{data:text-menu-principal}}" class="site-menu is-hidden" data-menu-container="" id="site-menu">
+   <!--CONTAINER RECEPCAO DO MENU-->
+  </div>
+  <main class="articles-page transition-main" id="main-content">
+   <section class="article-listing" id="article-listing">
+    <!--  MENU DE NAVEGACAO SESSOES DO ARTIGO -->
+    <div class="container-header">
+      <h1 id="article-category-heading">{{data:text-ha-conhecimento-em-todo-o-sitio-nem-sempre-ha}}<span class="word-accent">{{data:text-direcao}}</span></h1>
+     <!--<h1>É aqui que contamos <span class="word-accent">histórias.</span></h1>-->
+     <nav aria-label="{{data:text-filtrar-artigos-por-categoria}}" class="nav-section article-category-nav" id="article-category-nav" role="tablist">
+      <a aria-controls="section-all" aria-selected="true" class="is-selected" data-category-target="section-all" href="./articles.html?category=all" id="article-tab-all" role="tab" tabindex="0">
+       <span>{{data:text-all}}</span>
+      </a>
+      <a aria-controls="section-perspectivas" aria-selected="false" class="" data-category-target="section-perspectivas" href="./articles.html?category=perspectivas" id="article-tab-perspectivas" role="tab" tabindex="-1">
+       <span>{{data:text-perspectivas}}</span>
+      </a>
+      <a aria-controls="section-orientacao" aria-selected="false" class="" data-category-target="section-orientacao" href="./articles.html?category=orientacao" id="article-tab-orientacao" role="tab" tabindex="-1">
+       <span>{{data:text-orientacao}}</span>
+      </a>
+      <a aria-controls="section-aprendizagem" aria-selected="false" class="" data-category-target="section-aprendizagem" href="./articles.html?category=aprendizagem" id="article-tab-aprendizagem" role="tab" tabindex="-1">
+       <span>{{data:text-aprendizagem}}</span>
+      </a>
+      <a aria-controls="section-oportunidades" aria-selected="false" class="" data-category-target="section-oportunidades" href="./articles.html?category=oportunidades" id="article-tab-oportunidades" role="tab" tabindex="-1">
+       <span>{{data:text-oportunidades}}</span>
+      </a>
+     </nav>
+     <div aria-label="{{data:text-modo-de-visualizacao-dos-artigos}}" class="article-view-toggle" id="article-view-toggle" role="group">
+      <button aria-pressed="true" data-article-view="cards" type="button">
+       <i aria-hidden="true" class="bi bi-grid-3x3-gap"></i>
+       <span>{{data:text-cards}}</span>
+      </button>
+      <button aria-pressed="false" data-article-view="list" type="button">
+       <i aria-hidden="true" class="bi bi-list-ul"></i>
+       <span>{{data:text-lista}}</span>
+      </button>
+     </div>
+    </div>
+    <div class="transition-fragment" id="article-category-results">
+     <!--  EXIBICAO DOS ARTIGOS DISPONIVEIS PARA LEITURA   -->
+     <section aria-hidden="false" aria-labelledby="article-tab-all" class="article-category-panel" data-article-category="" id="section-all" role="tabpanel" tabindex="0">
+      
+      <div class="article-empty-state" role="status">
+       <svg class="article-empty-illustration" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+        <rect x="28" y="27" width="184" height="126" rx="24" fill="currentColor" opacity=".08"/>
+        <path d="M56 59c23-9 45-6 64 8v62c-19-14-41-17-64-8V59Zm128 0c-23-9-45-6-64 8v62c19-14 41-17 64-8V59Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <path d="M120 67v62" stroke="currentColor" stroke-linecap="round" stroke-width="5"/>
+        <circle cx="186" cy="42" r="11" fill="var(--c-primary)"/>
+       </svg>
+       <div>
+        <p class="article-empty-kicker">{{data:text-artigos}}</p>
+        <h2>{{data:text-sem-conteudo-disponivel}}</h2>
+        <p>{{data:text-novos-artigos-serao-publicados-em-breve}}</p>
+       </div>
+      </div>
+     </section>
+     <section aria-hidden="true" aria-labelledby="article-tab-perspectivas" class="article-category-panel is-hidden" data-article-category="" id="section-perspectivas" role="tabpanel" tabindex="0">
+      
+      <div class="article-empty-state" role="status">
+       <svg class="article-empty-illustration" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+        <rect x="28" y="27" width="184" height="126" rx="24" fill="currentColor" opacity=".08"/>
+        <path d="M56 59c23-9 45-6 64 8v62c-19-14-41-17-64-8V59Zm128 0c-23-9-45-6-64 8v62c19-14 41-17 64-8V59Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <path d="M120 67v62" stroke="currentColor" stroke-linecap="round" stroke-width="5"/>
+        <circle cx="186" cy="42" r="11" fill="var(--c-primary)"/>
+       </svg>
+       <div>
+        <p class="article-empty-kicker">{{data:text-artigos}}</p>
+        <h2>{{data:text-sem-conteudo-disponivel}}</h2>
+        <p>{{data:text-novos-artigos-serao-publicados-em-breve}}</p>
+       </div>
+      </div>
+     </section>
+     <section aria-hidden="true" aria-labelledby="article-tab-orientacao" class="article-category-panel is-hidden" data-article-category="" id="section-orientacao" role="tabpanel" tabindex="0">
+      
+      <div class="article-empty-state" role="status">
+       <svg class="article-empty-illustration" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+        <rect x="28" y="27" width="184" height="126" rx="24" fill="currentColor" opacity=".08"/>
+        <path d="M56 59c23-9 45-6 64 8v62c-19-14-41-17-64-8V59Zm128 0c-23-9-45-6-64 8v62c19-14 41-17 64-8V59Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <path d="M120 67v62" stroke="currentColor" stroke-linecap="round" stroke-width="5"/>
+        <circle cx="186" cy="42" r="11" fill="var(--c-primary)"/>
+       </svg>
+       <div>
+        <p class="article-empty-kicker">{{data:text-artigos}}</p>
+        <h2>{{data:text-sem-conteudo-disponivel}}</h2>
+        <p>{{data:text-novos-artigos-serao-publicados-em-breve}}</p>
+       </div>
+      </div>
+     </section>
+     <section aria-hidden="true" aria-labelledby="article-tab-aprendizagem" class="article-category-panel is-hidden" data-article-category="" id="section-aprendizagem" role="tabpanel" tabindex="0">
+      
+      <div class="article-empty-state" role="status">
+       <svg class="article-empty-illustration" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+        <rect x="28" y="27" width="184" height="126" rx="24" fill="currentColor" opacity=".08"/>
+        <path d="M56 59c23-9 45-6 64 8v62c-19-14-41-17-64-8V59Zm128 0c-23-9-45-6-64 8v62c19-14 41-17 64-8V59Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <path d="M120 67v62" stroke="currentColor" stroke-linecap="round" stroke-width="5"/>
+        <circle cx="186" cy="42" r="11" fill="var(--c-primary)"/>
+       </svg>
+       <div>
+        <p class="article-empty-kicker">{{data:text-artigos}}</p>
+        <h2>{{data:text-sem-conteudo-disponivel}}</h2>
+        <p>{{data:text-novos-artigos-serao-publicados-em-breve}}</p>
+       </div>
+      </div>
+     </section>
+     <section aria-hidden="true" aria-labelledby="article-tab-oportunidades" class="article-category-panel is-hidden" data-article-category="" id="section-oportunidades" role="tabpanel" tabindex="0">
+      
+      <div class="article-empty-state" role="status">
+       <svg class="article-empty-illustration" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+        <rect x="28" y="27" width="184" height="126" rx="24" fill="currentColor" opacity=".08"/>
+        <path d="M56 59c23-9 45-6 64 8v62c-19-14-41-17-64-8V59Zm128 0c-23-9-45-6-64 8v62c19-14 41-17 64-8V59Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        <path d="M120 67v62" stroke="currentColor" stroke-linecap="round" stroke-width="5"/>
+        <circle cx="186" cy="42" r="11" fill="var(--c-primary)"/>
+       </svg>
+       <div>
+        <p class="article-empty-kicker">{{data:text-artigos}}</p>
+        <h2>{{data:text-sem-conteudo-disponivel}}</h2>
+        <p>{{data:text-novos-artigos-serao-publicados-em-breve}}</p>
+       </div>
+      </div>
+     </section>
+    </div>
+   </section>
+   <!-- SECTION LER ARTIGO-->
+   <section aria-label="{{data:text-leitura-do-artigo-selecionado}}" aria-hidden="true" aria-live="polite" class="article-reader is-hidden" id="article-reader" tabindex="-1">
+    <!-- TEMPLATES DIFEREBTE, VAI DE 1 ATE 3... FORMA DE EXIBICAO DE CONTEUDOS DE FORMA DIFERENTE
+                TEMPLATE 1 FOCA  E SERVE PARA  HISTORIAS, CONTOS UMA ESTRUTARA MAIS ADQUADA
+             -->
+    <section aria-hidden="true" class="is-hidden" data-template="1">
+              <aside class="article-editorial-rail" aria-label="{{data:text-conteudo-em-destaque}}">
+               <p class="article-editorial-kicker">Sleydex</p>
+               <h2>{{data:text-explora-os-projetos}}</h2>
+               <p>{{data:text-conhece-ideias-e-experiencias-em-construcao}}</p>
+               <a href="./projects.html" data-swup-animation="overlay">{{data:text-descobre-projetos}}<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              </aside>
+     <article>
+      <h1 class="title" id="title">{{data:text-choice-kitchen-which-suits-you-better}}</h1>
+      <p class="text-introdutorio" id="story-introduction">{{data:text-uma-historia-para-ler-com-calma}}</p>
+      <div class="container-figures" id="article-gallery">
+       <div class="btn-navegation" id="gallery-navigation">
+        <button aria-label="{{data:text-imagem-anterior}}" class="btn btn-left" id="gallery-previous" type="button">
+         <i class="bi-arrow-left">
+         </i>
+        </button>
+        <button aria-label="{{data:text-proxima-imagem}}" class="btn btn-left" id="gallery-next" type="button">
+         <i class="bi-arrow-right">
+         </i>
+        </button>
+       </div>
+       <div class="box-media" id="gallery-media">
+        <img alt="" src="../../assets/img/k7.webp" loading="lazy"/>
+        <img alt="" src="../../assets/img/k7.webp" loading="lazy"/>
+        <img alt="" src="../../assets/img/k7.webp" loading="lazy"/>
+       </div>
+       <div class="contador" id="gallery-counter">
+        <span id="gallery-current">{{data:text-01}}</span>
+        <span id="gallery-divider">{{data:text-content-3}}</span>
+        <span id="gallery-total">{{data:text-03}}</span>
+       </div>
+      </div>
+      <div class="body-article" id="article-body">
+       <p>
+        <b id="article-drop-cap">{{data:text-l}}</b>{{data:text-orem-ipsum-dolor-sit-amet-consectetur-adipisicin}}</p>
+       <figure data-figure="video">
+        <img alt="" height="300" src="../../assets/img/k7.webp" width="350" loading="lazy"/>
+        <figcaption class="legend">{{data:text-lorem-ipsum-dolor-sit-amet-consectetur-adipisici-5}}</figcaption>
+       </figure>
+       <p>{{data:text-lorem-ipsum-dolor-sit-amet-consectetur-adipisici-6}}</p>
+       <p>{{data:text-nisi-error-commodi-molestias-minus-vel-quos-volu}}</p>
+       <p>{{data:text-recusandae-consectetur-officiis-tempore-quidem-v}}</p>
+      </div>
+     </article>
+     
+    </section>
+    <!--    TEMPLANTE 2 TEM FOCO E SERVE ESPECIALMENTE EM ARTIGOS GERAI-->
+    <section aria-hidden="false" class="" data-template="2">
+     <aside class="article-editorial-rail" aria-label="{{data:text-conteudo-em-destaque}}">
+      <p class="article-editorial-kicker">Sleydex</p>
+      <h2>{{data:text-explora-os-projetos}}</h2>
+      <p>{{data:text-conhece-ideias-e-experiencias-em-construcao}}</p>
+      <a href="./projects.html" data-swup-animation="overlay">{{data:text-descobre-projetos}}<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+     </aside>
+     <article class="container-article">
+      <!-- imge prinficipal-->
+      <figure class="container-media" id="article-cover">
+       <img alt="" src="../../assets/img/k7.webp" loading="lazy"/>
+      </figure>
+      <div class="container-header">
+       <h4 class="subtitle" id="article-subtitle">{{data:text-minha-perpectiva}}</h4>
+       <h1 class="title" data-content-field="title" id="article-title">{{data:text-pensar-grande-comecar-pequeno}}</h1>
+      </div>
+      <!--texto de Introdução ao artigo-->
+      <p class="text-introdutorio" id="article-introduction">{{data:text-ja-passou-horas-a-estudar-programacao-viu-dezena}}</p>
+      <!--
+                        Os pontos principais  no artigo que serao abordados.
+                        se clicados leva o progress do bar ate a area que inicia o o ponto clicado
+                     -->
+      <div class="questions-key" id="article-key-points">
+       <button aria-controls="topico-1" aria-label="{{data:text-ir-para-o-topico-intendetifique-seu-id}}" data-topic-target="topico-1" type="button">{{data:text-porque-sentimos-que-nunca-estamos-prontos}}</button>
+       <button aria-controls="topico-2" aria-label="{{data:text-ir-para-o-topico-defina-seu-publico-alvo}}" data-topic-target="topico-2" type="button">{{data:text-quando-vamos-sentir-nos-prontos}}</button>
+       <button aria-controls="topico-3" aria-label="{{data:text-ir-para-o-topico-faz-o-acompanhamento}}" data-topic-target="topico-3" type="button">{{data:text-o-que-devo-fazer}}</button>
+      </div>
+      <!--container do corpo do artigo, tempo de leitura, autor e audio do artigo se disponivel(icone do spotify, permitindo o admin, tornar ele clicavel ou nao, caso exista)-->
+      <div class="container-info">
+       <div>
+        <i class="bi-book">
+        </i>
+        <span id="article-reading-time">{{data:text-1-min}}</span>
+       </div>
+       <div>
+        <i class="bi-book">
+        </i>
+        <span id="article-author">{{data:text-write-by-sleydex}}</span>
+       </div>
+       <div>
+        <i class="bi-headphones">
+        </i>
+        <span id="article-audio">{{data:text-audio}}</span>
+       </div>
+      </div>
+      <!--Corpo do artigio-->
+      <div class="body-article" data-content-field="bodyArticle">
+       <!--
+                            cada sessao agrupa um topico dentro no artigo.
+                            o h2 titulo do e default, apenas seus conteudo interior é mudado automaticamente segundo os topico insirdos  logo no icio a area pontos introdutorio.
+                            a div irma do h2, é quem vai receber o conteudo, p,img,figure, video, blockquote, etc couteudo com html... tduo isso sera insirido em seu interior. a ornaizacao estaa ao cargo do css que sera feito 100% preparado para a ordem padrao
+                        -->
+       <section class="topico" id="topico-1">
+        <h2 class="subtitle" data-content-field="subtitle">{{data:text-porque-sentimos-que-nunca-estamos-prontos-2}}</h2>
+        <div>
+         <p>{{data:text-se-es-programador-especialmente-iniciante-provav}}</p>
+         <p>{{data:text-ullam-labore-amet-debitis-non-quos-amet-earum-qu}}</p>
+         <p>{{data:text-nihil-beatae-facilis-accusantium-vero-voluptas-r}}</p>
+        </div>
+       </section>
+       <section class="topico" id="topico-2">
+        <h2 class="subtitle" data-content-field="subtitle">{{data:text-quando-eu-me-sentirei-pronto}}</h2>
+        <div>
+         <p>{{data:text-nenhum-programador-sabe-tudo-pode-parecer-estran}}</p>
+         <p>{{data:text-neque-non-saepe-quae-quod-ea-iste-eius-asperiore}}</p>
+         <p>{{data:text-illo-magni-consequatur-deserunt-tempore-voluptat}}</p>
+        </div>
+       </section>
+       <section class="topico" id="topico-3">
+        <h2 class="subtitle" data-content-field="subtitle">{{data:text-o-que-fazer}}</h2>
+        <div>
+         <p>{{data:text-o-foco-deve-estar-em-construir-nao-em-acumular-c}}</p>
+         <p>{{data:text-nobis-dignissimos-quos-at-vero-culpa-voluptatibu}}</p>
+         <p>{{data:text-id-reprehenderit-sunt-vitae-perferendis-minima-a}}</p>
+        </div>
+        <h2>{{data:text-perpestiva}}</h2>
+        <div>
+          <p>{{data:text-talvez-nunca-chegue-o-dia-em-que-sintas-que-sabe}}</p>
+        </div>
+       </section>{{data:text-content-4}}</div>
+       
+     </article>
+     
+    </section>
+    <!--
+                TEMPLANTE 3 TEM FOCO EM CONTEUDOS INFORMATIVOS, DIDATICOS, PERIMTINDO CODIGO ETC
+            -->
+    <section aria-hidden="true" class="is-hidden article-learning-template" data-template="3">
+             <aside class="article-editorial-rail" aria-label="{{data:text-conteudo-em-destaque}}">
+              <p class="article-editorial-kicker">Sleydex</p>
+              <h2>{{data:text-explora-os-projetos}}</h2>
+              <p>{{data:text-conhece-ideias-e-experiencias-em-construcao}}</p>
+              <a href="./projects.html" data-swup-animation="overlay">{{data:text-descobre-projetos}}<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+             </aside>
+     <article class="container-article">
+      <figure class="container-media" id="learning-cover">
+       <img alt="" src="../../assets/img/k7.webp" loading="lazy"/>
+      </figure>
+      <header class="container-header">
+       <p class="subtitle">{{data:text-guia-pratico}}</p>
+       <h1 class="title" id="learning-title">{{data:text-como-estruturar-uma-ideia-e-transforma-la-num-pr}}</h1>
+      </header>
+      <p class="text-introdutorio" id="learning-introduction">{{data:text-um-guia-demonstrativo-para-organizar-conceitos-d}}</p>
+      <div class="container-info" aria-label="{{data:text-informacoes-do-artigo}}">
+       <div><i class="bi-clock" aria-hidden="true"></i><span id="learning-reading-time">{{data:text-5-min-de-leitura}}</span></div>
+       <div><i class="bi-person" aria-hidden="true"></i><span id="learning-author">{{data:text-sleydex}}</span></div>
+       <div><i class="bi-journal-text" aria-hidden="true"></i><span>{{data:text-guia}}</span></div>
+      </div>
+      <nav class="learning-toc" aria-label="{{data:text-neste-artigo}}">
+       <h2>{{data:text-neste-artigo}}</h2>
+       <a href="#learning-topic-1">{{data:text-01-definir-o-problema}}</a>
+       <a href="#learning-topic-2">{{data:text-02-organizar-a-solucao}}</a>
+       <a href="#learning-topic-3">{{data:text-03-validar-e-melhorar}}</a>
+      </nav>
+      <div class="body-article learning-body">
+       <section class="topico" id="learning-topic-1">
+        <h2 class="subtitle">{{data:text-01-definir-o-problema}}</h2>
+        <p>{{data:text-antes-de-escolher-ferramentas-ou-comecar-a-progr}}</p>
+        <p>{{data:text-uma-definicao-clara-evita-desenvolver-funcionali}}</p>
+       </section>
+       <section class="topico" id="learning-topic-2">
+        <h2 class="subtitle">{{data:text-02-organizar-a-solucao}}</h2>
+        <p>{{data:text-divida-a-solucao-em-partes-menores-registe-os-re}}</p>
+        <pre><code>{{data:text-exemplo-de-decomposicao-const-projeto-problema-n}}</code></pre>
+       </section>
+       <section class="topico" id="learning-topic-3">
+        <h2 class="subtitle">{{data:text-03-validar-e-melhorar}}</h2>
+        <p>{{data:text-teste-a-solucao-com-cenarios-reais-observe-os-re}}</p>
+        <p>{{data:text-este-conteudo-e-demonstrativo-no-futuro-cada-art}}</p>
+       </section>
+      </div>
+     </article>
+    </section>
+    <aside class="article-related" aria-labelledby="article-related-heading">
+     <h2 id="article-related-heading">{{data:text-artigos-relacionados}}</h2>
+     <div class="sugestoes" id="related-articles" data-content-field="sugestoes"></div>
+     <p class="article-related-empty">{{data:text-sem-artigos-relacionados}}</p>
+    </aside>
+    <section class="article-social-comment" aria-labelledby="article-social-comment-heading">
+     <div>
+      <p class="article-editorial-kicker">Sleydex</p>
+      <h2 id="article-social-comment-heading">{{data:text-comenta-ou-partilha}}</h2>
+      <p>{{data:text-escolhe-rede-para-continuar-a-conversa}}</p>
+     </div>
+     <div class="article-social-comment-actions" role="group" aria-label="{{data:text-escolhe-rede-para-continuar-a-conversa}}">
+      <button type="button" data-share-network="threads"><i class="bi bi-threads" aria-hidden="true"></i>Threads</button>
+      <button type="button" data-share-network="instagram"><i class="bi bi-instagram" aria-hidden="true"></i>Instagram</button>
+      <button type="button" data-share-network="facebook"><i class="bi bi-facebook" aria-hidden="true"></i>Facebook</button>
+     </div>
+     <p class="article-social-comment-status" id="article-social-share-status" aria-live="polite"></p>
+    </section>
+    <footer aria-hidden="true" class="article-print-footer" id="article-print-footer">
+     <div>
+      <h2>{{data:text-continua-a-explorar}}</h2>
+      <p>{{data:text-visita-sleydex-para-descobrir-mais-ideias-perspe}}</p>
+      <a href="./index.html" id="article-print-link">{{data:text-visitar-sleydex}}</a>
+     </div>
+     <img alt="{{data:text-codigo-qr-para-continuar-a-leitura-no-sleydex}}" id="article-print-qr">
+    </footer>
+   </section>
+  </main>
+    <footer class="feedbacks-footer" id="site-footer" role="contentinfo">
+      <div class="feedbacks-footer-intro">
+        <a class="feedbacks-footer-brand" href="./index.html" data-swup-animation="overlay">{{data:text-sleydex}}<span aria-hidden="true">{{data:text-content}}</span></a>
+        <p>{{data:text-ideias-em-movimento-projetos-em-construcao}}</p>
+      </div>
+      <nav aria-label="{{data:text-navegacao-do-rodape}}">
+        <a href="./index.html" data-swup-animation="overlay">{{data:text-inicio}}</a>
+        <a href="./articles.html" data-swup-animation="overlay">{{data:text-artigos}}</a>
+        <a href="./projects.html" data-swup-animation="overlay">{{data:text-projetos}}</a>
+        <a href="./about.html" data-swup-animation="overlay">{{data:text-sobre-mim}}</a>
+        <a href="./feedback.html" data-swup-animation="overlay">{{data:text-feedbacks}}</a>
+        <a href="./contact.html" data-swup-animation="overlay">{{data:text-contacto}}</a>
+      </nav>
+      <nav class="feedbacks-footer-social" aria-label="Redes sociais">
+        <a href="https://threads.com/sle.y.dex" target="_blank" rel="noopener noreferrer"><i class="bi bi-threads" aria-hidden="true"></i>Threads</a>
+        <a href="https://instagram.com/sle.y.dex" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram" aria-hidden="true"></i>Instagram</a>
+        <a href="https://facebook.com/sleydex.slx" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook" aria-hidden="true"></i>Facebook</a>
+      </nav>
+      <small>{{data:text-content-5}}<span data-admin-field="copyright-year">{{data:text-2026}}</span>{{data:text-sleydex-todos-os-direitos-reservados}}</small>
+    </footer>
+ </body>
+</html>

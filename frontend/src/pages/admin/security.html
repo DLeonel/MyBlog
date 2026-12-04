@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="{{data:text-width-device-width-initial-scale-1}}">
+    <meta name="theme-color" content="{{data:text-111111}}">
+    <meta name="description" content="{{data:text-gestao-de-sessoes-permissoes-pedidos-de-eliminac}}">
+    <title>{{data:text-seguranca-e-privacidade-administracao-sleydex}}</title>
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+    <link href="../../styles/pages/admin/index.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "swup": "../../../node_modules/swup/dist/Swup.modern.js",
+            "delegate-it": "../../../node_modules/delegate-it/index.js",
+            "path-to-regexp": "../../../node_modules/path-to-regexp/dist.es2015/index.js",
+            "@swup/plugin": "../../../node_modules/@swup/plugin/dist/index.modern.js",
+            "@swup/body-class-plugin": "../../../node_modules/@swup/body-class-plugin/dist/index.modern.js",
+            "@swup/head-plugin": "../../../node_modules/@swup/head-plugin/dist/index.modern.js"
+        }
+    }
+    </script>
+    <script src="../../javascript/admin/admin.js" type="module" defer></script>
+</head>
+<body class="admin-page admin-security" data-admin-shell="true" data-admin-page="security">
+    <!--
+        PÁGINA: SEGURANÇA E PRIVACIDADE
+        OBJETIVO: Gestão de sessões, permissões, pedidos de eliminação de conta, privacidade, incidentes e auditoria.
+
+        ESCOPO DESTA ENTREGA: HTML estrutural e semântico. Não existe aqui lógica
+        de aplicação, CSS, JavaScript, autenticação, ligação à API ou persistência.
+        Os elementos data-* identificam contratos futuros de integração; não
+        significam que a respetiva funcionalidade já esteja operacional.
+
+        CONVENÇÕES:
+        - IDs identificam regiões únicas, alvos de evento ou destinos de dados.
+        - data-action identifica a intenção de um comando futuro.
+        - data-*-collection identifica conjuntos repetíveis vindos de uma fonte.
+        - data-*-field identifica valores que a aplicação poderá preencher/editar.
+        - data-*-filter identifica critérios de filtragem.
+        - aria-* fornece nomes, relações, estados e mensagens acessíveis.
+        - Os estados iniciais são informativos e não representam dados reais.
+
+        SEGURANÇA E DADOS: valores pessoais, mensagens, eventos e métricas devem
+        ser obtidos por serviços autorizados. A autorização deve ser validada no
+        servidor; esconder um botão ou um link não constitui controlo de acesso.
+    -->
+
+    <a class="skip-link" href="#main-content">{{data:text-saltar-para-o-conteudo-principal}}</a>
+    <!-- Cabeçalho comum a todos os módulos administrativos. -->
+    <header id="admin-header" class="admin-header" role="banner">
+        <div class="admin-brand" aria-label="{{data:text-identidade-da-administracao-sleydex}}">
+            <a id="admin-brand-link" class="admin-brand-link" href="dashboard.html" aria-label="{{data:text-sleydex-painel-geral}}">
+                <span class="admin-brand-name">{{data:text-sleydex}}</span>
+                <span class="admin-brand-context">{{data:text-administracao}}</span>
+            </a>
+            <button type="button" class="admin-brand-theme" id="theme-toggle">
+            </button>
+        </div>
+        <div class="admin-header-context">
+            <p class="admin-environment-label">{{data:text-area-reservada}}</p>
+            <p id="admin-current-section" class="admin-current-section">{{data:text-seguranca-e-privacidade}}</p>
+        </div>
+        <div id="admin-header-actions" class="admin-header-actions" role="group" aria-label="{{data:text-acoes-globais}}">
+            <a id="admin-view-site" class="admin-header-link" href="../public/index.html" target="_blank" rel="noopener noreferrer">{{data:text-ver-site-publico}}</a>
+            <button id="admin-logout" class="admin-button admin-button-secondary" type="button" data-action="logout">{{data:text-terminar-sessao}}</button>
+        </div>
+    </header>
+    <div id="admin-layout" class="admin-layout">
+        <aside id="admin-sidebar" class="admin-sidebar" aria-label="{{data:text-navegacao-administrativa}}">
+            <nav id="admin-navigation" class="admin-navigation" aria-label="{{data:text-modulos-administrativos}}">
+                <p class="admin-navigation-heading">{{data:text-gestao-do-site}}</p>
+                <ul class="admin-navigation-list">
+                    <li><a class="admin-navigation-link" href="dashboard.html">{{data:text-visao-geral}}</a></li>
+                    <li><a class="admin-navigation-link" href="articles.html">{{data:text-artigos-e-conteudos}}</a></li>
+                    <li><a class="admin-navigation-link" href="settings.html">{{data:text-configuracoes}}</a></li>
+                    <li><a class="admin-navigation-link " href="activities.html" >{{data:text-atividades}}</a></li>
+                    <li><a class="admin-navigation-link is-current" href="security.html" aria-current="page">{{data:text-seguranca}}</a></li>
+                    <li><a class="admin-navigation-link " href="campaigns.html" >{{data:text-marketing-e-vendas}}</a></li>
+                </ul>
+                <p class="admin-navigation-heading">{{data:text-atalhos-publicos}}</p>
+                <ul class="admin-navigation-list">
+                    <li><a href="../public/index.html" target="_blank" rel="noopener noreferrer">{{data:text-pagina-inicial}}</a></li>
+                    <li><a href="../public/articles.html" target="_blank" rel="noopener noreferrer">{{data:text-artigos}}</a></li>
+                    <li><a href="../public/feedback.html" target="_blank" rel="noopener noreferrer">{{data:text-feedbacks}}</a></li>
+                    <li><a href="../public/contact.html" target="_blank" rel="noopener noreferrer">{{data:text-fale-comigo}}</a></li>
+                </ul>
+            </nav>
+            <section id="admin-account-summary" class="admin-account-summary" aria-labelledby="admin-account-heading">
+                <h2 id="admin-account-heading">{{data:text-sessao-administrativa}}</h2>
+                <p id="admin-account-name">{{data:text-nome-do-administrador}}</p>
+                <p id="admin-account-role">{{data:text-perfil-de-acesso}}</p>
+                <p id="admin-session-status" role="status" aria-live="polite">{{data:text-estado-da-sessao-por-confirmar}}</p>
+            </section>
+        </aside>
+        <main id="main-content" class="admin-main" tabindex="-1">
+            <nav id="admin-breadcrumbs" class="admin-breadcrumbs" aria-label="{{data:text-localizacao}}">
+                <ol><li><a href="dashboard.html">{{data:text-administracao}}</a></li><li aria-current="page">{{data:text-seguranca}}</li></ol>
+            </nav>
+
+            <!-- Cabeçalho e estado global de segurança. -->
+            <header id="security-heading" class="admin-page-heading">
+                <div><p class="admin-eyebrow">{{data:text-protecao-privacidade-e-controlo-de-acesso}}</p><h1 id="security-title">{{data:text-seguranca-e-privacidade}}</h1><p id="security-introduction">{{data:text-acompanha-sessoes-administrativas-pedidos-de-tit}}</p></div>
+                <div class="admin-page-heading-actions" role="group" aria-label="{{data:text-acoes-de-seguranca}}"><button id="security-refresh" type="button" data-action="refresh-security">{{data:text-atualizar-estado}}</button><button id="security-export-audit" type="button" data-action="prepare-audit-export">{{data:text-preparar-relatorio-de-auditoria}}</button></div>
+            </header>
+            <section id="security-feedback-region" class="admin-feedback-region" aria-label="{{data:text-estado-de-seguranca}}" aria-live="polite" aria-atomic="true"><p id="security-feedback">{{data:text-o-estado-de-seguranca-aguarda-verificacao-dos-se}}</p><p id="security-last-checked">{{data:text-ultima-verificacao-ainda-nao-disponivel}}</p></section>
+
+            <!-- Resumo sem presumir que as verificações já foram executadas. -->
+            <section id="security-overview-section" class="admin-section" aria-labelledby="security-overview-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">{{data:text-visao-geral}}</p><h2 id="security-overview-title">{{data:text-indicadores-de-protecao}}</h2></div><p class="admin-section-description">{{data:text-os-valores-devem-ser-calculados-a-partir-dos-reg}}</p></header>
+                <div id="security-overview-grid" class="admin-summary-grid" data-security-widget="overview">
+                    <article id="security-open-incidents-card" class="admin-kpi-card"><h3>{{data:text-incidentes-em-aberto}}</h3><output id="security-open-incidents" data-security-field="overview.open-incidents">{{data:text-content}}</output></article>
+                    <article id="security-active-sessions-card" class="admin-kpi-card"><h3>{{data:text-sessoes-administrativas-ativas}}</h3><output id="security-active-sessions" data-security-field="overview.active-sessions">{{data:text-content}}</output></article>
+                    <article id="security-failed-logins-card" class="admin-kpi-card"><h3>{{data:text-tentativas-falhadas}}</h3><output id="security-failed-logins" data-security-field="overview.failed-logins">{{data:text-content}}</output></article>
+                    <article id="security-privacy-requests-card" class="admin-kpi-card"><h3>{{data:text-pedidos-de-privacidade-pendentes}}</h3><output id="security-privacy-requests" data-security-field="overview.privacy-requests">{{data:text-content}}</output></article>
+                </div>
+            </section>
+
+            <!-- Pedidos de eliminação e outros pedidos do titular: fluxo auditável e irreversível apenas após validação. -->
+            <section id="privacy-requests-section" class="admin-section" aria-labelledby="privacy-requests-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">{{data:text-direitos-e-privacidade}}</p><h2 id="privacy-requests-title">{{data:text-pedidos-de-titulares-de-conta}}</h2></div><p class="admin-section-description">{{data:text-inclui-pedidos-de-eliminacao-de-conta-acesso-cor}}</p></header>
+                <nav id="privacy-request-tabs" class="admin-tabs" aria-label="{{data:text-filtrar-pedidos-de-privacidade}}"><button type="button" data-privacy-request-type="all" aria-pressed="true">{{data:text-todos}}</button><button type="button" data-privacy-request-type="deletion" aria-pressed="false">{{data:text-eliminacao-de-conta}}</button><button type="button" data-privacy-request-type="access" aria-pressed="false">{{data:text-acesso-aos-dados}}</button><button type="button" data-privacy-request-type="correction" aria-pressed="false">{{data:text-correcao}}</button><button type="button" data-privacy-request-type="export" aria-pressed="false">{{data:text-exportacao}}</button></nav>
+                <form id="privacy-request-filter-form" action="security.html" method="get">
+                    <div class="admin-field"><label for="privacy-request-status">{{data:text-estado-do-pedido}}</label><select id="privacy-request-status" name="request_status" data-privacy-filter="status"><option value="{{data:text-all}}">{{data:text-todos}}</option><option value="{{data:text-new}}">{{data:text-novo}}</option><option value="{{data:text-verification}}">{{data:text-a-verificar-identidade}}</option><option value="{{data:text-under-review}}">{{data:text-em-analise}}</option><option value="{{data:text-approved}}">{{data:text-aprovado}}</option><option value="{{data:text-rejected}}">{{data:text-recusado}}</option><option value="{{data:text-processing}}">{{data:text-em-execucao}}</option><option value="{{data:text-completed}}">{{data:text-concluido}}</option><option value="{{data:text-on-hold}}">{{data:text-suspenso}}</option></select></div>
+                    <div class="admin-field"><label for="privacy-request-date-from">{{data:text-recebido-desde}}</label><input id="privacy-request-date-from" type="date" name="from" data-privacy-filter="from"></div>
+                    <div class="admin-field"><label for="privacy-request-date-to">{{data:text-recebido-ate}}</label><input id="privacy-request-date-to" type="date" name="to" data-privacy-filter="to"></div>
+                    <button type="submit" data-action="filter-privacy-requests">{{data:text-filtrar-pedidos}}</button>
+                </form>
+                <div id="privacy-requests-table-region" class="admin-table-wrapper" role="region" aria-label="{{data:text-pedidos-de-privacidade}}" tabindex="0">
+                    <table id="privacy-requests-table" class="admin-table"><caption>{{data:text-pedidos-de-titulares-de-conta-e-dados}}</caption><thead><tr><th scope="col">{{data:text-referencia}}</th><th scope="col">{{data:text-tipo}}</th><th scope="col">{{data:text-conta}}</th><th scope="col">{{data:text-recebido}}</th><th scope="col">{{data:text-verificacao}}</th><th scope="col">{{data:text-estado}}</th><th scope="col">{{data:text-acoes}}</th></tr></thead><tbody id="privacy-requests-body" data-privacy-collection="requests"><tr id="privacy-requests-empty"><td colspan="7">{{data:text-nao-existem-pedidos-carregados}}</td></tr></tbody></table>
+                </div>
+                <article id="privacy-request-detail" class="admin-panel" hidden aria-labelledby="privacy-request-detail-title">
+                    <header><p class="admin-eyebrow">{{data:text-dossie-do-pedido}}</p><h3 id="privacy-request-detail-title">{{data:text-detalhe-do-pedido-selecionado}}</h3></header>
+                    <dl id="privacy-request-metadata" class="admin-definition-list"><div><dt>{{data:text-referencia}}</dt><dd id="privacy-request-reference" data-privacy-field="reference">{{data:text-content}}</dd></div><div><dt>{{data:text-conta}}</dt><dd id="privacy-request-account" data-privacy-field="account">{{data:text-content}}</dd></div><div><dt>{{data:text-tipo}}</dt><dd id="privacy-request-type-value" data-privacy-field="type">{{data:text-content}}</dd></div><div><dt>{{data:text-data-do-pedido}}</dt><dd id="privacy-request-created-at" data-privacy-field="created-at">{{data:text-content}}</dd></div><div><dt>{{data:text-identidade-confirmada}}</dt><dd id="privacy-request-identity-status" data-privacy-field="identity-status">{{data:text-por-verificar}}</dd></div></dl>
+                    <p id="privacy-request-description" data-privacy-field="description">{{data:text-descricao-do-pedido}}</p>
+                    <div id="privacy-request-verification-checklist" aria-labelledby="privacy-verification-title"><h4 id="privacy-verification-title">{{data:text-lista-de-verificacao}}</h4><ul><li>{{data:text-confirmar-que-o-pedido-foi-iniciado-pelo-titular}}</li><li>{{data:text-validar-a-identidade-por-procedimento-seguro-for}}</li><li>{{data:text-verificar-retencao-legal-obrigacoes-pendentes-e}}</li><li>{{data:text-registar-fundamento-decisao-responsavel-e-datas}}</li></ul></div>
+                    <div role="group" aria-label="{{data:text-acoes-sobre-o-pedido-selecionado}}"><button type="button" data-action="begin-identity-verification">{{data:text-iniciar-verificacao}}</button><button type="button" data-action="place-privacy-request-on-hold">{{data:text-suspender-pedido}}</button><button type="button" data-action="approve-privacy-request">{{data:text-aprovar-apos-analise}}</button><button type="button" data-action="reject-privacy-request">{{data:text-recusar-com-fundamento}}</button></div>
+                </article>
+            </section>
+
+            <!-- A execução da eliminação exige confirmação explícita e registo de auditoria no backend. -->
+            <section id="account-deletion-workflow-section" class="admin-section" aria-labelledby="account-deletion-workflow-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">{{data:text-operacao-sensivel}}</p><h2 id="account-deletion-workflow-title">{{data:text-fluxo-de-eliminacao-de-conta}}</h2></div><p class="admin-section-description">{{data:text-esta-estrutura-nao-elimina-contas-a-futura-opera}}</p></header>
+                <form id="account-deletion-review-form" action="security.html" method="post">
+                    <input type="hidden" id="deletion-request-id" name="request_id" data-deletion-field="request-id">
+                    <div class="admin-field"><label for="deletion-decision">{{data:text-decisao}}</label><select id="deletion-decision" name="decision" required><option value="">{{data:text-seleciona-uma-decisao}}</option><option value="{{data:text-approve}}">{{data:text-autorizar-para-processamento}}</option><option value="{{data:text-hold}}">{{data:text-suspender-para-analise}}</option><option value="{{data:text-reject}}">{{data:text-recusar}}</option></select></div>
+                    <div class="admin-field"><label for="deletion-reason">{{data:text-fundamento-e-observacoes}}</label><textarea id="deletion-reason" name="reason" rows="5" maxlength="5000" required></textarea></div>
+                    <div class="admin-field"><label for="deletion-identity-checked"><input id="deletion-identity-checked" name="identity_checked" type="checkbox" value="{{data:text-yes}}" required>{{data:text-confirmo-que-a-identidade-do-titular-foi-verific}}</label></div>
+                    <div class="admin-field"><label for="deletion-retention-checked"><input id="deletion-retention-checked" name="retention_checked" type="checkbox" value="{{data:text-yes}}" required>{{data:text-confirmo-que-as-obrigacoes-de-retencao-e-as-depe}}</label></div>
+                    <div class="admin-field"><label for="deletion-final-reference">{{data:text-escrever-a-referencia-do-pedido-para-confirmar}}</label><input id="deletion-final-reference" name="confirmation_reference" type="text" autocomplete="off" required data-deletion-confirmation></div>
+                    <button type="submit" data-action="submit-deletion-review">{{data:text-registar-decisao-para-revisao}}</button>
+                </form>
+            </section>
+
+            <!-- Contas administrativas, funções e permissões. A autorização real pertence ao servidor. -->
+            <section id="admin-users-section" class="admin-section" aria-labelledby="admin-users-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">{{data:text-identidades-internas}}</p><h2 id="admin-users-title">{{data:text-utilizadores-administrativos}}</h2></div><p class="admin-section-description">{{data:text-aplicar-principio-do-menor-privilegio-contas-ind}}</p></header>
+                <div class="admin-toolbar" role="group" aria-label="{{data:text-acoes-de-utilizadores-administrativos}}"><button type="button" data-action="open-admin-user-create">{{data:text-adicionar-administrador}}</button><button type="button" data-action="review-admin-permissions">{{data:text-rever-permissoes}}</button></div>
+                <div id="admin-users-table-region" class="admin-table-wrapper" role="region" aria-label="{{data:text-lista-de-administradores}}" tabindex="0"><table id="admin-users-table" class="admin-table"><caption>{{data:text-contas-com-acesso-a-administracao}}</caption><thead><tr><th scope="col">{{data:text-utilizador}}</th><th scope="col">{{data:text-email}}</th><th scope="col">{{data:text-funcao}}</th><th scope="col">{{data:text-estado}}</th><th scope="col">{{data:text-ultimo-acesso}}</th><th scope="col">{{data:text-acoes}}</th></tr></thead><tbody id="admin-users-body" data-security-collection="admin-users"><tr id="admin-users-empty"><td colspan="6">{{data:text-nenhuma-conta-administrativa-carregada}}</td></tr></tbody></table></div>
+                <form id="admin-user-form" action="security.html" method="post" hidden>
+                    <h3 id="admin-user-form-title">{{data:text-criar-ou-editar-utilizador-administrativo}}</h3>
+                    <input type="hidden" id="admin-user-id" name="user_id" data-admin-user-field="id">
+                    <div class="admin-field"><label for="admin-user-name">{{data:text-nome}}</label><input id="admin-user-name" name="name" type="text" required maxlength="120" autocomplete="name"></div>
+                    <div class="admin-field"><label for="admin-user-email">{{data:text-email-institucional}}</label><input id="admin-user-email" name="email" type="email" required autocomplete="email"></div>
+                    <div class="admin-field"><label for="admin-user-role">{{data:text-funcao}}</label><select id="admin-user-role" name="role" required><option value="{{data:text-editor}}">{{data:text-editor-2}}</option><option value="{{data:text-moderator}}">{{data:text-moderador}}</option><option value="{{data:text-analyst}}">{{data:text-analista}}</option><option value="{{data:text-administrator}}">{{data:text-administrador}}</option></select></div>
+                    <fieldset><legend>{{data:text-permissoes-especificas}}</legend><label><input type="checkbox" name="permissions[]" value="{{data:text-content-manage}}">{{data:text-gerir-conteudos}}</label><label><input type="checkbox" name="permissions[]" value="{{data:text-comments-moderate}}">{{data:text-moderar-comentarios}}</label><label><input type="checkbox" name="permissions[]" value="{{data:text-messages-reply}}">{{data:text-responder-a-mensagens}}</label><label><input type="checkbox" name="permissions[]" value="{{data:text-analytics-read}}">{{data:text-consultar-metricas}}</label><label><input type="checkbox" name="permissions[]" value="{{data:text-settings-manage}}">{{data:text-gerir-configuracoes}}</label><label><input type="checkbox" name="permissions[]" value="{{data:text-security-manage}}">{{data:text-gerir-seguranca}}</label></fieldset>
+                    <button type="submit" data-action="save-admin-user">{{data:text-guardar-utilizador}}</button><button type="button" data-action="close-admin-user-form">{{data:text-fechar-formulario}}</button>
+                </form>
+            </section>
+
+            <!-- Sessões e autenticação: revogação deve acontecer no servidor e invalidar credenciais. -->
+            <section id="security-sessions-section" class="admin-section" aria-labelledby="security-sessions-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">{{data:text-autenticacao}}</p><h2 id="security-sessions-title">{{data:text-sessoes-ativas}}</h2></div></header>
+                <div id="security-sessions-table-region" class="admin-table-wrapper" role="region" aria-label="{{data:text-sessoes-administrativas-ativas}}" tabindex="0"><table id="security-sessions-table" class="admin-table"><caption>{{data:text-sessoes-em-utilizacao}}</caption><thead><tr><th scope="col">{{data:text-conta}}</th><th scope="col">{{data:text-dispositivo}}</th><th scope="col">{{data:text-localizacao-aproximada}}</th><th scope="col">{{data:text-inicio}}</th><th scope="col">{{data:text-ultima-atividade}}</th><th scope="col">{{data:text-acoes}}</th></tr></thead><tbody id="security-sessions-body" data-security-collection="sessions"><tr id="security-sessions-empty"><td colspan="6">{{data:text-nao-existem-sessoes-carregadas}}</td></tr></tbody></table></div>
+                <div role="group" aria-label="{{data:text-acoes-globais-de-sessao}}"><button type="button" data-action="revoke-other-admin-sessions">{{data:text-solicitar-encerramento-das-outras-sessoes}}</button></div>
+            </section>
+
+            <!-- Política de autenticação e recuperação. A execução depende do fornecedor de identidade. -->
+            <section id="authentication-policy-section" class="admin-section" aria-labelledby="authentication-policy-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">{{data:text-politicas-de-acesso}}</p><h2 id="authentication-policy-title">{{data:text-regras-de-autenticacao}}</h2></div><p class="admin-section-description">{{data:text-as-opcoes-abaixo-sao-requisitos-a-configurar-no}}</p></header>
+                <form id="authentication-policy-form" action="security.html" method="post">
+                    <fieldset><legend>{{data:text-requisitos-de-sessao}}</legend><div class="admin-field"><label for="security-session-duration">{{data:text-duracao-maxima-da-sessao-minutos}}</label><input id="security-session-duration" name="session_duration" type="number" min="5" max="1440" value="{{data:text-60}}" data-security-setting="session.duration"></div><div class="admin-field"><label for="security-idle-timeout">{{data:text-tempo-de-inatividade-minutos}}</label><input id="security-idle-timeout" name="idle_timeout" type="number" min="1" max="240" value="{{data:text-20}}" data-security-setting="session.idle-timeout"></div><label><input id="security-require-mfa" name="require_mfa" type="checkbox" value="{{data:text-yes}}" data-security-setting="auth.require-mfa">{{data:text-exigir-autenticacao-multifator-para-administrado}}</label><label><input id="security-notify-new-login" name="notify_new_login" type="checkbox" value="{{data:text-yes}}" checked data-security-setting="auth.notify-new-login">{{data:text-notificar-novo-acesso-administrativo}}</label></fieldset>
+                    <fieldset><legend>{{data:text-protecao-contra-tentativas-repetidas}}</legend><div class="admin-field"><label for="security-login-attempt-limit">{{data:text-tentativas-antes-de-limitar-o-acesso}}</label><input id="security-login-attempt-limit" name="attempt_limit" type="number" min="3" max="20" value="{{data:text-5}}"></div><div class="admin-field"><label for="security-lockout-minutes">{{data:text-duracao-do-bloqueio-minutos}}</label><input id="security-lockout-minutes" name="lockout_minutes" type="number" min="1" max="1440" value="{{data:text-15}}"></div></fieldset>
+                    <button type="submit" data-action="save-authentication-policy">{{data:text-guardar-politica-de-autenticacao}}</button>
+                </form>
+            </section>
+
+            <!-- Auditoria de autenticação e ações sensíveis. -->
+            <section id="security-events-section" class="admin-section" aria-labelledby="security-events-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">{{data:text-monitorizacao}}</p><h2 id="security-events-title">{{data:text-eventos-de-seguranca}}</h2></div></header>
+                <form id="security-events-filter" action="security.html" method="get"><div class="admin-field"><label for="security-event-type">{{data:text-tipo-de-evento}}</label><select id="security-event-type" name="event_type" data-security-filter="event-type"><option value="{{data:text-all}}">{{data:text-todos}}</option><option value="{{data:text-login-success}}">{{data:text-autenticacao-bem-sucedida}}</option><option value="{{data:text-login-failure}}">{{data:text-falha-de-autenticacao}}</option><option value="{{data:text-permission-change}}">{{data:text-alteracao-de-permissoes}}</option><option value="{{data:text-session-revoked}}">{{data:text-sessao-revogada}}</option><option value="{{data:text-privacy-action}}">{{data:text-acao-de-privacidade}}</option><option value="{{data:text-policy-change}}">{{data:text-alteracao-de-politica}}</option></select></div><div class="admin-field"><label for="security-event-severity">{{data:text-severidade}}</label><select id="security-event-severity" name="severity"><option value="{{data:text-all}}">{{data:text-todas}}</option><option value="{{data:text-critical}}">{{data:text-critica}}</option><option value="{{data:text-high}}">{{data:text-alta}}</option><option value="{{data:text-medium}}">{{data:text-media}}</option><option value="{{data:text-low}}">{{data:text-baixa}}</option><option value="{{data:text-info}}">{{data:text-informativa}}</option></select></div><button type="submit" data-action="filter-security-events">{{data:text-filtrar-eventos}}</button></form>
+                <div id="security-events-table-region" class="admin-table-wrapper" role="region" aria-label="{{data:text-eventos-de-seguranca}}" tabindex="0"><table id="security-events-table" class="admin-table"><caption>{{data:text-registo-de-eventos-relevantes-de-seguranca}}</caption><thead><tr><th scope="col">{{data:text-data-e-hora}}</th><th scope="col">{{data:text-evento}}</th><th scope="col">{{data:text-conta-ou-origem}}</th><th scope="col">{{data:text-severidade}}</th><th scope="col">{{data:text-resultado}}</th><th scope="col">{{data:text-referencia}}</th></tr></thead><tbody id="security-events-body" data-security-collection="events"><tr id="security-events-empty"><td colspan="6">{{data:text-nenhum-evento-carregado}}</td></tr></tbody></table></div>
+            </section>
+
+            <!-- Incidentes e investigação. Evitar expor detalhes técnicos sensíveis a perfis sem permissão. -->
+            <section id="security-incidents-section" class="admin-section" aria-labelledby="security-incidents-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">{{data:text-resposta-a-incidentes}}</p><h2 id="security-incidents-title">{{data:text-incidentes-e-alertas}}</h2></div><button type="button" data-action="create-security-incident">{{data:text-registar-incidente}}</button></header>
+                <div id="security-incidents-list" data-security-collection="incidents"><p id="security-incidents-empty" class="admin-empty-state">{{data:text-nao-existem-incidentes-carregados}}</p></div>
+                <form id="security-incident-form" action="security.html" method="post" hidden>
+                    <h3 id="security-incident-form-title">{{data:text-registar-ou-atualizar-incidente}}</h3><input type="hidden" id="security-incident-id" name="incident_id">
+                    <div class="admin-field"><label for="security-incident-title">{{data:text-titulo}}</label><input id="security-incident-title" name="title" type="text" maxlength="180" required></div>
+                    <div class="admin-field"><label for="security-incident-category">{{data:text-categoria}}</label><select id="security-incident-category" name="category" required><option value="{{data:text-account}}">{{data:text-conta-comprometida}}</option><option value="{{data:text-access}}">{{data:text-acesso-indevido}}</option><option value="{{data:text-data}}">{{data:text-exposicao-de-dados}}</option><option value="{{data:text-abuse}}">{{data:text-abuso-ou-spam}}</option><option value="{{data:text-availability}}">{{data:text-indisponibilidade}}</option><option value="{{data:text-other}}">{{data:text-outro}}</option></select></div>
+                    <div class="admin-field"><label for="security-incident-severity">{{data:text-severidade}}</label><select id="security-incident-severity" name="severity" required><option value="{{data:text-low}}">{{data:text-baixa}}</option><option value="{{data:text-medium}}">{{data:text-media}}</option><option value="{{data:text-high}}">{{data:text-alta}}</option><option value="{{data:text-critical}}">{{data:text-critica}}</option></select></div>
+                    <div class="admin-field"><label for="security-incident-description">{{data:text-descricao-e-evidencias-nao-secretas}}</label><textarea id="security-incident-description" name="description" rows="6" maxlength="10000" required></textarea></div>
+                    <button type="submit" data-action="save-security-incident">{{data:text-guardar-incidente}}</button><button type="button" data-action="close-security-incident-form">{{data:text-cancelar}}</button>
+                </form>
+            </section>
+
+            <!-- Registos de auditoria: não permitir edição ou apagamento silencioso. -->
+            <section id="security-audit-section" class="admin-section" aria-labelledby="security-audit-title">
+                <header class="admin-section-heading"><div><p class="admin-eyebrow">{{data:text-rastreabilidade}}</p><h2 id="security-audit-title">{{data:text-auditoria-de-acoes-administrativas}}</h2></div><p class="admin-section-description">{{data:text-cada-alteracao-sensivel-deve-identificar-ator-mo}}</p></header>
+                <div id="security-audit-table-region" class="admin-table-wrapper" role="region" aria-label="{{data:text-registo-de-auditoria}}" tabindex="0"><table id="security-audit-table" class="admin-table"><caption>{{data:text-historico-imutavel-de-acoes-administrativas}}</caption><thead><tr><th scope="col">{{data:text-momento}}</th><th scope="col">{{data:text-ator}}</th><th scope="col">{{data:text-acao}}</th><th scope="col">{{data:text-alvo}}</th><th scope="col">{{data:text-resultado}}</th><th scope="col">{{data:text-identificador-de-correlacao}}</th></tr></thead><tbody id="security-audit-body" data-security-collection="audit-log"><tr id="security-audit-empty"><td colspan="6">{{data:text-registos-de-auditoria-indisponiveis}}</td></tr></tbody></table></div>
+            </section>
+
+
+        </main>
+    </div>
+    <footer id="admin-footer" class="admin-footer">
+        <p id="admin-footer-version">{{data:text-sleydex-versao-da-aplicacao-a-fornecer-pela-conf}}</p>
+        <p id="admin-footer-environment">{{data:text-ambiente-e-estado-do-servico-por-confirmar}}</p>
+    </footer>
+</body>
+</html>

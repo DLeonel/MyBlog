@@ -9,7 +9,6 @@
 }
 
 .feedbacks-hero {
-    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(16rem, .7fr);
     align-items: end;
@@ -254,9 +253,9 @@
     color: var(--c-primary-text);
 }
 
-/*.feedback-campaign-featured .feedback-campaign-art {
-
-}*/
+.feedback-campaign-featured .feedback-campaign-art {
+    min-height: 100%;
+}
 
 .campaign-art-survey {
     background: #e9eaff;
@@ -284,7 +283,7 @@
 .campaign-art-question {
     position: relative;
     z-index: 1;
-    margin: 0rem  2.5rem 1rem;
+    margin: 2.5rem 0 1rem;
     font-size: clamp(2rem, 4vw, 3.5rem);
     font-weight: var(--fw-semibold);
     line-height: .98;
@@ -456,25 +455,6 @@
     background: white;
     color: var(--c-bg-inverse);
     white-space: nowrap;
-}
-
-[data-theme] {
-    .feedbacks-open-invitation {
-    background: var(--c-bg-1);
-    color: var(--c-tx-1);
-    }
-        .feedbacks-invitation-symbol {
-            background: var(--c-bg-2);
-        }
-    
-        .feedbacks-invitation-copy .feedbacks-eyebrow {
-            color: #c7d2fe;
-        }
-    
-        .feedbacks-contact-link {
-            background: white;
-            color: var(--c-bg-1);
-        }
 }
 
 .feedback-dialog-backdrop {

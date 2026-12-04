@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="{{data:text-width-device-width-initial-scale-1-0}}">
+    <meta name="description" content="{{data:text-conhece-o-universo-de-sleyex-tecnologia-escrita}}">
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../styles/base/index.css">
+    <link rel="stylesheet" href="../../styles/pages/public/site.css">
+    <link rel="stylesheet" href="../../styles/pages/public/home.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "swup": "../../../node_modules/swup/dist/Swup.modern.js",
+            "delegate-it": "../../../node_modules/delegate-it/index.js",
+            "path-to-regexp": "../../../node_modules/path-to-regexp/dist.es2015/index.js",
+            "@swup/plugin": "../../../node_modules/@swup/plugin/dist/index.modern.js",
+            "@swup/body-class-plugin": "../../../node_modules/@swup/body-class-plugin/dist/index.modern.js",
+            "@swup/fragment-plugin": "../../../node_modules/@swup/fragment-plugin/dist/index.modern.js",
+            "@swup/head-plugin": "../../../node_modules/@swup/head-plugin/dist/index.modern.js",
+            "@swup/parallel-plugin": "../../../node_modules/@swup/parallel-plugin/dist/index.modern.js",
+            "gsap": "../../../node_modules/gsap/index.js"
+        }
+    }
+    </script>
+    <script type="module" src="../../javascript/actions/app.js"></script>
+    <title>{{data:text-inicio-sleyex}}</title>
+</head>
+<body class="home-page">
+    <header class="site-header" id="site-header">
+                    <nav class="nav-destop" data id="nav-desktop" aria-label="{{data:text-navegacao-do-site}}">
+                        <ul id="container-menu-dekstop">
+                            <li><a href="./index.html" data-swup-animation="circle" aria-current="page"><i class="bi-house" aria-hidden="false"></i><span
+                                         class="container">{{data:text-inicio}}</span></a></li>
+                            <li><a href="./projects.html" data-swup-animation="circle"><i class="bi-file" aria-hidden="false"></i><span
+                                         class="container">{{data:text-projetos}}</span></a></li>
+                            <li><a href="./articles.html" data-swup-animation="circle"><i class="bi-journal-text"
+                                         aria-hidden="false"></i><span class="container">{{data:text-artigos}}</span></a></li>
+                            <li><a href="./about.html" data-swup-animation="circle"><i class="bi-person" aria-hidden="false"></i><span
+                                         class="container">{{data:text-sobre-mim}}</span></a>
+                            </li>
+                            <li><a href="./feedback.html" data-swup-animation="circle"><i class="bi-person" aria-hidden="false"></i><span
+                                         class="container">{{data:text-feedbacks}}</span></a>
+                            </li>
+                            <li><a href="./contact.html" data-swup-animation="circle"><i class="bi-chat-dots" aria-hidden="false"></i><span
+                                         class="container">{{data:text-fale-comigo}}</span></a></li>
+                        </ul>
+                    </nav>
+        <div class="header-actions" id="header-actions">
+            <!-- O controlo de tema fica preparado para a futura implementação do tema. -->
+            <button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="{{data:text-alternar-tema}}" aria-pressed="false">
+                <i class="bi bi-brightness-high" aria-hidden="true" id="theme-icon"></i>
+            </button>
+            <button type="button" class="icon-button profile-user" id="user-auth" aria-label="{{data:text-perfil-do-usuario}}"><i class="bi bi-person"></i></button>
+            <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="{{data:text-abrir-menu}}" aria-controls="site-menu" aria-expanded="false">
+                <span aria-hidden="true">{{data:text-content}}</span><span aria-hidden="true">{{data:text-content}}</span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="site-menu is-hidden" id="site-menu" data-menu-container aria-label="{{data:text-navegacao-principal}}"></nav>
+
+    <main class="home-main transition-main" id="main-content">
+        <figure class="home-cover" aria-hidden="true">
+            <!-- Imagem de capa configurável no painel; substituir o ficheiro sem alterar a estrutura. -->
+            <img src="../../assets/img/img1.png" alt="" id="home-cover-image" width="1516" height="1037" fetchpriority="high">
+        </figure>
+
+        <section class="home-introduction" aria-labelledby="profile-name">
+            <div class="section-handle" aria-hidden="true"></div>
+            <div class="profile-summary" id="profile-summary">
+                <p class="eyebrow">{{data:text-oii-seja-bem-vindo}}</p>
+                <h1 class="profile-name" id="profile-name">{{data:text-eu-sou-sleydex}}<i class="bi bi-check-circle-fill" aria-label="{{data:text-perfil-verificado}}"></i></h1>
+                <ul class="profile-roles" aria-label="{{data:text-areas-de-interesse}}">
+                    <li><i class="bi bi-code-slash" aria-hidden="true"></i>{{data:text-desenvolvedor}}</li>
+                    <li><i class="bi bi-book" aria-hidden="true"></i>{{data:text-escritor-em-formacao}}</li>
+                    <li><i class="bi bi-compass" aria-hidden="true"></i>{{data:text-empreendedor}}</li>
+                </ul>
+                <p class="profile-description" id="profile-description">{{data:text-acredito-no-poder-das-ideias-quando-encontram-di}}</p>
+                <div class="profile-actions">
+                    <a class="text-link" href="./about.html">{{data:text-conhece-a-minha-historia}}<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                    <a class="text-link" href="./projects.html">{{data:text-explora-os-meus-projetos}}<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                </div>
+            </div>
+
+            <dl class="profile-statistics" aria-label="{{data:text-estatisticas-do-blog}}">
+                <div class="statistic-item">
+                    <dt>{{data:text-artigos}}</dt>
+                    <dd class="statistic-value" data-admin-field="articles-count">{{data:text-132}}</dd>
+                </div>
+                <div class="statistic-item">
+                    <dt>{{data:text-leitores}}</dt>
+                    <dd class="statistic-value" data-admin-field="readers-count">{{data:text-12k}}</dd>
+                </div>
+                <div class="statistic-item">
+                    <dt>{{data:text-projetos}}</dt>
+                    <dd class="statistic-value" data-admin-field="projects-count">{{data:text-59}}</dd>
+                </div>
+            </dl>
+
+            <section class="home-stories" aria-labelledby="stories-heading">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">{{data:text-atualizacoes}}</p>
+                        <h2 class="section-title" id="stories-heading">{{data:text-historias}}</h2>
+                    </div>
+                    <p class="section-note">{{data:text-momentos-novidades-e-ideias-recentes}}</p>
+                </div>
+                <!-- Cada cartão é uma coleção com até sete itens image, video ou text. -->
+                <ul class="stories-grid" id="stories-list" data-admin-collection="home-stories">
+                    <li class="story-card" data-story-id="story-01">
+                        <button class="story-trigger" type="button" aria-label="{{data:text-abrir-colecao-de-historias-uma-ideia-em-construc}}">
+                            <figure class="story-media"><img src="../../assets/img/img1.png" alt="{{data:text-imagem-ilustrativa-de-uma-ideia-em-construcao}}" loading="lazy" data-story-image><figcaption>{{data:text-uma-ideia-em-construcao}}</figcaption></figure>
+                        </button>
+                        <template class="story-collection">
+                            <article data-story-item data-story-type="image" data-story-src="../../assets/img/img1.png" data-story-title="Uma ideia em construção" data-story-alt="Imagem ilustrativa de uma ideia em construção" data-story-description="Uma ideia começa a ganhar forma."></article>
+                            <article data-story-item data-story-type="text" data-story-title="Uma ideia em construção" data-story-description="Cada projeto começa com uma ideia e cresce com curiosidade, dedicação e vontade de aprender."></article>
+                        </template>
+                    </li>
+                    <li class="story-card" data-story-id="story-02">
+                        <button class="story-trigger" type="button" aria-label="{{data:text-abrir-colecao-de-historias-bastidores-de-um-proj}}">
+                            <figure class="story-media"><img src="../../assets/img/img1.png" alt="{{data:text-imagem-ilustrativa-dos-bastidores-de-um-projeto}}" loading="lazy" data-story-image><figcaption>{{data:text-bastidores-de-um-projeto}}</figcaption></figure>
+                        </button>
+                        <template class="story-collection">
+                            <article data-story-item data-story-type="image" data-story-src="../../assets/img/img1.png" data-story-title="Bastidores de um projeto" data-story-alt="Imagem ilustrativa dos bastidores de um projeto" data-story-description="Um olhar sobre o processo de criação."></article>
+                        </template>
+                    </li>
+                    <li class="story-card" data-story-id="story-03">
+                        <button class="story-trigger" type="button" aria-label="{{data:text-abrir-colecao-de-historias-notas-de-leitura}}">
+                            <figure class="story-media"><img src="../../assets/img/img1.png" alt="{{data:text-imagem-ilustrativa-de-notas-de-leitura}}" loading="lazy" data-story-image><figcaption>{{data:text-notas-de-leitura}}</figcaption></figure>
+                        </button>
+                        <template class="story-collection">
+                            <article data-story-item data-story-type="image" data-story-src="../../assets/img/img1.png" data-story-title="Notas de leitura" data-story-alt="Imagem ilustrativa de notas de leitura" data-story-description="Leituras e ideias que ficam."></article>
+                        </template>
+                    </li>
+                    <li class="story-card" data-story-id="story-04">
+                        <button class="story-trigger" type="button" aria-label="{{data:text-abrir-colecao-de-historias-o-proximo-passo}}">
+                            <figure class="story-media"><img src="../../assets/img/img1.png" alt="{{data:text-imagem-ilustrativa-de-um-novo-passo}}" loading="lazy" data-story-image><figcaption>{{data:text-o-proximo-passo}}</figcaption></figure>
+                        </button>
+                        <template class="story-collection">
+                            <article data-story-item data-story-type="image" data-story-src="../../assets/img/img1.png" data-story-title="O próximo passo" data-story-alt="Imagem ilustrativa de um novo passo" data-story-description="Novos passos, novas possibilidades."></article>
+                        </template>
+                    </li>
+                </ul>
+            </section>
+        </section>
+
+        <section class="home-featured" aria-labelledby="featured-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">{{data:text-continua-a-explorar}}</p>
+                    <h2 class="section-title" id="featured-heading">{{data:text-ideias-que-ganham-forma}}</h2>
+                </div>
+                <p class="section-note">{{data:text-um-pouco-do-que-escrevo-desenvolvo-e-partilho}}</p>
+            </div>
+        
+            <!-- Destaques geridos pelo painel administrativo -->
+            <ul class="featured-grid" id="featured-list" data-admin-collection="home-featured">
+        
+                <li class="featured-card" data-feature-id="feature-01">
+                    <a href="./articles.html" class="featured-trigger" data-swup-animation="circle">
+                        <figure class="featured-media">
+                            <img src="../../assets/img/img1.png" alt="{{data:text-destaque-sobre-pensamentos-e-conhecimento}}" loading="lazy"
+                                 data-feature-image>
+                            <figcaption>{{data:text-literatura-e-conhecimento}}</figcaption>
+                        </figure>
+        
+                        <div class="featured-content">
+                            <span class="featured-category"><i class="bi bi-file-earmark-text"></i>{{data:text-artigos-2}}</span>
+        
+                            <h3 class="featured-title">{{data:text-pensamentos-que-merecem-ser-explorados}}</h3>
+        
+                            <p class="featured-description">{{data:text-reflexoes-aprendizagens-e-ideias-sobre-diferente}}</p>
+        
+                            <span class="featured-action">{{data:text-explorar-artigos}}<i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                    </a>
+                </li>
+        
+                <li class="featured-card" data-feature-id="feature-02">
+                    <a href="./projects.html" class="featured-trigger" data-swup-animation="circle">
+                        <figure class="featured-media">
+                            <img src="../../assets/img/img1.png" alt="{{data:text-destaque-sobre-projetos-e-desenvolvimento}}" loading="lazy"
+                                 data-feature-image>
+                            <figcaption>{{data:text-criacao-e-desenvolvimento}}</figcaption>
+                        </figure>
+        
+                        <div class="featured-content">
+                            <span class="featured-category"><i class="bi bi-folder2-open"></i>{{data:text-projetos-2}}</span>
+        
+                            <h3 class="featured-title">{{data:text-da-ideia-a-experiencia-real}}</h3>
+        
+                            <p class="featured-description">{{data:text-conhece-experiencias-experiencias-em-desenvolvim}}</p>
+        
+                            <span class="featured-action">{{data:text-explorar-projetos}}<i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                    </a>
+                </li>
+        
+                <li class="featured-card" data-feature-id="feature-03">
+                    <a href="./contact.html" class="featured-trigger">
+                        <figure class="featured-media">
+                            <img src="../../assets/img/img1.png" alt="{{data:text-destaque-sobre-conversas-e-colaboracao}}" loading="lazy" data-feature-image>
+                            <figcaption>{{data:text-comunicacao-e-colaboracao}}</figcaption>
+                        </figure>
+        
+                        <div class="featured-content">
+                            <span class="featured-category"><i class="bi bi-envelope"></i>{{data:text-contacto}}</span>
+        
+                            <h3 class="featured-title">{{data:text-boas-ideias-tambem-comecam-com-conversas}}</h3>
+        
+                            <p class="featured-description">{{data:text-um-espaco-aberto-para-trocar-ideias-partilhar-su}}</p>
+        
+                            <span class="featured-action">{{data:text-fala-comigo}}<i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                    </a>
+                </li>
+        
+            </ul>
+        </section>
+        
+    <div class="story-overlay is-hidden" id="story-overlay" aria-hidden="true"></div>
+    <section class="story-viewer is-hidden" id="story-viewer" role="dialog" aria-modal="true" aria-label="{{data:text-visualizacao-da-historia}}" aria-hidden="true">
+        <button type="button" class="story-close" id="story-close" aria-label="{{data:text-fechar-historia}}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        <div class="story-stage">
+            <button type="button" class="story-step" id="story-previous" aria-label="{{data:text-historia-anterior}}"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+            <div class="story-media-frame">
+                <img src="" alt="" id="story-image" hidden>
+                <video id="story-video" controls playsinline hidden></video>
+                <p class="story-text" id="story-text" hidden></p>
+            </div>
+            <button type="button" class="story-step" id="story-next" aria-label="{{data:text-proxima-historia}}"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        </div>
+        <div class="story-content" id="story-content">
+            <h1 class="story-title" id="story-title">{{data:text-construindo-a-minha-jornada}}</h1>
+            <p class="story-position" id="story-position" aria-live="polite"></p>
+            <div class="story-links" id="story-links" data-admin-field="story-links">
+                <a herf><i class="bi bi-google-play"></i>{{data:text-baixar-game}}</a>
+                <a herf><i class="bi bi-apple"></i>{{data:text-baixar-game}}</a>
+            </div>
+            <p id="story-description">{{data:text-lorem-ipsum-dolor-sit-amet-consectetur-adipisici}}</p>
+        </div>
+        <ol class="story-thumbnails" id="story-thumbnails" aria-label="{{data:text-historias-desta-colecao}}"></ol>
+    </section>
+    </main>
+</body>
+</html>

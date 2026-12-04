@@ -76,12 +76,25 @@ body.admin-articles-page #article-editor-section #article-editor-form textarea {
 }
 
 body.admin-articles-page #article-preview {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
     max-width: 54rem;
     margin-inline: auto;
     padding: clamp(1.2rem, 3vw, 2.5rem);
     border: 1px solid var(--c-border);
     border-radius: var(--radius-xl);
     background: linear-gradient(145deg, rgb(255 255 255 / .04), rgb(255 255 255 / .012));
+}
+
+body.admin-articles-page #article-preview :is(header, figure, img) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+body.admin-articles-page #article-preview img {
+    display: block;
+    height: auto;
 }
 
 body.admin-articles-page #article-preview :is(h1, h2, h3) {

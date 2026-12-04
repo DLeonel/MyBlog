@@ -45,36 +45,51 @@ O projeto utiliza tecnologias fundamentais do desenvolvimento web.
 
 ## 3. Estrutura do Projeto
 
-A organização procura separar responsabilidades, mantendo os ficheiros de estrutura, apresentação e comportamento independentes.
+O frontend está organizado por responsabilidade dentro de `frontend/src`:
 
 ```text
-BLOG/
-│
-├── pages/
-│   └── inicio.html
-│
-├── styles/
-│   └── pages/
-│       └── home.module.css
-│
-├── javascript/
-│   └── pages/
-│       └── home.js
-│
-├── assets/
-│   ├── images/
-│   ├── icons/
-│   └── fonts/
-│
-├── .gitignore
-└── README.md
+frontend/
+├── data/             # Conteúdo textual por página/componente (.js)
+├── scripts/          # Build estático
+├── src/
+│   ├── assets/        # Imagens, ícones e fontes
+│   ├── components/    # Fragmentos HTML partilhados
+│   ├── javascript/
+│   │   ├── actions/   # Entradas da aplicação e tema
+│   │   ├── core/      # Navegação e funcionalidades comuns
+│   │   ├── pages/     # Comportamento das páginas públicas
+│   │   └── admin/     # Comportamento da administração
+│   ├── pages/
+│   │   ├── public/    # Páginas públicas com slugs canónicos
+│   │   └── admin/     # Páginas administrativas
+│   └── styles/
+│       ├── base/      # Tokens e estilos fundamentais
+│       └── pages/
+│           ├── public/
+│           └── admin/
+└── dist/             # Site estático autónomo gerado pelo build (ignorado pelo Git)
+    └── node_modules/ # Apenas dependências usadas no navegador
 ```
 
-**Nota:** A árvore apresenta a estrutura principal conhecida do projeto. Deve ser atualizada à medida que novas páginas, componentes e recursos forem adicionados.
+Os módulos em `data/pages/public` e `data/pages/admin` espelham as páginas correspondentes em `src/pages`. Os templates mantêm a estrutura semântica; textos, rótulos e metadados são armazenados nos módulos e inseridos durante o build. Assim, os ficheiros em `dist/` já contêm o conteúdo completo e podem ser indexados sem renderização no cliente.
+
+O projeto não tem uma API/backend executável configurada; a sessão de autenticação no navegador é apenas uma demonstração e não deve ser usada como controlo de acesso em produção.
+
+## 4. Executar localmente
+
+Instala as dependências, gera as páginas estáticas e inicia um servidor HTTP:
+
+```powershell
+npm --prefix frontend install
+npm --prefix frontend run build
+python -m http.server 8000 --directory frontend/dist
+```
+
+Abre `http://localhost:8000/pages/public/index.html`. Os slugs públicos e administrativos são minúsculos e descritivos, por exemplo `pages/public/about.html` e `pages/admin/dashboard.html`. O build valida os módulos de dados e falha se encontrar chaves em falta, não utilizadas ou marcadores sem resolução. O diretório `dist/` inclui apenas as dependências necessárias no navegador e pode ser publicado como site estático autónomo.
 
 ---
 
-## 4. Funcionalidades
+## 5. Funcionalidades
 
 ### Interface e navegação
 
@@ -121,7 +136,7 @@ A identidade visual procura equilibrar:
 
 ---
 
-## 5. Organização do Código
+## 6. Organização do Código
 
 O desenvolvimento segue o princípio da separação de responsabilidades.
 
@@ -144,7 +159,7 @@ O desenvolvimento segue o princípio da separação de responsabilidades.
 
 ---
 
-## 6. Convenções de Desenvolvimento
+## 7. Convenções de Desenvolvimento
 
 Para manter a consistência do projeto:
 
@@ -159,7 +174,7 @@ Para manter a consistência do projeto:
 
 ---
 
-## 7. Responsividade
+## 8. Responsividade
 
 A interface deve funcionar adequadamente em:
 
@@ -172,7 +187,7 @@ Os layouts devem adaptar-se progressivamente, sem comprometer a legibilidade, a 
 
 ---
 
-## 8. Controlo de Versões
+## 9. Controlo de Versões
 
 O projeto utiliza Git para acompanhar alterações e preservar o histórico de desenvolvimento.
 
@@ -200,7 +215,7 @@ git push -u origin main
 
 ---
 
-## 9. Estado do Projeto
+## 10. Estado do Projeto
 
 O projeto encontra-se em desenvolvimento contínuo.
 
@@ -208,7 +223,7 @@ As funcionalidades, os componentes e a estrutura visual podem evoluir conforme n
 
 ---
 
-## 10. Autor
+## 11. Autor
 
 Projeto pessoal desenvolvido por **Leonel**.
 

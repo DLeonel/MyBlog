@@ -26,7 +26,7 @@ export function initProjectsPage() {
       stack: "React Native · Expo · TypeScript",
       description: "Um leitor de música local pensado para organizar e reproduzir os ficheiros de áudio do próprio dispositivo. A proposta explora uma experiência de reprodução elegante, personalizável e centrada na biblioteca pessoal.",
       imageAlt: "Imagem de apresentação do PlayDex",
-      actions: [{ label: "Distribuição", href: "./speaking.html", icon: "bi-google-play", primary: true }]
+      actions: [{ label: "Distribuição", href: "./contact.html", icon: "bi-google-play", primary: true }]
     },
     entrelinhas: {
       title: "Entrelinhas",
@@ -35,7 +35,7 @@ export function initProjectsPage() {
       stack: "Aplicação web · Comunidade de leitura",
       description: "Uma plataforma de discussão literária para leitores, clubes de leitura e escritores. O foco está na troca de interpretações, citações, debates e descoberta de obras — não num feed generalista.",
       imageAlt: "Imagem de apresentação do Entrelinhas",
-      actions: [{ label: "Feedbacks Disponíveis", href: "./speaking.html", icon: "bi-chat-dots", primary: true }]
+      actions: [{ label: "Feedbacks Disponíveis", href: "./contact.html", icon: "bi-chat-dots", primary: true }]
     },
     olongo: {
       title: "Lumin",
@@ -44,7 +44,7 @@ export function initProjectsPage() {
       stack: "React · Vite · Book",
       description: "Um protótipo para guiar, faclitar armazenamento. A exploração inclui uma experiência satisfatória  e informação útil para conhecer melhor desempenho academico.",
       imageAlt: "Imagem de apresentação do Lumin",
-      actions: [{ label: "Conhecer o conceito", href: "./speaking.html", icon: "bi-arrow-up-right", primary: true }]
+      actions: [{ label: "Conhecer o conceito", href: "./contact.html", icon: "bi-arrow-up-right", primary: true }]
     },
     "tira-coco": {
       title: "Tira o Cocô do Meio",
@@ -53,7 +53,7 @@ export function initProjectsPage() {
       stack: "Python · Pygame",
       description: "Um pequeno projeto de jogo criado para praticar lógica de programação, tratamento de eventos, desenho de elementos e adaptação da interface. Também serve como laboratório para explorar possibilidades de publicação em dispositivos móveis.",
       imageAlt: "Imagem de apresentação do jogo Tira o Cocô do Meio",
-      actions: [{ label: "Conversar sobre o jogo", href: "./speaking.html", icon: "bi-chat-dots", primary: true }]
+      actions: [{ label: "Conversar sobre o jogo", href: "./contact.html", icon: "bi-chat-dots", primary: true }]
     },
     nexateach: {
       title: "NEXATEACH",
@@ -62,7 +62,7 @@ export function initProjectsPage() {
       stack: "React · Vite · Desenvolvimento web",
       description: "Uma proposta de plataforma educativa desenvolvida no contexto de experimentação e aprendizagem. O projeto explora a organização de conteúdos e a criação de uma experiência digital de apoio ao ensino.",
       imageAlt: "Imagem de apresentação do NEXATEACH",
-      actions: [{ label: "Falar sobre o projeto", href: "./speaking.html", icon: "bi-chat-dots", primary: true }]
+      actions: [{ label: "Falar sobre o projeto", href: "./contact.html", icon: "bi-chat-dots", primary: true }]
     }
   };
 
@@ -146,7 +146,7 @@ export function initProjectsPage() {
   backdrop.addEventListener("click", closeDialog);
   closeButton?.addEventListener("click", closeDialog);
 
-  document.addEventListener("keydown", (event) => {
+  dialog.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !dialog.classList.contains("is-hidden")) closeDialog();
     if (event.key === "Tab" && !dialog.classList.contains("is-hidden")) {
       const focusable = [...dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')];

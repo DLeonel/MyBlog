@@ -1,0 +1,22 @@
+export default {
+  "text-width-device-width-initial-scale-1-0": "width=device-width, initial-scale=1.0",
+  "text-noindex-follow": "noindex, follow",
+  "text-a-pagina-que-procuras-nao-foi-encontrada-continu": "A página que procuras não foi encontrada. Continua a explorar o espaço de Sleydex.",
+  "text-pagina-nao-encontrada-sleydex": "Página não encontrada | Sleydex",
+  "text-sleydex": "Sleydex",
+  "text-content": ".",
+  "text-abrir-menu": "Abrir menu",
+  "text-content-2": "|",
+  "text-navegacao-principal": "Navegação principal",
+  "text-perdido-por-aqui": " Perdido por aqui?",
+  "text-404": "404",
+  "text-esta-pagina-saiu-do-mapa": "Esta página saiu do mapa.",
+  "text-o-endereco-pode-estar-incorreto-ou-a-pagina-pode": "O endereço pode estar incorreto ou a página pode ter mudado de lugar. Não há problema — há muito mais para explorar.",
+  "text-voltar-ao-inicio": " Voltar ao início",
+  "text-explorar-artigos": "Explorar artigos ",
+  "text-outras-paginas": "Outras páginas",
+  "text-sobre-mim": " Sobre mim",
+  "text-projetos": " Projetos",
+  "text-fale-comigo": " Fale comigo",
+  "text-page-not-found": "PAGE NOT FOUND"
+};

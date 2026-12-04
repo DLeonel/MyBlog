@@ -19,6 +19,7 @@
 }
 
 .projects-page .header-actions {
+    padding: .15rem;
     border-radius: var(--radius-lg);
     background: var(--c-bg-1);
     box-shadow: var(--shadow-header);
@@ -28,6 +29,9 @@
     color: var(--c-tx-1);
 }
 
+.projects-page .theme-toggle i {
+    font-size: var(--fs-xl);
+}
 
 .projects-main {
     width: min(100% - (var(--page-pad) * 2), 78rem);
@@ -55,8 +59,6 @@
 }
 
 .projects-hero h1 {
-    position: relative;
-    z-index: 2;
     max-width: 12ch;
     margin: 1rem 0 1.25rem;
     font-size: clamp(3rem, 8vw, 6.7rem);
@@ -280,7 +282,7 @@
     position: absolute;
     top: 1rem;
     left: 1.1rem;
-    color: var(--c-tx-1);
+    color: #0a0a0ac7;
     font-family: var(--font-mono);
     font-size: .65rem;
     letter-spacing: .1em;
