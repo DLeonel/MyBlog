@@ -102,3 +102,5 @@ test-results/
 
 *.local
 package-lock.json
+backend/*
+doc/*
