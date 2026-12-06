@@ -126,6 +126,23 @@ header {
     display: none;
 }
 
+i[class*="bi-"] {
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.featured-category i,
+.story-links i {
+    font-size: 1rem;
+}
+
+.contact-note-icon i,
+.feedbacks-principle-icon i,
+.feedbacks-invitation-symbol i,
+.contact-channel-icon i {
+    font-size: inherit;
+}
+
 .word-accent {
     color: var(--c-primary);
 }
@@ -155,6 +172,18 @@ header {
 .is-hidden,
 .no-visibility {
     display: none !important;
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 button,
@@ -206,23 +235,28 @@ a:focus-visible {
 
 .menu-toggle {
     color: var(--c-tx-1);
-    font-weight: var(--fw-bold);
-    transform: rotate(90deg);
-    letter-spacing: 2px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .28rem;
 }
 
 .menu-toggle span {
-    display: inline-block;
+    display: block;
+    width: 1.2rem;
+    height: 2px;
+    border-radius: var(--radius-pill);
+    background: currentColor;
+    font-size: 0;
     transition: transform 180ms ease;
-    position: absolute;
 }
 
 .menu-toggle.is-active span:first-child {
-    transform: rotate(45deg);
+    transform: translateY(.24rem) rotate(45deg);
 }
 
 .menu-toggle.is-active span:last-child {
-    transform: rotate(-45deg);
+    transform: translateY(-.24rem) rotate(-45deg);
 }
 
 
@@ -404,6 +438,8 @@ body.story-is-open {
 }
 
 footer {
+    position: relative;
+    z-index: 90;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -411,6 +447,17 @@ footer {
     gap: 1rem;
     padding: calc(var(--page-pad) * 3);
     background: radial-gradient(#fdfdfd, #d6d6d6);
+}
+
+footer i[class*="bi-"] {
+    font-size: 1rem;
+}
+
+.contact-note-icon i,
+.feedbacks-principle-icon i,
+.feedbacks-invitation-symbol i,
+.featured-category i {
+    filter: drop-shadow(0 0 .45rem color-mix(in srgb, currentColor 60%, transparent));
 }
 
 footer div a {
@@ -443,6 +490,12 @@ footer div a {
 
 .feedbacks-footer-brand span {
     color: var(--c-primary);
+}
+
+.feedbacks-footer-brand img {
+    display: block;
+    width: min(100%, 14rem);
+    height: auto;
 }
 
 .feedbacks-footer-intro > p,
@@ -493,6 +546,12 @@ footer div a {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1.75rem 1rem;
         padding: 2.5rem var(--page-pad) 1.5rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .menu-toggle span {
+            transition: none;
+        }
     }
 
     .feedbacks-footer-intro {

@@ -567,7 +567,7 @@
 
 .social-panel[data-social="threads"] {
     --social-primary: #222;
-    --social-surface: #FCEAF1;
+    --social-surface: #F1F1F1;
     --social-text: #222;
     --social-gradient: linear-gradient(135deg,
             #000000a8,
@@ -644,6 +644,7 @@
 
 .social-platform-badge i {
     font-size: var(--fs-lg);
+    filter: drop-shadow(0 0 .45rem color-mix(in srgb, var(--social-primary) 75%, transparent));
 }
 
 
@@ -682,6 +683,7 @@
     color: var(--social-primary);
 
     font-size: 1.65rem;
+    filter: drop-shadow(0 0 .5rem color-mix(in srgb, var(--social-primary) 55%, transparent));
 }
 
 .social-profile-identity {

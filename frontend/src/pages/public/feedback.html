@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="{{data:text-width-device-width-initial-scale-1-0}}">
     <meta name="description" content="{{data:text-participa-em-inqueritos-partilha-opinioes-e-ajud}}">
-    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../assets/icons/favicon.png" type="image/png">
     <link rel="stylesheet" href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../../styles/base/index.css">
     <link rel="stylesheet" href="../../styles/pages/public/site.css">
@@ -33,29 +33,29 @@
         <a class="container-logotipo" href="./index.html" aria-label="{{data:text-sleydex-pagina-inicial}}">{{data:text-sleydex}}<span aria-hidden="true">{{data:text-content}}</span></a>
                             <nav class="nav-destop" aria-label="{{data:text-navegacao-do-site}}">
                                 <ul id="container-menu-dekstop">
-                                    <li><a href="./index.html" data-swup-animation="circle"><i class="bi-house" aria-hidden="false"></i><span
+                                    <li><a href="./index.html" data-swup-animation="circle"><i class="bi-house-door" aria-hidden="true"></i><span
                                                  class="container">{{data:text-inicio}}</span></a></li>
-                                    <li><a href="./projects.html" data-swup-animation="circle"><i class="bi-file" aria-hidden="false"></i><span
+                                    <li><a href="./projects.html" data-swup-animation="circle"><i class="bi-kanban" aria-hidden="true"></i><span
                                                  class="container">{{data:text-projetos}}</span></a></li>
                                     <li><a href="./articles.html" data-swup-animation="circle"><i class="bi-journal-text"
-                                                 aria-hidden="false"></i><span class="container">{{data:text-artigos}}</span></a></li>
-                                    <li><a href="./about.html" data-swup-animation="circle"><i class="bi-person" aria-hidden="false"></i><span
+                                                 aria-hidden="true"></i><span class="container">{{data:text-artigos}}</span></a></li>
+                                    <li><a href="./about.html" data-swup-animation="circle"><i class="bi-person-vcard" aria-hidden="true"></i><span
                                                  class="container">{{data:text-sobre-mim}}</span></a>
                                     </li>
-                                    <li><a href="./feedback.html" data-swup-animation="circle"><i class="bi-person" aria-hidden="false"></i><span
+                                    <li><a href="./feedback.html" data-swup-animation="circle"><i class="bi-chat-square-heart" aria-hidden="true"></i><span
                                                  class="container">{{data:text-feedbacks}}</span></a>
                                     </li>
-                                    <li><a href="./contact.html" data-swup-animation="circle"><i class="bi-chat-dots" aria-hidden="false"></i><span
+                                    <li><a href="./contact.html" data-swup-animation="circle"><i class="bi-chat-dots" aria-hidden="true"></i><span
                                                  class="container">{{data:text-fale-comigo}}</span></a></li>
                                 </ul>
                             </nav>
         <div class="header-actions" id="header-actions">
         <button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="{{data:text-alternar-tema}}"
              aria-pressed="false">
-            <i class="bi bi-brightness-high" aria-hidden="false" id="theme-icon"></i>
+            <i class="bi bi-brightness-high" aria-hidden="true" id="theme-icon"></i>
         </button>
             <button type="button" class="icon-button profile-user" id="user-auth" aria-label="{{data:text-perfil-do-usuario}}"><i
-                     class="bi bi-person"></i></button>
+                     class="bi bi-person" aria-hidden="true"></i></button>
             <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="{{data:text-abrir-menu}}" aria-controls="site-menu" aria-expanded="false">
                 <span aria-hidden="true">{{data:text-content-2}}</span><span aria-hidden="true">{{data:text-content-2}}</span>
             </button>
@@ -111,14 +111,9 @@
                 <button type="button" class="feedback-filter" data-feedback-filter="suggestion" aria-pressed="false">{{data:text-sugestoes}}</button>
             </div>
 
-            <!--
-                Cada artigo representa uma iniciativa gerida futuramente pelo painel administrativo.
-                data-feedback-embed-url: URL de incorporação do Google Forms (/viewform?embedded=true).
-                data-feedback-form-url: URL pública do formulário, usada para abertura externa.
-                Manter os dois atributos vazios enquanto a iniciativa for apenas demonstrativa.
-            -->
+            <!-- As URLs dos três formulários são definidas em data/pages/public/feedback.js. -->
             <div class="feedbacks-grid" id="feedbacks-grid" data-admin-collection="feedback-campaigns">
-                <article class="feedback-campaign-card feedback-campaign-featured" data-feedback-card data-feedback-id="conteudos" data-feedback-type="survey" data-feedback-embed-url="" data-feedback-form-url="">
+                <article class="feedback-campaign-card feedback-campaign-featured" data-feedback-card data-feedback-id="conteudos" data-feedback-type="survey" data-feedback-embed-url="{{data:text-incorporacao-conteudos}}" data-feedback-form-url="{{data:text-formulario-conteudos}}">
                     <div class="feedback-campaign-art campaign-art-survey" aria-hidden="true">
                         <span class="campaign-art-index">{{data:text-inquerito}}</span>
                         <span class="campaign-art-question">{{data:text-o-que}}<br>{{data:text-queres}}<br><em>{{data:text-ver-por-aqui}}</em></span>
@@ -132,7 +127,7 @@
                     </div>
                 </article>
 
-                <article class="feedback-campaign-card" data-feedback-card data-feedback-id="projetos" data-feedback-type="opinion" data-feedback-embed-url="" data-feedback-form-url="">
+                <article class="feedback-campaign-card" data-feedback-card data-feedback-id="projetos" data-feedback-type="opinion" data-feedback-embed-url="{{data:text-incorporacao-projetos}}" data-feedback-form-url="{{data:text-formulario-projetos}}">
                     <div class="feedback-campaign-art campaign-art-opinion" aria-hidden="true">
                         <span class="campaign-art-index">{{data:text-opiniao}}</span>
                         <span class="campaign-art-question">{{data:text-ideias}}<br>{{data:text-em}}<em>{{data:text-avaliacao}}</em></span>
@@ -146,7 +141,7 @@
                     </div>
                 </article>
 
-                <article class="feedback-campaign-card" data-feedback-card data-feedback-id="sugestoes" data-feedback-type="suggestion" data-feedback-embed-url="" data-feedback-form-url="">
+                <article class="feedback-campaign-card" data-feedback-card data-feedback-id="sugestoes" data-feedback-type="suggestion" data-feedback-embed-url="{{data:text-incorporacao-sugestoes}}" data-feedback-form-url="{{data:text-formulario-sugestoes}}">
                     <div class="feedback-campaign-art campaign-art-suggestion" aria-hidden="true">
                         <span class="campaign-art-index">{{data:text-sugestoes-2}}</span>
                         <span class="campaign-art-question">{{data:text-a-proxima}}<br>{{data:text-ideia-pode}}<br><em>{{data:text-ser-tua}}</em></span>
@@ -206,7 +201,7 @@
             <a href="./contact.html" data-swup-animation="overlay">{{data:text-contacto}}</a>
         </nav>
         <nav class="feedbacks-footer-social" aria-label="Redes sociais">
-            <a href="https://threads.com/sle.y.dex" target="_blank" rel="noopener noreferrer"><i class="bi bi-threads" aria-hidden="true"></i>Threads</a>
+            <a href="https://threads.net/@sle.y.dex" target="_blank" rel="noopener noreferrer"><i class="bi bi-threads" aria-hidden="true"></i>Threads</a>
             <a href="https://instagram.com/sle.y.dex" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram" aria-hidden="true"></i>Instagram</a>
             <a href="https://facebook.com/sleydex.slx" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook" aria-hidden="true"></i>Facebook</a>
         </nav>

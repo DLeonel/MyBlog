@@ -1,4 +1,6 @@
 /** Interações exclusivas da página inicial. */
+import articleCatalog from "../../data/articles/index.js";
+
 export function initHomePage() {
   const storiesList = document.querySelector("#stories-list");
   const overlay = document.querySelector("#story-overlay");
@@ -15,12 +17,198 @@ export function initHomePage() {
   const previousButton = document.querySelector("#story-previous");
   const nextButton = document.querySelector("#story-next");
   const closeButton = document.querySelector("#story-close");
+  const mediaFrame = document.querySelector("#story-media-frame");
+  const profileNameText = document.querySelector(".profile-name-text");
+  const profileCursor = document.querySelector(".profile-cursor");
+  const roleList = document.querySelector(".profile-roles");
+  const profileDescription = document.querySelector("#profile-description");
+  const roleAnnouncement = document.querySelector("#profile-role-announcement");
+  const motionToggle = document.querySelector("#profile-motion-toggle");
 
   if (
     !storiesList || !overlay || !viewer || !viewerImage || !viewerVideo ||
     !viewerText || !viewerTitle || !viewerDescription || !viewerPosition ||
-    !thumbnails || !previousButton || !nextButton
+    !thumbnails || !previousButton || !nextButton || !mediaFrame
   ) return;
+
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const profileTimers = new Set();
+  const statisticsFrames = new Set();
+  let profileStopped = false;
+  const profileRoles = roleList ? Array.from(roleList.querySelectorAll("li")) : [];
+  const fullName = profileNameText?.textContent || "";
+  const summaryDescription = profileDescription?.textContent.trim() || "";
+
+  const delay = (duration) => new Promise((resolve) => {
+    const timer = window.setTimeout(() => {
+      profileTimers.delete(timer);
+      resolve();
+    }, duration);
+    profileTimers.add(timer);
+  });
+
+  const finishProfilePresentation = () => {
+    if (roleList) {
+      roleList.removeAttribute("data-presentation");
+      profileRoles.forEach((role) => {
+        role.classList.remove("is-current");
+        role.removeAttribute("aria-hidden");
+      });
+    }
+    if (profileDescription) profileDescription.textContent = summaryDescription;
+    if (roleAnnouncement) roleAnnouncement.textContent = "";
+    profileCursor?.classList.remove("is-blinking");
+    if (motionToggle) motionToggle.hidden = true;
+  };
+
+  const stopProfilePresentation = () => {
+    profileStopped = true;
+    profileTimers.forEach((timer) => window.clearTimeout(timer));
+    profileTimers.clear();
+    if (profileNameText) profileNameText.textContent = fullName;
+    finishProfilePresentation();
+  };
+
+  const typeText = async (element, text, interval) => {
+    element.textContent = "";
+    for (let index = 0; index < text.length && !profileStopped; index += 1) {
+      element.textContent = text.slice(0, index + 1);
+      await delay(interval);
+    }
+  };
+
+  const eraseText = async (element, interval) => {
+    while (element.textContent.length && !profileStopped) {
+      element.textContent = element.textContent.slice(0, -1);
+      await delay(interval);
+    }
+  };
+
+  const presentRoles = async () => {
+    if (!roleList || !profileDescription || profileRoles.length !== 3 || motionQuery.matches) {
+      finishProfilePresentation();
+      return;
+    }
+
+    roleList.dataset.presentation = "single";
+    if (motionToggle) motionToggle.hidden = false;
+
+    for (let index = 0; index < profileRoles.length && !profileStopped; index += 1) {
+      const startedAt = performance.now();
+      const activeRole = profileRoles[index];
+      profileRoles.forEach((role, roleIndex) => {
+        role.classList.toggle("is-current", roleIndex === index);
+        role.setAttribute("aria-hidden", String(roleIndex !== index));
+      });
+      await typeText(profileDescription, activeRole.dataset.roleDescription || "", 22);
+      if (profileStopped) return;
+      if (roleAnnouncement) {
+        const label = activeRole.querySelector(".profile-role-label")?.textContent.trim() || "";
+        roleAnnouncement.textContent = `${label}. ${activeRole.dataset.roleDescription || ""}`;
+      }
+      await delay(Math.max(0, 4800 - (performance.now() - startedAt)));
+      await eraseText(profileDescription, 22);
+      if (profileStopped) return;
+      await delay(Math.max(0, 7000 - (performance.now() - startedAt)));
+    }
+
+    if (!profileStopped) finishProfilePresentation();
+  };
+
+  const typeProfileName = async () => {
+    if (!profileNameText || !profileCursor || motionQuery.matches) {
+      finishProfilePresentation();
+      return;
+    }
+
+    profileNameText.textContent = "";
+    profileCursor.classList.add("is-blinking");
+    if (motionToggle) motionToggle.hidden = false;
+    for (let index = 0; index < fullName.length && !profileStopped; index += 1) {
+      profileNameText.textContent = fullName.slice(0, index + 1);
+      await delay(65);
+    }
+    if (!profileStopped) {
+      profileCursor.classList.remove("is-blinking");
+    }
+  };
+
+  const statisticElements = Array.from(document.querySelectorAll("[data-stat-count]"));
+  const renderStatistic = (element) => {
+    const target = element.dataset.adminField === "articles-count"
+      ? articleCatalog.length
+      : Number(element.dataset.statCount);
+    const item = element.closest(".statistic-item");
+    if (!Number.isSafeInteger(target) || target < 0) {
+      console.error("Valor de estatística inválido:", element.dataset.statCount);
+      return;
+    }
+    item?.classList.add("is-counted");
+
+    if (target === 0) {
+      const icon = document.createElement("i");
+      icon.className = "bi bi-hourglass-split statistic-preparing-icon";
+      icon.setAttribute("aria-hidden", "true");
+      const label = document.createElement("span");
+      label.className = "visually-hidden";
+      label.textContent = "Em preparação";
+      element.replaceChildren(icon, label);
+      element.setAttribute("aria-label", "Em preparação");
+      return;
+    }
+
+    const renderValue = (value) => {
+      element.textContent = new Intl.NumberFormat("pt-PT").format(value);
+    };
+    if (motionQuery.matches) {
+      renderValue(target);
+      return;
+    }
+
+    const start = performance.now();
+    const animateCount = (now) => {
+      const progress = Math.min((now - start) / 850, 1);
+      renderValue(Math.round(target * (1 - (1 - progress) ** 3)));
+      if (progress < 1) {
+        const frame = window.requestAnimationFrame(animateCount);
+        statisticsFrames.add(frame);
+      } else {
+        statisticsFrames.clear();
+      }
+    };
+    const frame = window.requestAnimationFrame(animateCount);
+    statisticsFrames.add(frame);
+  };
+
+  const pendingStatistics = statisticElements.filter((element) => Number(element.dataset.statCount) > 0);
+  statisticElements
+    .filter((element) => Number(element.dataset.statCount) === 0)
+    .forEach(renderStatistic);
+
+  let statisticsObserver;
+  if (pendingStatistics.length && "IntersectionObserver" in window) {
+    statisticsObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        statisticsObserver.unobserve(entry.target);
+        renderStatistic(entry.target);
+      });
+    }, { threshold: 0.35 });
+    pendingStatistics.forEach((element) => statisticsObserver.observe(element));
+  } else {
+    pendingStatistics.forEach(renderStatistic);
+  }
+
+  motionToggle?.addEventListener("click", stopProfilePresentation);
+  if (!motionQuery.matches && roleList && profileRoles.length === 3) {
+    roleList.dataset.presentation = "single";
+    profileRoles.forEach((role, index) => {
+      role.classList.toggle("is-current", index === 0);
+      role.setAttribute("aria-hidden", String(index !== 0));
+    });
+  }
+  void presentRoles();
+  void typeProfileName();
 
   const maxStoriesPerCollection = 7;
   let activeItems = [];
@@ -80,6 +268,7 @@ export function initHomePage() {
       button.setAttribute("aria-label", `Abrir história ${index + 1}: ${item.title}`);
 
       preview.className = "story-thumbnail-preview";
+      preview.setAttribute("aria-hidden", "true");
       if (item.type === "image") {
         const image = document.createElement("img");
         image.src = item.src;
@@ -128,6 +317,9 @@ export function initHomePage() {
 
     viewerText.textContent = item.type === "text" ? item.description : "";
     viewerTitle.textContent = item.title || `História ${index + 1}`;
+    mediaFrame.setAttribute("aria-label", item.title
+      ? `${item.title}. Toca no lado esquerdo para recuar ou no direito para avançar.`
+      : "Conteúdo da história selecionada. Toca para avançar ou recuar.");
     viewerDescription.textContent = item.description;
     viewerDescription.hidden = !item.description || item.type === "text";
     viewerPosition.textContent = `História ${index + 1} de ${activeItems.length}`;
@@ -204,6 +396,44 @@ export function initHomePage() {
 
   const handlePrevious = () => showStory(activeIndex - 1);
   const handleNext = () => showStory(activeIndex + 1);
+  let pointerStart = null;
+
+  const handlePointerDown = (event) => {
+    if (
+      window.matchMedia("(min-width: 925px)").matches ||
+      !(event.target instanceof Element) ||
+      !mediaFrame.contains(event.target) ||
+      event.target.closest("button")
+    ) return;
+    pointerStart = { x: event.clientX, y: event.clientY, type: event.pointerType };
+  };
+
+  const handlePointerUp = (event) => {
+    if (!pointerStart || !(event.target instanceof Element) || !mediaFrame.contains(event.target)) {
+      pointerStart = null;
+      return;
+    }
+
+    const start = pointerStart;
+    pointerStart = null;
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      if (deltaX < 0) handleNext();
+      else handlePrevious();
+      return;
+    }
+
+    if (start.type !== "touch" || Math.abs(deltaX) > 8 || Math.abs(deltaY) > 8) return;
+    if (viewerVideo.hidden) {
+      if (start.x < mediaFrame.getBoundingClientRect().left + mediaFrame.clientWidth / 2) {
+        handlePrevious();
+      } else {
+        handleNext();
+      }
+    }
+  };
+  const handlePointerCancel = () => { pointerStart = null; };
 
   const handleKeydown = (event) => {
     if (viewer.classList.contains("is-hidden")) return;
@@ -217,9 +447,9 @@ export function initHomePage() {
       event.preventDefault();
       showStory(activeIndex + 1);
     } else if (event.key === "Tab") {
-      const focusableElements = Array.from(
-        viewer.querySelectorAll("button:not([disabled])")
-      );
+      const focusableElements = Array.from(viewer.querySelectorAll(
+        "button:not([disabled]), [tabindex='0'], video[controls]"
+      )).filter((element) => element.getClientRects().length > 0);
       const first = focusableElements[0];
       const last = focusableElements[focusableElements.length - 1];
       if (event.shiftKey && document.activeElement === first) {
@@ -238,9 +468,19 @@ export function initHomePage() {
   closeButton?.addEventListener("click", closeStory);
   previousButton.addEventListener("click", handlePrevious);
   nextButton.addEventListener("click", handleNext);
+  mediaFrame.addEventListener("pointerdown", handlePointerDown);
+  mediaFrame.addEventListener("pointerup", handlePointerUp);
+  mediaFrame.addEventListener("pointercancel", handlePointerCancel);
   document.addEventListener("keydown", handleKeydown);
 
   return () => {
+    profileStopped = true;
+    profileTimers.forEach((timer) => window.clearTimeout(timer));
+    profileTimers.clear();
+    statisticsObserver?.disconnect();
+    statisticsFrames.forEach((frame) => window.cancelAnimationFrame(frame));
+    statisticsFrames.clear();
+    motionToggle?.removeEventListener("click", stopProfilePresentation);
     if (!viewer.classList.contains("is-hidden")) closeStory(false);
     storiesList.removeEventListener("click", handleStoriesClick);
     viewer.removeEventListener("click", handleViewerClick);
@@ -248,6 +488,9 @@ export function initHomePage() {
     closeButton?.removeEventListener("click", closeStory);
     previousButton.removeEventListener("click", handlePrevious);
     nextButton.removeEventListener("click", handleNext);
+    mediaFrame.removeEventListener("pointerdown", handlePointerDown);
+    mediaFrame.removeEventListener("pointerup", handlePointerUp);
+    mediaFrame.removeEventListener("pointercancel", handlePointerCancel);
     document.removeEventListener("keydown", handleKeydown);
   };
 }

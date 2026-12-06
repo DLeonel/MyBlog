@@ -1,7 +1,8 @@
 export default {
   "text-width-device-width-initial-scale-1-0": "width=device-width, initial-scale=1.0",
   "text-entra-em-contacto-com-sleydex-por-email-whatsapp": "Entra em contacto com Sleydex por email, WhatsApp, Facebook ou Instagram. Partilha uma ideia, uma pergunta ou uma proposta de colaboração.",
-  "text-fale-comigo-sleydex": "Fale comigo | Sleydex",
+  "text-fale-comigo-sleydex": "Contacto | Sleydex",
+  "text-contact-email": "sleydexslx@gmail.com",
   "text-sleydex-pagina-inicial": "Sleydex — página inicial",
   "text-sleydex": "Sleydex",
   "text-content": ".",

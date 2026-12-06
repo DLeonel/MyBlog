@@ -73,6 +73,12 @@ export function initFeedbacksPage() {
     const formUrl = card.dataset.feedbackFormUrl?.trim() || "";
     const hasEmbed = isGoogleFormsUrl(embedUrl);
     const hasExternalForm = isGoogleFormsUrl(formUrl);
+    if (embedUrl && !hasEmbed) {
+      console.error(`URL de incorporação inválido para o formulário "${card.dataset.feedbackId}".`);
+    }
+    if (formUrl && !hasExternalForm) {
+      console.error(`URL pública inválida para o formulário "${card.dataset.feedbackId}".`);
+    }
 
     if (hasEmbed) {
       const url = new URL(embedUrl);

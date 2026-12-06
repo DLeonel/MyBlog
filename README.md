@@ -54,6 +54,8 @@ frontend/
 ├── src/
 │   ├── assets/        # Imagens, ícones e fontes
 │   ├── components/    # Fragmentos HTML partilhados
+│   ├── data/
+│   │   └── articles/  # Artigos individuais e catálogo ordenado
 │   ├── javascript/
 │   │   ├── actions/   # Entradas da aplicação e tema
 │   │   ├── core/      # Navegação e funcionalidades comuns
@@ -73,6 +75,8 @@ frontend/
 
 Os módulos em `data/pages/public` e `data/pages/admin` espelham as páginas correspondentes em `src/pages`. Os templates mantêm a estrutura semântica; textos, rótulos e metadados são armazenados nos módulos e inseridos durante o build. Assim, os ficheiros em `dist/` já contêm o conteúdo completo e podem ser indexados sem renderização no cliente.
 
+Cada artigo é um objeto JavaScript independente em `src/data/articles/`, com metadados e secções/blocos pela ordem de leitura. Para publicar outro artigo, cria um ficheiro seguindo os objetos existentes e regista-o em `src/data/articles/index.js`; a página de artigos gera os cartões e apresenta o conteúdo no modelo indicado pelo artigo.
+
 O projeto não tem uma API/backend executável configurada; a sessão de autenticação no navegador é apenas uma demonstração e não deve ser usada como controlo de acesso em produção.
 
 ## 4. Executar localmente
@@ -80,12 +84,27 @@ O projeto não tem uma API/backend executável configurada; a sessão de autenti
 Instala as dependências, gera as páginas estáticas e inicia um servidor HTTP:
 
 ```powershell
-npm --prefix frontend install
+npm --prefix frontend ci
 npm --prefix frontend run build
 python -m http.server 8000 --directory frontend/dist
 ```
 
 Abre `http://localhost:8000/pages/public/index.html`. Os slugs públicos e administrativos são minúsculos e descritivos, por exemplo `pages/public/about.html` e `pages/admin/dashboard.html`. O build valida os módulos de dados e falha se encontrar chaves em falta, não utilizadas ou marcadores sem resolução. O diretório `dist/` inclui apenas as dependências necessárias no navegador e pode ser publicado como site estático autónomo.
+
+Para produção, publica o conteúdo de `frontend/dist/` na raiz do alojamento. O `index.html` dessa pasta encaminha a raiz para a página inicial. Mantém o `node_modules/` gerado dentro de `dist/`: contém apenas os ficheiros de browser necessários e faz parte do site estático; não substitui nem deve ser combinado com as dependências de desenvolvimento em `frontend/node_modules/`.
+
+### Configuração dos formulários e contacto
+
+Os cartões da página de feedback aceitam formulários públicos do Google Forms. Antes de publicar, define em `frontend/data/pages/public/feedback.js` os pares `text-incorporacao-*` e `text-formulario-*` com os URLs públicos de cada iniciativa (`https://docs.google.com/forms/d/e/ID/viewform`). O URL de incorporação é carregado no diálogo e o URL público fica disponível para abrir noutra página. Enquanto estiverem vazios, a iniciativa permanece sem formulário.
+
+O campo `text-contact-email` em `frontend/data/pages/public/contact.js` está configurado com o destinatário de contacto fornecido; substitui-o se necessário. O envio usa o cliente de email do visitante (`mailto:`), não um serviço de envio no servidor.
+
+### Verificação antes de publicar
+
+1. Executa `npm --prefix frontend ci` e `npm --prefix frontend run build`.
+2. Serve `frontend/dist/` por HTTP e verifica `/`, páginas públicas, imagens, menu móvel, stories, leitura de artigos e links de contacto.
+3. Configura os URLs dos formulários e o destinatário de email antes de anunciar essas funcionalidades.
+4. A autenticação atual é apenas uma demonstração no navegador; não publiques dados privados nem uses a área administrativa como controlo de acesso até existir um backend com autenticação e autorização reais.
 
 ---
 

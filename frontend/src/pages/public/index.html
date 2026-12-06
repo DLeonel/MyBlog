@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="{{data:text-width-device-width-initial-scale-1-0}}">
     <meta name="description" content="{{data:text-conhece-o-universo-de-sleyex-tecnologia-escrita}}">
-    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../assets/icons/favicon.png" type="image/png">
     <link rel="stylesheet" href="../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../../styles/base/index.css">
     <link rel="stylesheet" href="../../styles/pages/public/site.css">
@@ -31,19 +31,19 @@
     <header class="site-header" id="site-header">
                     <nav class="nav-destop" data id="nav-desktop" aria-label="{{data:text-navegacao-do-site}}">
                         <ul id="container-menu-dekstop">
-                            <li><a href="./index.html" data-swup-animation="circle" aria-current="page"><i class="bi-house" aria-hidden="false"></i><span
+                            <li><a href="./index.html" data-swup-animation="circle" aria-current="page"><i class="bi-house-door" aria-hidden="true"></i><span
                                          class="container">{{data:text-inicio}}</span></a></li>
-                            <li><a href="./projects.html" data-swup-animation="circle"><i class="bi-file" aria-hidden="false"></i><span
+                            <li><a href="./projects.html" data-swup-animation="circle"><i class="bi-kanban" aria-hidden="true"></i><span
                                          class="container">{{data:text-projetos}}</span></a></li>
                             <li><a href="./articles.html" data-swup-animation="circle"><i class="bi-journal-text"
-                                         aria-hidden="false"></i><span class="container">{{data:text-artigos}}</span></a></li>
-                            <li><a href="./about.html" data-swup-animation="circle"><i class="bi-person" aria-hidden="false"></i><span
+                                         aria-hidden="true"></i><span class="container">{{data:text-artigos}}</span></a></li>
+                            <li><a href="./about.html" data-swup-animation="circle"><i class="bi-person-vcard" aria-hidden="true"></i><span
                                          class="container">{{data:text-sobre-mim}}</span></a>
                             </li>
-                            <li><a href="./feedback.html" data-swup-animation="circle"><i class="bi-person" aria-hidden="false"></i><span
+                            <li><a href="./feedback.html" data-swup-animation="circle"><i class="bi-chat-square-heart" aria-hidden="true"></i><span
                                          class="container">{{data:text-feedbacks}}</span></a>
                             </li>
-                            <li><a href="./contact.html" data-swup-animation="circle"><i class="bi-chat-dots" aria-hidden="false"></i><span
+                            <li><a href="./contact.html" data-swup-animation="circle"><i class="bi-chat-dots" aria-hidden="true"></i><span
                                          class="container">{{data:text-fale-comigo}}</span></a></li>
                         </ul>
                     </nav>
@@ -52,7 +52,7 @@
             <button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="{{data:text-alternar-tema}}" aria-pressed="false">
                 <i class="bi bi-brightness-high" aria-hidden="true" id="theme-icon"></i>
             </button>
-            <button type="button" class="icon-button profile-user" id="user-auth" aria-label="{{data:text-perfil-do-usuario}}"><i class="bi bi-person"></i></button>
+            <button type="button" class="icon-button profile-user" id="user-auth" aria-label="{{data:text-perfil-do-usuario}}"><i class="bi bi-person" aria-hidden="true"></i></button>
             <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="{{data:text-abrir-menu}}" aria-controls="site-menu" aria-expanded="false">
                 <span aria-hidden="true">{{data:text-content}}</span><span aria-hidden="true">{{data:text-content}}</span>
             </button>
@@ -70,14 +70,16 @@
         <section class="home-introduction" aria-labelledby="profile-name">
             <div class="section-handle" aria-hidden="true"></div>
             <div class="profile-summary" id="profile-summary">
-                <p class="eyebrow">{{data:text-oii-seja-bem-vindo}}</p>
-                <h1 class="profile-name" id="profile-name">{{data:text-eu-sou-sleydex}}<i class="bi bi-check-circle-fill" aria-label="{{data:text-perfil-verificado}}"></i></h1>
+                <p class="eyebrow profile-greeting">{{data:text-oii-seja-bem-vindo}}</p>
+                <h1 class="profile-name" id="profile-name" aria-label="{{data:text-eu-sou-sleydex}}"><span class="profile-name-text" aria-hidden="true">{{data:text-eu-sou-sleydex}}</span><span class="profile-cursor" aria-hidden="true"></span><i class="bi bi-check-circle-fill" aria-hidden="true"></i></h1>
                 <ul class="profile-roles" aria-label="{{data:text-areas-de-interesse}}">
-                    <li><i class="bi bi-code-slash" aria-hidden="true"></i>{{data:text-desenvolvedor}}</li>
-                    <li><i class="bi bi-book" aria-hidden="true"></i>{{data:text-escritor-em-formacao}}</li>
-                    <li><i class="bi bi-compass" aria-hidden="true"></i>{{data:text-empreendedor}}</li>
+                    <li data-role-description="{{data:text-descricao-desenvolvedor}}"><i class="bi bi-code-slash" aria-hidden="true"></i><span class="profile-role-label">{{data:text-desenvolvedor}}</span></li>
+                    <li data-role-description="{{data:text-descricao-escritor}}"><i class="bi bi-book" aria-hidden="true"></i><span class="profile-role-label">{{data:text-escritor-em-formacao}}</span></li>
+                    <li data-role-description="{{data:text-descricao-empreendedor}}"><i class="bi bi-lightbulb" aria-hidden="true"></i><span class="profile-role-label">{{data:text-empreendedor}}</span></li>
                 </ul>
                 <p class="profile-description" id="profile-description">{{data:text-acredito-no-poder-das-ideias-quando-encontram-di}}</p>
+                <p class="visually-hidden" id="profile-role-announcement" aria-live="polite"></p>
+                <button class="profile-motion-toggle" id="profile-motion-toggle" type="button" hidden>{{data:text-parar-animacao}}</button>
                 <div class="profile-actions">
                     <a class="text-link" href="./about.html">{{data:text-conhece-a-minha-historia}}<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
                     <a class="text-link" href="./projects.html">{{data:text-explora-os-meus-projetos}}<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
@@ -87,15 +89,15 @@
             <dl class="profile-statistics" aria-label="{{data:text-estatisticas-do-blog}}">
                 <div class="statistic-item">
                     <dt>{{data:text-artigos}}</dt>
-                    <dd class="statistic-value" data-admin-field="articles-count">{{data:text-132}}</dd>
+                    <dd class="statistic-value" data-admin-field="articles-count" data-stat-count="2">{{data:text-132}}</dd>
                 </div>
                 <div class="statistic-item">
                     <dt>{{data:text-leitores}}</dt>
-                    <dd class="statistic-value" data-admin-field="readers-count">{{data:text-12k}}</dd>
+                    <dd class="statistic-value" data-admin-field="readers-count" data-stat-count="0">{{data:text-12k}}</dd>
                 </div>
                 <div class="statistic-item">
                     <dt>{{data:text-projetos}}</dt>
-                    <dd class="statistic-value" data-admin-field="projects-count">{{data:text-59}}</dd>
+                    <dd class="statistic-value" data-admin-field="projects-count" data-stat-count="4">{{data:text-59}}</dd>
                 </div>
             </dl>
 
@@ -161,7 +163,7 @@
                 <li class="featured-card" data-feature-id="feature-01">
                     <a href="./articles.html" class="featured-trigger" data-swup-animation="circle">
                         <figure class="featured-media">
-                            <img src="../../assets/img/img1.png" alt="{{data:text-destaque-sobre-pensamentos-e-conhecimento}}" loading="lazy"
+                            <img src="../../assets/img/bg-articles.jpg" alt="{{data:text-destaque-sobre-pensamentos-e-conhecimento}}" loading="lazy"
                                  data-feature-image>
                             <figcaption>{{data:text-literatura-e-conhecimento}}</figcaption>
                         </figure>
@@ -182,7 +184,7 @@
                 <li class="featured-card" data-feature-id="feature-02">
                     <a href="./projects.html" class="featured-trigger" data-swup-animation="circle">
                         <figure class="featured-media">
-                            <img src="../../assets/img/img1.png" alt="{{data:text-destaque-sobre-projetos-e-desenvolvimento}}" loading="lazy"
+                            <img src="../../assets/img/bg-project.jpg" alt="{{data:text-destaque-sobre-projetos-e-desenvolvimento}}" loading="lazy"
                                  data-feature-image>
                             <figcaption>{{data:text-criacao-e-desenvolvimento}}</figcaption>
                         </figure>
@@ -203,7 +205,7 @@
                 <li class="featured-card" data-feature-id="feature-03">
                     <a href="./contact.html" class="featured-trigger">
                         <figure class="featured-media">
-                            <img src="../../assets/img/img1.png" alt="{{data:text-destaque-sobre-conversas-e-colaboracao}}" loading="lazy" data-feature-image>
+                            <img src="../../assets/img/contact.jpg" alt="{{data:text-destaque-sobre-conversas-e-colaboracao}}" loading="lazy" data-feature-image>
                             <figcaption>{{data:text-comunicacao-e-colaboracao}}</figcaption>
                         </figure>
         
@@ -228,7 +230,7 @@
         <button type="button" class="story-close" id="story-close" aria-label="{{data:text-fechar-historia}}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
         <div class="story-stage">
             <button type="button" class="story-step" id="story-previous" aria-label="{{data:text-historia-anterior}}"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
-            <div class="story-media-frame">
+            <div class="story-media-frame" id="story-media-frame" role="group" tabindex="0" aria-label="{{data:text-conteudo-da-historia-selecionada}}">
                 <img src="" alt="" id="story-image" hidden>
                 <video id="story-video" controls playsinline hidden></video>
                 <p class="story-text" id="story-text" hidden></p>
@@ -238,14 +240,34 @@
         <div class="story-content" id="story-content">
             <h1 class="story-title" id="story-title">{{data:text-construindo-a-minha-jornada}}</h1>
             <p class="story-position" id="story-position" aria-live="polite"></p>
-            <div class="story-links" id="story-links" data-admin-field="story-links">
-                <a herf><i class="bi bi-google-play"></i>{{data:text-baixar-game}}</a>
-                <a herf><i class="bi bi-apple"></i>{{data:text-baixar-game}}</a>
-            </div>
-            <p id="story-description">{{data:text-lorem-ipsum-dolor-sit-amet-consectetur-adipisici}}</p>
+            <div class="story-links" id="story-links" data-admin-field="story-links"></div>
+            <div class="story-description-slot"><p id="story-description">{{data:text-lorem-ipsum-dolor-sit-amet-consectetur-adipisici}}</p></div>
         </div>
         <ol class="story-thumbnails" id="story-thumbnails" aria-label="{{data:text-historias-desta-colecao}}"></ol>
     </section>
     </main>
+
+    <footer class="feedbacks-footer home-footer" id="site-footer" role="contentinfo">
+        <div class="feedbacks-footer-intro">
+            <a class="feedbacks-footer-brand" href="./index.html" aria-label="{{data:text-sleydex-pagina-inicial}}">
+                <img src="../../assets/icons/logotipo.png" alt="{{data:text-logotipo-sleydex}}">
+            </a>
+            <p>{{data:text-um-pouco-do-que-escrevo-desenvolvo-e-partilho}}</p>
+        </div>
+        <nav aria-label="{{data:text-navegacao-do-rodape}}">
+            <a href="./index.html">{{data:text-inicio}}</a>
+            <a href="./articles.html">{{data:text-artigos}}</a>
+            <a href="./projects.html">{{data:text-projetos}}</a>
+            <a href="./about.html">{{data:text-sobre-mim}}</a>
+            <a href="./feedback.html">{{data:text-feedbacks}}</a>
+            <a href="./contact.html">{{data:text-contacto}}</a>
+        </nav>
+        <nav class="feedbacks-footer-social" aria-label="{{data:text-redes-sociais}}">
+            <a href="https://threads.net/@sle.y.dex" target="_blank" rel="noopener noreferrer"><i class="bi bi-threads" aria-hidden="true"></i>Threads</a>
+            <a href="https://instagram.com/sle.y.dex" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram" aria-hidden="true"></i>Instagram</a>
+            <a href="https://facebook.com/sleydex.slx" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook" aria-hidden="true"></i>Facebook</a>
+        </nav>
+        <small>{{data:text-copyright}}<span data-admin-field="copyright-year">{{data:text-2026}}</span>{{data:text-sleydex-todos-os-direitos-reservados}}</small>
+    </footer>
 </body>
 </html>

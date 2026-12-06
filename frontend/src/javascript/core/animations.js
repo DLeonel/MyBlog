@@ -4,7 +4,11 @@ const cardSelector = [
   ".feedbacks-principle",
   ".contact-channel",
   ".article-empty-state",
-  ".article-social-comment"
+  ".article-social-comment",
+  ".story-card",
+  ".featured-card",
+  ".statistic-item",
+  ".box-articles > [data-article-card]"
 ].join(", ");
 
 const headingSelector = [
@@ -13,17 +17,85 @@ const headingSelector = [
   ".article-related > h2",
   ".feedbacks-section-heading h2",
   ".contact-panel-heading h3",
-  ".project-card-title"
+  ".project-card-title",
+  ".home-stories .section-heading",
+  ".home-featured .section-heading"
+].join(", ");
+
+const reversibleSelector = [
+  ".article-reader [data-template] .body-article :is(p, h2, h3, blockquote, pre)",
+  ".article-reader [data-template] > .text-introdutorio"
 ].join(", ");
 
 export function initPageAnimations() {
   let destroyed = false;
   let observer;
+  let mutationObserver;
   let gsap;
   const animations = [];
+  const pendingElements = new Set();
+  const selector = `${cardSelector}, ${headingSelector}, ${reversibleSelector}`;
 
-  const animate = (element) => {
-    if (destroyed || !gsap || element.dataset.motionAnimated === "true") return;
+  const observeElement = (element) => {
+    if (observer) {
+      observer.observe(element);
+    } else if (gsap && !("IntersectionObserver" in window)) {
+      animate(element);
+    } else {
+      pendingElements.add(element);
+    }
+  };
+
+  const inspectNode = (node, callback) => {
+    if (!(node instanceof Element)) return;
+    if (node.matches(selector)) callback(node);
+    node.querySelectorAll(selector).forEach(callback);
+  };
+
+  if ("MutationObserver" in window) {
+    mutationObserver = new MutationObserver((records) => {
+      records.forEach((record) => {
+        record.removedNodes.forEach((node) => inspectNode(node, (element) => observer?.unobserve(element)));
+        record.addedNodes.forEach((node) => inspectNode(node, observeElement));
+      });
+    });
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
+  const animate = (element, entering = true) => {
+    if (destroyed || !gsap) return;
+
+    if (element.matches(reversibleSelector)) {
+      if (!entering && element.dataset.motionSeen !== "true") return;
+      gsap.killTweensOf(element);
+      if (entering) {
+        element.dataset.motionSeen = "true";
+        const tween = gsap.fromTo(
+          element,
+          { autoAlpha: 0, y: 14 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.38,
+            ease: "power2.out",
+            clearProps: "transform,opacity,visibility"
+          }
+        );
+        animations.push(tween);
+      } else {
+        const tween = gsap.to(element, {
+          autoAlpha: 0,
+          y: 8,
+          duration: 0.24,
+          ease: "power1.in",
+          overwrite: true
+        });
+        animations.push(tween);
+      }
+      return;
+    }
+
+    if (!entering || element.dataset.motionAnimated === "true") return;
     element.dataset.motionAnimated = "true";
 
     if (element.matches(headingSelector)) {
@@ -67,9 +139,11 @@ export function initPageAnimations() {
       if (destroyed || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap = gsapInstance;
 
-      const elements = [...document.querySelectorAll(`${cardSelector}, ${headingSelector}`)]
-        .filter((element) => !element.closest("[data-template]"));
-      if (!elements.length) return;
+      const elements = new Set([
+        ...document.querySelectorAll(selector),
+        ...pendingElements
+      ]);
+      pendingElements.clear();
 
       if (!("IntersectionObserver" in window)) {
         elements.forEach(animate);
@@ -78,13 +152,16 @@ export function initPageAnimations() {
 
       observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          observer.unobserve(entry.target);
-          animate(entry.target);
+          if (entry.isIntersecting) {
+            if (!entry.target.matches(reversibleSelector)) observer.unobserve(entry.target);
+            animate(entry.target, true);
+          } else {
+            animate(entry.target, false);
+          }
         });
       }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
 
-      elements.forEach((element) => observer.observe(element));
+      elements.forEach(observeElement);
     })
     .catch((error) => {
       console.error("Não foi possível carregar as animações de entrada.", error);
@@ -93,6 +170,7 @@ export function initPageAnimations() {
   return () => {
     destroyed = true;
     observer?.disconnect();
+    mutationObserver?.disconnect();
     animations.forEach((animation) => animation.kill());
   };
 }

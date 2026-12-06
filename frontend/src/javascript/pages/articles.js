@@ -1,4 +1,6 @@
 /** Interações exclusivas da página de artigos. */
+import articleCatalog from "../../data/articles/index.js";
+
 export function initArticlesPage({ refreshCategoryOnly = false } = {}) {
   const categoryNav = document.querySelector("#article-category-nav");
   const articleListing = document.querySelector("#article-listing");
@@ -22,6 +24,75 @@ export function initArticlesPage({ refreshCategoryOnly = false } = {}) {
 
   if (!categoryNav || !articleListing || !articleReader) return;
 
+  const createArticleCard = (article, panelId) => {
+    const card = document.createElement("div");
+    card.id = `article-${article.id}-${panelId.slice("section-".length)}`;
+    card.dataset.articleCard = "";
+    card.dataset.articleId = article.id;
+    card.dataset.articleTemplate = article.template;
+    card.dataset.articleTitle = article.title;
+    card.dataset.articleSummary = article.summary;
+    card.setAttribute("aria-label", `Ler artigo: ${article.title}`);
+    card.setAttribute("role", "button");
+    card.tabIndex = 0;
+
+    const articleElement = document.createElement("article");
+    const figure = document.createElement("figure");
+    const image = document.createElement("img");
+    image.src = article.cover;
+    image.alt = article.coverAlt;
+    image.loading = "lazy";
+    image.decoding = "async";
+    figure.append(image);
+
+    const titleContainer = document.createElement("div");
+    titleContainer.className = "container-title";
+    const heading = document.createElement("h3");
+    heading.textContent = article.title;
+    titleContainer.append(heading);
+
+    const summary = document.createElement("p");
+    summary.textContent = article.summary;
+
+    const tags = document.createElement("div");
+    tags.className = "article-tags";
+    tags.setAttribute("role", "group");
+    tags.setAttribute("aria-label", "Temas do artigo");
+    article.tags.forEach((tag) => {
+      const tagElement = document.createElement("span");
+      tagElement.textContent = tag;
+      tags.append(tagElement);
+    });
+
+    articleElement.append(figure, titleContainer, summary, tags);
+    card.append(articleElement);
+    return card;
+  };
+
+  const populateArticleCatalog = () => {
+    articleListing.querySelectorAll("[data-article-category]").forEach((panel) => {
+      const articles = articleCatalog.filter((article) => (
+        panel.id === "section-all" || article.category === panel.id.slice("section-".length)
+      ));
+      let cardList = panel.querySelector(".box-articles");
+
+      if (!cardList) {
+        cardList = document.createElement("div");
+        cardList.className = "box-articles";
+        panel.insertBefore(cardList, panel.querySelector(".article-empty-state"));
+      }
+
+      cardList.replaceChildren(...articles.map((article) => createArticleCard(article, panel.id)));
+      const emptyState = panel.querySelector(".article-empty-state");
+      if (emptyState) {
+        const hasArticles = articles.length > 0;
+        emptyState.hidden = hasArticles;
+        emptyState.setAttribute("aria-hidden", String(hasArticles));
+      }
+    });
+  };
+
+  populateArticleCatalog();
   const templates = [...articleReader.querySelectorAll("[data-template]")];
   const cards = [...articleListing.querySelectorAll("[data-article-card]")];
   if (articleViewToggle) articleViewToggle.hidden = cards.length === 0;
@@ -241,6 +312,79 @@ export function initArticlesPage({ refreshCategoryOnly = false } = {}) {
     image.alt = cardImage.alt || `Imagem de capa: ${card.dataset.articleTitle || "artigo"}`;
   };
 
+  const createContentSection = (section, index, idPrefix) => {
+    const sectionElement = document.createElement("section");
+    sectionElement.className = "topico";
+    sectionElement.id = `${idPrefix}-${index + 1}`;
+
+    const heading = document.createElement("h2");
+    heading.className = "subtitle";
+    heading.textContent = section.title;
+    sectionElement.append(heading);
+
+    section.blocks.forEach((block) => {
+      if (block.type === "paragraph") {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = block.text;
+        sectionElement.append(paragraph);
+      } else if (block.type === "code") {
+        const pre = document.createElement("pre");
+        const code = document.createElement("code");
+        code.textContent = block.text;
+        pre.append(code);
+        sectionElement.append(pre);
+      } else {
+        throw new Error(`Tipo de bloco de artigo não suportado: ${block.type}`);
+      }
+    });
+
+    return sectionElement;
+  };
+
+  const renderArticleContent = (template, article) => {
+    const isLearningTemplate = template?.dataset.template === "3";
+    updateText(template, isLearningTemplate ? ".container-header .subtitle" : "#article-subtitle", article.subtitle);
+    updateText(template, isLearningTemplate ? "#learning-reading-time" : "#article-reading-time", article.readingTime);
+    updateText(template, isLearningTemplate ? "#learning-author" : "#article-author", article.author);
+
+    if (isLearningTemplate) {
+      const body = template.querySelector(".learning-body");
+      body?.replaceChildren(...article.sections.map((section, index) => (
+        createContentSection(section, index, "learning-topic")
+      )));
+
+      template.querySelectorAll(".learning-toc a").forEach((link, index) => {
+        const section = article.sections[index];
+        link.hidden = !section;
+        if (section) {
+          link.href = `#learning-topic-${index + 1}`;
+          link.textContent = `${String(index + 1).padStart(2, "0")}. ${section.title}`;
+        }
+      });
+      return;
+    }
+
+    const keyPoints = template?.querySelector(".questions-key");
+    keyPoints?.replaceChildren(...article.sections.map((section, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.topicTarget = `topico-${index + 1}`;
+      button.setAttribute("aria-controls", `topico-${index + 1}`);
+      button.setAttribute("aria-label", `Ir para o tópico: ${section.title}`);
+      button.textContent = section.title;
+      return button;
+    }));
+
+    const body = template?.querySelector(".body-article");
+    const content = article.sections.map((section, index) => (
+      createContentSection(section, index, "topico")
+    ));
+    if (article.closing) {
+      content.push(createContentSection(article.closing, content.length, "topico"));
+    }
+    body?.replaceChildren(...content);
+  };
+
   const updateCategoryHeading = (categoryId) => {
     const heading = document.querySelector("#article-category-heading");
     if (!heading) return;
@@ -364,6 +508,8 @@ export function initArticlesPage({ refreshCategoryOnly = false } = {}) {
     const summary = card.dataset.articleSummary || card.querySelector("p")?.textContent.trim() || "";
     const articleId = card.dataset.articleId || card.id;
 
+    const article = articleCatalog.find((item) => item.id === articleId);
+    if (article) renderArticleContent(template, article);
     updateText(template, "#article-title, #title, #learning-title", title);
     updateText(template, "#article-introduction, #story-introduction, #learning-introduction", summary);
     updateCover(template, "#article-cover, #learning-cover", card);
@@ -382,6 +528,7 @@ export function initArticlesPage({ refreshCategoryOnly = false } = {}) {
     logo?.classList.add("is-hidden");
     headerActions?.classList.add("is-hidden");
     headerNavigation?.classList.add("is-hidden");
+    backButton?.classList.remove("is-hidden");
     readerToolbar?.classList.remove("is-hidden");
     closeActionsPanel();
     if (socialShareStatus) socialShareStatus.textContent = "";
