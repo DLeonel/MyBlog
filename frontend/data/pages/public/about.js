@@ -82,7 +82,6 @@ export default {
   "text-tens-uma-ideia-uma-pergunta-ou-vontade-de-colabo": "Tens uma ideia, uma pergunta ou vontade de colaborar?",
   "text-gosto-de-conversas-que-abrem-possibilidades-cont": "Gosto de conversas que abrem possibilidades. Conta-me o que tens em mente.",
   "text-vamos-conversar": "Vamos conversar ",
-  "text-sleydex-2": "Sleydex",
   "text-ideias-em-movimento-projetos-em-construcao": "Ideias em movimento. Projetos em construção.",
   "text-navegacao-do-rodape": "Navegação do rodapé",
   "text-contacto": "Contacto",
