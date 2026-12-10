@@ -34,7 +34,6 @@ export default {
   "text-descricao-empreendedor": "Transformo ideias em projetos, aprendendo e melhorando ao longo do caminho.",
   "text-parar-animacao": "Parar animação",
   "text-conteudo-da-historia-selecionada": "Conteúdo da história selecionada. Toca para avançar ou recuar, ou usa as setas do teclado.",
-  "text-logotipo-sleydex": "Logótipo Sleydex",
   "text-navegacao-do-rodape": "Navegação do rodapé",
   "text-redes-sociais": "Redes sociais",
   "text-copyright": "© ",

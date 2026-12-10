@@ -89,7 +89,7 @@ npm --prefix frontend run build
 python -m http.server 8000 --directory frontend/dist
 ```
 
-Abre `http://localhost:8000/pages/public/index.html`. Os slugs públicos e administrativos são minúsculos e descritivos, por exemplo `pages/public/about.html` e `pages/admin/dashboard.html`. O build valida os módulos de dados e falha se encontrar chaves em falta, não utilizadas ou marcadores sem resolução. O diretório `dist/` inclui apenas as dependências necessárias no navegador e pode ser publicado como site estático autónomo.
+Abre `http://localhost:8000/pages/public/index.html`. Os slugs públi cos e administrativos são minúsculos e descritivos, por exemplo `pages/public/about.html` e `pages/admin/dashboard.html`. O build valida os módulos de dados e falha se encontrar chaves em falta, não utilizadas ou marcadores sem resolução. O diretório `dist/` inclui apenas as dependências necessárias no navegador e pode ser publicado como site estático autónomo.
 
 Para produção, publica o conteúdo de `frontend/dist/` na raiz do alojamento. O `index.html` dessa pasta encaminha a raiz para a página inicial. Mantém o `node_modules/` gerado dentro de `dist/`: contém apenas os ficheiros de browser necessários e faz parte do site estático; não substitui nem deve ser combinado com as dependências de desenvolvimento em `frontend/node_modules/`.
 

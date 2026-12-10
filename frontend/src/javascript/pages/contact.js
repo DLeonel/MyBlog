@@ -1,41 +1,7 @@
 /** Interações exclusivas da página Fale comigo. */
 export function initContactPage() {
-  const tabs = [...document.querySelectorAll("[data-contact-tab]")];
-  const panels = [...document.querySelectorAll("[data-contact-panel]")];
   const form = document.querySelector("[data-contact-form]");
   const status = document.querySelector("#contact-form-status");
-
-  if (tabs.length && panels.length) {
-    const activateTab = (name, moveFocus = false) => {
-      tabs.forEach((tab) => {
-        const active = tab.dataset.contactTab === name;
-        tab.classList.toggle("is-active", active);
-        tab.setAttribute("aria-selected", String(active));
-        tab.tabIndex = active ? 0 : -1;
-        if (active && moveFocus) tab.focus();
-      });
-
-      panels.forEach((panel) => {
-        const active = panel.dataset.contactPanel === name;
-        panel.classList.toggle("is-active", active);
-        panel.hidden = !active;
-      });
-    };
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => activateTab(tab.dataset.contactTab));
-      tab.addEventListener("keydown", (event) => {
-        let nextIndex = index;
-        if (event.key === "ArrowDown" || event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-        else if (event.key === "ArrowUp" || event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
-        else if (event.key === "Home") nextIndex = 0;
-        else if (event.key === "End") nextIndex = tabs.length - 1;
-        else return;
-        event.preventDefault();
-        activateTab(tabs[nextIndex].dataset.contactTab, true);
-      });
-    });
-  }
 
   // Os endereços reais são configurados aqui no HTML pelo painel administrativo.
   document.querySelectorAll("[data-contact-link]").forEach((link) => {
@@ -50,8 +16,6 @@ export function initContactPage() {
       link.rel = "noopener noreferrer";
       link.removeAttribute("aria-disabled");
       link.removeAttribute("tabindex");
-      const hint = document.querySelector(`[data-contact-hint="${link.dataset.contactLink}"]`);
-      if (hint) hint.hidden = true;
     } catch {
       // Mantém o canal indisponível enquanto o endereço não for válido.
     }

@@ -257,6 +257,10 @@ body.article-is-open #site-header {
         var(--c-bg-1);
 }
 
+.article-empty-state[hidden] {
+    display: none !important;
+}
+
 .article-empty-illustration {
     width: min(100%, 13rem);
     margin-inline: auto;

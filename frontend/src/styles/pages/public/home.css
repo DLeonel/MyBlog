@@ -742,12 +742,6 @@
     line-height: 1.6;
 }
 
-.home-footer .feedbacks-footer-brand img {
-    display: block;
-    width: min(100%, 15rem);
-    height: auto;
-}
-
 .home-footer {
     z-index: 1;
 }
