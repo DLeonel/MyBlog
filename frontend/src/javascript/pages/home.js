@@ -6,6 +6,7 @@ export function initHomePage() {
   const overlay = document.querySelector("#story-overlay");
   const main = document.querySelector("#main-content");
   const header = document.querySelector("#site-header");
+  const footer = document.querySelector("#site-footer");
   const viewer = document.querySelector("#story-viewer");
   const viewerImage = document.querySelector("#story-image");
   const viewerVideo = document.querySelector("#story-video");
@@ -342,6 +343,7 @@ export function initHomePage() {
     overlay.setAttribute("aria-hidden", "true");
     main?.classList.remove("story-is-open");
     header?.classList.remove("is-hidden");
+    footer?.classList.remove("is-hidden");
     document.body.classList.remove("story-is-open");
     document.body.style.overflow = previousBodyOverflow;
     storiesList.querySelector("[aria-current='true']")?.removeAttribute("aria-current");
@@ -374,6 +376,7 @@ export function initHomePage() {
     overlay.setAttribute("aria-hidden", "false");
     main?.classList.add("story-is-open");
     header?.classList.add("is-hidden");
+    footer?.classList.add("is-hidden");
     document.body.classList.add("story-is-open");
     document.body.style.overflow = "hidden";
     closeButton?.focus();

@@ -94,7 +94,6 @@
                     <button type="button" class="project-filter" data-project-filter="prototype" aria-pressed="false">{{data:text-prototipos}}</button>
                     <button type="button" class="project-filter" data-project-filter="complete" aria-pressed="false">{{data:text-concluidos}}</button>
                 </div>
-                <span class="projects-toolbar-note"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>{{data:text-galeria-de-experiencias}}</span>
             </div>
 
             <!-- Cada projeto continua a ser gerido pelo painel administrativo. -->
@@ -116,7 +115,7 @@
                                     <i class="bi bi-javascript"></i>{{data:text-react-native-expo}}</span>
                             <span class="project-open-icon">
                                 <i class="bi bi-info" aria-hidden="true"></i>
-                                <span>{{data:text-informations}}</span>
+                                
                             </span>
                             </span>
                         </span>
@@ -135,7 +134,7 @@
                             <strong class="project-card-title" data-admin-field="entrelinhas.title">{{data:text-entrelinhas-2}}</strong>
                             <span class="project-card-description" data-admin-field="entrelinhas.description">{{data:text-um-espaco-para-leitores-discutirem-livros-partil}}</span>
                             <span class="project-card-footer"><span data-admin-field="entrelinhas.stack">{{data:text-comunidade-literatura}}</span><span class="project-open-icon"><i class="bi bi-info" aria-hidden="true"></i>
-                            <span>{{data:text-informations}}</span></span></span>
+                            </span></span>
                         </span>
                     </button>
                 </article>
@@ -144,7 +143,7 @@
                     <button class="project-card-trigger" type="button" data-project-open="tira-coco" aria-haspopup="dialog" aria-label="{{data:text-ver-detalhes-do-jogo-tira-o-coco-do-meio}}">
                         <span class="project-card-visual visual-game">
                             <img src="../../assets/img/k7.webp" alt="{{data:text-imagem-de-apresentacao-do-jogo-tira-o-coco-do-me}}" loading="lazy" data-admin-field="tira-coco-cover">
-                            <span class="project-visual-label"><i class="bi-play"></i></span>
+                            <span class="project-visual-label"><i class="bi bi-controller"></i></span>
                             <span class="visual-wordmark visual-wordmark-game">{{data:text-tira-o}}<br>{{data:text-coco-do-meio}}</span>
                         </span>
                         <span class="project-card-content">
@@ -152,7 +151,7 @@
                             <strong class="project-card-title" data-admin-field="tira-coco.title">{{data:text-tira-o-coco-do-meio}}</strong>
                             <span class="project-card-description" data-admin-field="tira-coco.description">{{data:text-um-pequeno-jogo-desenvolvido-como-experiencia-de}}</span>
                             <span class="project-card-footer"><span data-admin-field="tira-coco.stack">{{data:text-python-pygame}}</span><span class="project-open-icon"><i class="bi bi-info" aria-hidden="true"></i>
-                            <span>{{data:text-informations}}</span></span></span>
+                            </span></span>
                         </span>
                     </button>
                 </article>
@@ -172,7 +171,7 @@
                                 <span data-admin-field="nexateach.stack">{{data:text-educacao-web}}</span>
                                 <span class="project-open-icon">
                                     <i class="bi bi-info" aria-hidden="true"></i>
-                                    <span>{{data:text-informations}}</span>
+                                    
                                 </span></span>
                         </span>
                     </button>
@@ -186,15 +185,7 @@
             </div>
         </section>
 
-        <section class="projects-note-section" aria-labelledby="projects-note-title">
-            <div class="projects-note-mark" aria-hidden="true"><i class="bi bi-lightbulb"></i></div>
-            <div>
-                <p class="eyebrow">{{data:text-processo-criativo}}</p>
-                <h2 id="projects-note-title">{{data:text-nem-tudo-comeca-perfeito-tudo-comeca-com-uma-ide}}</h2>
-                <p>{{data:text-esta-galeria-acompanha-o-processo-experiencias-v}}</p>
-            </div>
-            <a href="./contact.html" class="projects-note-link">{{data:text-vamos-conversar}}<i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-        </section>
+
     <!-- Painel de detalhes preenchido pelo módulo projects.js a partir do cartão selecionado. -->
     <div class="project-dialog-backdrop is-hidden" id="project-dialog-backdrop" data-project-close></div>
     <section class="project-dialog is-hidden" id="project-dialog" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title" aria-describedby="project-dialog-description" aria-hidden="true" tabindex="-1">
@@ -216,7 +207,8 @@
     <footer class="feedbacks-footer" id="site-footer" role="contentinfo">
         <div class="feedbacks-footer-panel">
             <div class="feedbacks-footer-intro">
-                <a class="feedbacks-footer-brand" href="./index.html" data-swup-animation="overlay" aria-label="{{data:text-sleydex-pagina-inicial}}">Sleydex<span aria-hidden="true">.</span></a>
+                <a class="feedbacks-footer-brand" href="./index.html" data-swup-animation="overlay"
+                     aria-label="{{data:text-sleydex-pagina-inicial}}">Sleydex<span aria-hidden="true">.</span></a>
                 <p>{{data:text-ideias-em-movimento-projetos-em-construcao}}</p>
             </div>
             <div class="feedbacks-footer-navigation">
@@ -228,15 +220,23 @@
                     <a href="./feedback.html" data-swup-animation="overlay">{{data:text-feedbacks}}</a>
                     <a href="./contact.html" data-swup-animation="overlay">{{data:text-contacto}}</a>
                 </nav>
-                <small class="feedbacks-footer-copyright">{{data:text-content-3}} <span data-admin-field="copyright-year">{{data:text-2026}}</span> {{data:text-sleydex-todos-os-direitos-reservados}}</small>
+                <small class="feedbacks-footer-copyright">{{data:text-content-3}} <span
+                         data-admin-field="copyright-year">{{data:text-2026}}</span>
+                    {{data:text-sleydex-todos-os-direitos-reservados}}</small>
             </div>
             <div class="feedbacks-footer-connect">
                 <nav class="feedbacks-footer-social" aria-label="Redes sociais">
-                    <a href="https://threads.net/@sle.y.dex" target="_blank" rel="noopener noreferrer" aria-label="Threads"><i class="bi bi-threads" aria-hidden="true"></i></a>
-                    <a href="https://instagram.com/sle.y.dex" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
-                    <a href="https://facebook.com/sleydex.slx" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                    <a href="https://threads.net/@sle.y.dex" target="_blank" rel="noopener noreferrer"
+                         aria-label="Threads"><i class="bi bi-threads" aria-hidden="true"></i></a>
+                    <a href="https://instagram.com/sle.y.dex" target="_blank" rel="noopener noreferrer"
+                         aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                    <a href="https://facebook.com/sleydex.slx" target="_blank" rel="noopener noreferrer"
+                         aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                    <a href="https://github.com/DLeonel" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i
+                             class="bi bi-github" aria-hidden="true"></i></a>
                 </nav>
-                <a class="feedbacks-footer-email" href="mailto:sleydexslx@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i>sleydexslx@gmail.com</a>
+                <a class="feedbacks-footer-email" href="mailto:sleydexslx@gmail.com"><i class="bi bi-envelope-at"
+                         aria-hidden="true"></i>sleydexslx@gmail.com</a>
             </div>
         </div>
     </footer>

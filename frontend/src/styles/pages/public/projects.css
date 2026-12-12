@@ -221,9 +221,9 @@
 }
 
 .projects-grid[data-carousel-ready="true"] {
-    --carousel-active-width: 47%;
-    --carousel-previous-position: 19%;
-    --carousel-next-position: 81%;
+    --carousel-active-width: 80%;
+    --carousel-previous-position: 26%;
+    --carousel-next-position: 74%;
     position: relative;
     display: block;
     width: min(100%, 72.5rem);
@@ -294,12 +294,14 @@
     display: flex;
     width: 100%;
     height: 100%;
-    flex-direction: column;
+    flex-direction: row;
     padding: 0;
     overflow: hidden;
     border: 0;
     border-radius: var(--radius-xl);
-    background: var(--c-bg-1);
+    background-image: url("../../../assets/back-10.jpg");
+    background-size: cover;
+    background-position: center;
     color: inherit;
     text-align: left;
     box-shadow: 0 1.2rem 3rem rgb(0 0 0 / 18%), inset 0 3px 20px 10px rgb(0 0 0 / 9%);
@@ -342,12 +344,9 @@
 
 .project-card-visual>img {
     position: absolute;
-    inset: 0;
-    z-index: -2;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: .22;
     mix-blend-mode: multiply;
 }
 
@@ -432,10 +431,13 @@
 
 .project-card-content {
     display: flex;
+    color: white;
     flex: 1;
     flex-direction: column;
     gap: .8rem;
-    margin: 1.15rem 1.2rem 1.25rem;
+    padding: 1.15rem 1.2rem 1.25rem;
+    background: linear-gradient(to bottom, transparent, transparent, rgba(2, 0, 3, 0.569), #000000d2);
+    backdrop-filter: blur(8px);
 }
 
 .project-card-meta,
@@ -486,14 +488,14 @@
 }
 
 .project-card-title {
-    color: var(--c-tx-1);
+    color: white;
     font-size: var(--fs-xl);
     letter-spacing: -.035em;
 }
 
 .project-card-description {
     min-height: 3.3rem;
-    color: var(--c-tx-2);
+    color: #dddddd;
     font-size: var(--fs-sm);
     line-height: 1.6;
 }
@@ -502,7 +504,7 @@
     margin-top: auto;
     padding-top: .7rem;
     border-top: 1px solid var(--c-border-subtle);
-    color: var(--c-tx-3);
+    color:#dddddd;
     font-family: var(--font-mono);
     font-size: .68rem;
 }
@@ -515,9 +517,11 @@
     place-items: center;
     border: 1px solid var(--c-border);
     border-radius: 5rem;
-    color: var(--c-tx-1);
     transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
-    span {display: none}
+
+    span {
+        display: none
+    }
 }
 
 .project-card-trigger:hover .project-open-icon {
@@ -622,7 +626,8 @@
 .projects-note-link:hover {
     transform: translateY(-3px);
     background: var(--c-primary)
-} 
+}
+
 .project-dialog-backdrop {
     position: fixed;
     inset: 0;
@@ -795,8 +800,7 @@ body.project-dialog-open {
     .project-card-trigger:hover .project-open-icon {
         gap: 0.7rem;
         justify-content: center;
-        padding: 0 3vw;
-    
+
         span {
             display: block
         }

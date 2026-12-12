@@ -22,7 +22,8 @@ export default {
         {
           type: "paragraph",
           text: "Essa sensação não significa que aprendeste pouco. Significa que começaste a perceber a dimensão do campo e que continuas a aprender."
-        }
+        },
+        { type: "quote", text: "Não precisas de saber tudo para dar o próximo passo.", author: "Uma ideia para guardar" }
       ]
     },
     {
@@ -35,7 +36,8 @@ export default {
         {
           type: "paragraph",
           text: "A confiança cresce quando conseguimos aplicar o que sabemos, reconhecer o que ainda falta e avançar sem esperar por uma preparação perfeita."
-        }
+        },
+        { type: "tip", title: "Muda a pergunta", text: "Em vez de perguntares se já sabes o suficiente, pergunta qual é a próxima coisa concreta que consegues construir com o que sabes hoje." }
       ]
     },
     {
@@ -48,7 +50,8 @@ export default {
         {
           type: "paragraph",
           text: "Ao construir, vais encontrar problemas reais, tomar decisões e aprender a melhorar o resultado. É uma forma prática de consolidar conhecimento."
-        }
+        },
+        { type: "list", ordered: true, items: ["Escolhe um problema pequeno e específico.", "Define o resultado mínimo que seria útil.", "Constrói uma primeira versão funcional.", "Testa, corrige e regista o que aprendeste."] }
       ]
     }
   ],

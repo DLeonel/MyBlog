@@ -14,8 +14,6 @@ export function initArticlesPage({ refreshCategoryOnly = false } = {}) {
   const socialShareStatus = document.querySelector("#article-social-share-status");
   const shareFallback = document.querySelector("#article-share-fallback");
   const shareUrlInput = document.querySelector("#article-share-url");
-  const printLink = document.querySelector("#article-print-link");
-  const printQr = document.querySelector("#article-print-qr");
   const relatedArticles = document.querySelector("#related-articles");
   const relatedEmptyState = document.querySelector(".article-related-empty");
   const logo = document.querySelector("#site-logo");
@@ -121,14 +119,6 @@ export function initArticlesPage({ refreshCategoryOnly = false } = {}) {
     articleListing.classList.toggle("is-list-view", view === "list");
     articleViewToggle?.querySelectorAll("[data-article-view]").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.articleView === view));
-    });
-  };
-
-  const setReadingPalette = (palette) => {
-    if (!["paper", "sepia", "night"].includes(palette)) return;
-    articleReader.dataset.readingPalette = palette;
-    actionsPanel?.querySelectorAll("[data-reading-palette]").forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.readingPalette === palette));
     });
   };
 
@@ -256,49 +246,6 @@ export function initArticlesPage({ refreshCategoryOnly = false } = {}) {
     await copyArticleLink();
   };
 
-  const saveArticlePdf = async () => {
-    const url = articleUrl();
-    if (!printQr || !printLink) {
-      setActionStatus("Não foi possível preparar o PDF e o código QR.");
-      return;
-    }
-
-    try {
-      const { default: qrGenerator } = await import("qrcode-generator");
-      const qr = qrGenerator(0, "M");
-      qr.addData(url.href);
-      qr.make();
-      printQr.src = qr.createDataURL(5, 2);
-      printLink.href = url.href;
-      printLink.textContent = url.href;
-      await printQr.decode();
-    } catch (error) {
-      setActionStatus("Não foi possível gerar o código QR para o PDF.");
-      return;
-    }
-
-    const originalTitle = document.title;
-    const title = activeTemplate?.querySelector("h1")?.textContent.trim() || "Artigo Sleydex";
-    const restoreTitle = () => {
-      document.title = originalTitle;
-      document.body.classList.remove("article-pdf-print");
-      window.removeEventListener("afterprint", restoreTitle);
-    };
-
-    closeActionsPanel();
-    setActionStatus("");
-    document.body.classList.add("article-pdf-print");
-    document.title = `${title} | Sleydex`;
-    window.addEventListener("afterprint", restoreTitle, { once: true });
-
-    try {
-      window.print();
-    } catch (error) {
-      restoreTitle();
-      setActionStatus("Não foi possível abrir a janela de impressão.");
-    }
-  };
-
   const updateText = (root, selector, value) => {
     const element = root?.querySelector(selector);
     if (element && value) element.textContent = value;
@@ -312,32 +259,96 @@ export function initArticlesPage({ refreshCategoryOnly = false } = {}) {
     image.alt = cardImage.alt || `Imagem de capa: ${card.dataset.articleTitle || "artigo"}`;
   };
 
+  const createEditorialBlock = (block) => {
+    const text = block.text || "";
+    const make = (tag, className, content = text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (content) node.textContent = content;
+      return node;
+    };
+    switch (block.type) {
+      case "paragraph": return make("p", block.variant === "lead" ? "ed-paragraph ed-lead" : "ed-paragraph");
+      case "heading": return make("h3", "ed-heading");
+      case "subheading": return make("h4", "ed-subheading");
+      case "quote": {
+        const quote = document.createElement("blockquote");
+        quote.className = "ed-quote";
+        quote.append(make("p", "", text));
+        if (block.author || block.source) quote.append(make("cite", "", [block.author, block.source].filter(Boolean).join(" · ")));
+        return quote;
+      }
+      case "tip":
+      case "note":
+      case "warning": {
+        const box = document.createElement("aside");
+        box.className = `ed-callout ed-callout--${block.type}`;
+        if (block.title) box.append(make("h4", "ed-callout-title", block.title));
+        box.append(make("p", "", text));
+        return box;
+      }
+      case "list": {
+        const list = document.createElement(block.ordered ? "ol" : "ul");
+        list.className = `ed-list${block.variant === "check" ? " ed-list--check" : ""}`;
+        (block.items || []).forEach((item) => list.append(make("li", "", item)));
+        return list;
+      }
+      case "image": {
+        const figure = document.createElement("figure");
+        const align = ["left", "right", "center", "wide", "narrow"].includes(block.align) ? block.align : "center";
+        figure.className = `ed-figure ed-figure--${align}`;
+        const image = document.createElement("img");
+        image.src = block.src || "";
+        image.alt = block.alt || "";
+        image.loading = "lazy";
+        image.decoding = "async";
+        figure.append(image);
+        if (block.caption) figure.append(make("figcaption", "ed-caption", block.caption));
+        return figure;
+      }
+      case "reference": {
+        const reference = make("aside", "ed-reference", "");
+        if (block.label) reference.append(make("strong", "", block.label));
+        const link = document.createElement("a");
+        link.href = block.url || "#";
+        link.textContent = block.text || block.url || "";
+        if (/^https?:\/\//i.test(link.href)) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
+        reference.append(link);
+        return reference;
+      }
+      case "question": {
+        const question = make("div", "ed-question", "");
+        if (block.number) question.append(make("span", "ed-question-number", String(block.number).padStart(2, "0")));
+        question.append(make("strong", "ed-question-title", text));
+        return question;
+      }
+      case "answer": return make("p", "ed-answer");
+      case "code": {
+        const pre = make("pre", "ed-code", "");
+        pre.append(make("code", "", text));
+        return pre;
+      }
+      case "divider": {
+        const divider = document.createElement("hr");
+        divider.className = "ed-divider";
+        return divider;
+      }
+      default: throw new Error(`Tipo de bloco de artigo não suportado: ${block.type}`);
+    }
+  };
+
   const createContentSection = (section, index, idPrefix) => {
     const sectionElement = document.createElement("section");
     sectionElement.className = "topico";
     sectionElement.id = `${idPrefix}-${index + 1}`;
-
     const heading = document.createElement("h2");
-    heading.className = "subtitle";
+    heading.className = "subtitle ed-section-title";
     heading.textContent = section.title;
     sectionElement.append(heading);
-
-    section.blocks.forEach((block) => {
-      if (block.type === "paragraph") {
-        const paragraph = document.createElement("p");
-        paragraph.textContent = block.text;
-        sectionElement.append(paragraph);
-      } else if (block.type === "code") {
-        const pre = document.createElement("pre");
-        const code = document.createElement("code");
-        code.textContent = block.text;
-        pre.append(code);
-        sectionElement.append(pre);
-      } else {
-        throw new Error(`Tipo de bloco de artigo não suportado: ${block.type}`);
-      }
-    });
-
+    (section.blocks || []).forEach((block) => sectionElement.append(createEditorialBlock(block)));
     return sectionElement;
   };
 
@@ -678,14 +689,7 @@ export function initArticlesPage({ refreshCategoryOnly = false } = {}) {
       return;
     }
 
-    if (button.dataset.readingPalette) {
-      setReadingPalette(button.dataset.readingPalette);
-      return;
-    }
-
-    if (button.dataset.readerAction === "download-pdf") {
-      await saveArticlePdf();
-    } else if (button.dataset.readerAction === "share") {
+    if (button.dataset.readerAction === "share") {
       await shareArticle();
     } else if (button.dataset.readerAction === "copy-link") {
       await copyArticleLink();

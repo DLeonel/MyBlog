@@ -22,7 +22,9 @@ export default {
         {
           type: "paragraph",
           text: "Uma definição clara ajuda a evitar funcionalidades que parecem interessantes, mas não respondem à necessidade principal."
-        }
+        },
+        { type: "question", number: 1, text: "Que problema concreto quero resolver e para quem?" },
+        { type: "note", title: "Regra prática", text: "Se não conseguires explicar o problema em duas ou três frases, ainda precisas de o delimitar melhor." }
       ]
     },
     {
@@ -48,7 +50,9 @@ export default {
         {
           type: "paragraph",
           text: "Depois de confirmar o percurso principal, acrescenta melhorias com base no que aprendeste. Assim, cada nova decisão responde a uma necessidade observada."
-        }
+        },
+        { type: "quote", text: "Um projeto sólido não começa por ter muitas funcionalidades. Começa por resolver bem um problema." },
+        { type: "tip", title: "Antes de acrescentar", text: "Pede a alguém que experimente o protótipo sem instruções. As dúvidas e hesitações dessa pessoa revelam o que precisa de ser melhorado." }
       ]
     }
   ]

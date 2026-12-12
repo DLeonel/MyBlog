@@ -7,8 +7,7 @@
 .contact-main {
     width: 100%;
     padding-block: clamp(2.5rem, 6vw, 5rem);
-    background: var(--c-bg-inverse);
-    color: var(--c-tx-inverse);
+    color: var(--c-tx-1);
 }
 
 [data-theme="dark"] .contact-main {
@@ -66,7 +65,7 @@
 .contact-introduction {
     max-width: 57ch;
     margin-top: 1.5rem;
-    color: rgb(255 255 255 / 76%);
+    color: var(--c-text-1);
     font-size: var(--fs-lg);
     line-height: 1.8;
 }
@@ -216,9 +215,10 @@
 }
 
 .contact-channel-list {
+    justify-content: center;
     grid-area: channels;
     display: flex;
-    flex-direction: column;
+    flex-flow: row wrap;
     gap: .55rem;
 }
 
@@ -226,12 +226,9 @@
     display: flex;
     align-items: center;
     gap: .75rem;
-    width: 100%;
     min-height: 3.5rem;
     padding: .65rem .8rem;
-    border: 1px solid var(--c-border-subtle);
     border-radius: var(--radius-lg);
-    background: var(--c-bg-0);
     color: var(--c-tx-1);
     text-decoration: none;
     text-align: left;
