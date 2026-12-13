@@ -38,12 +38,9 @@ export default {
     "Escrevo para organizar ideias, partilhar aprendizagens e explorar novas perspetivas.",
   "text-descricao-empreendedor":
     "Transformo ideias em projetos, aprendendo e melhorando ao longo do caminho.",
-  "text-parar-animacao": "Parar animação",
   "text-conteudo-da-historia-selecionada":
     "Conteúdo da história selecionada. Toca para avançar ou recuar, ou usa as setas do teclado.",
   "text-navegacao-do-rodape": "Navegação do rodapé",
-  "text-redes-sociais": "Redes sociais",
-  "text-copyright": "© ",
   "text-2026": "2026",
   "text-sleydex-todos-os-direitos-reservados":
     " Sleydex. Todos os direitos reservados.",
@@ -106,12 +103,16 @@ export default {
     "\n                                Um espaço aberto para trocar ideias, partilhar\n                                sugestões e explorar possibilidades de colaboração.\n                            ",
   "text-fala-comigo":
     "\n                                Fala comigo\n                                ",
-  "text-projecto-em-destaques": "Apresentação de projectos elaborados ",
+  "text-projectos-em-destaques": "Apresentação de projectos elaborados ",
   "text-ideas-digitalizadas": "\n Ideas digitalizadas \n",
-  "text-project-category": "\n text-da-acao-a-realidade \n'",
-  "text-project-category": "'Gamer",
+  "text-da-acao-a-realidade": "\n text-da-acao-a-realidade \n'",
+  "text-projetos-em-destaques-2": "Projetos em destaques",
+  "text-project-category": "Gamer",
+  "text-project-description": "por adicionar ",
   "text-project-name": "'Tira o cocô do meio",
-  "text-project-action-btn-1": "'Google play",
+  "text-dowloand-app-1": "Download in the",
+  "text-project-action-btn-1": "Play store",
+  "text-dowloand-app-2": "Download in the",
   "text-project-action-btn-2": "'Apple store",
   "text-ver-todos-projectos": "Ver mais projectos'",
 
@@ -123,4 +124,12 @@ export default {
   "text-lorem-ipsum-dolor-sit-amet-consectetur-adipisici":
     "Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi culpa dolorum laboriosam libero odio recusandae sequi autem reprehenderit animi delectus eveniet debitis nam, repellendus, molestiae, fuga asperiores quisquam? Aliquam, quasi.",
   "text-historias-desta-colecao": "Histórias desta coleção",
+  "text-ideias-em-movimento-projetos-em-construcao":
+    "Ideias em movimento. Projetos em construção.",
+  "text-navegacao-do-rodape": "Navegação do rodapé",
+  "text-contacto": "Contacto",
+  "text-content-3": "© ",
+  "text-2026": "2026",
+  "text-sleydex-todos-os-direitos-reservados":
+    " Sleydex. Todos os direitos reservados.",
 };

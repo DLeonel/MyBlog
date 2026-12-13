@@ -86,7 +86,8 @@ Instala as dependências, gera as páginas estáticas e inicia um servidor HTTP:
 ```powershell
 npm --prefix frontend ci
 npm --prefix frontend run build
-python -m http.server 8000 --directory frontend/dist
+
+
 ```
 
 Abre `http://localhost:8000/pages/public/index.html`. Os slugs públi cos e administrativos são minúsculos e descritivos, por exemplo `pages/public/about.html` e `pages/admin/dashboard.html`. O build valida os módulos de dados e falha se encontrar chaves em falta, não utilizadas ou marcadores sem resolução. O diretório `dist/` inclui apenas as dependências necessárias no navegador e pode ser publicado como site estático autónomo.

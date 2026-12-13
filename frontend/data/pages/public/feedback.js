@@ -36,7 +36,6 @@ export default {
   "text-o-que-esta-aberto": "O que está aberto ",
   "text-a-tua-opiniao": "à tua opinião?",
   "text-escolhe-uma-iniciativa-e-participa-cada-formular": "Escolhe uma iniciativa e participa. Cada formulário terá o seu objetivo e as instruções necessárias.",
-  "text-03-iniciativas": "03 iniciativas",
   "text-filtrar-iniciativas-por-tipo": "Filtrar iniciativas por tipo",
   "text-todas": "Todas",
   "text-inqueritos": "Inquéritos",

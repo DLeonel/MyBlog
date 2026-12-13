@@ -49,30 +49,11 @@ export default {
   "text-a-informatica-deu-me-ferramentas-para-transforma":
     "\n                        Quero construir uma vida em que possa viver daquilo que gosto: criar através da programação, explorar o mundo da literatura e desenvolver os meus próprios negócios. Procuro independência, realização e a oportunidade de transformar os meus sonhos em algo concreto, mesmo diante das dificuldades.\n                    ",
   "text-ainda-estou-a-desenvolver-as-minhas-competencias":
-    "\n                        Aprendi que conhecimento sem direção pode levar à dispersão e que grandes objetivos exigem mais do que vontade: exigem consistência, disciplina e ação. Também descobri a importância de partilhar aquilo que aprendemos, porque nem sempre falta informação às pessoas; por vezes, falta orientação.\n",  
-    "text-ainda-estou-a-desenvolver-as-minhas-competencias":
+    "\n                        Aprendi que conhecimento sem direção pode levar à dispersão e que grandes objetivos exigem mais do que vontade: exigem consistência, disciplina e ação. Também descobri a importância de partilhar aquilo que aprendemos, porque nem sempre falta informação às pessoas; por vezes, falta orientação.\n",
+  "text-ainda-estou-a-desenvolver-as-minhas-competencias":
     "\nEste blog é um reflexo da minha jornada. Um lugar para partilhar conhecimentos, ideias, experiências, reflexões e projetos enquanto continuo a aprender e a construir o meu caminho. Quero também contribuir para que outras pessoas encontrem alguma orientação naquilo que, muitas vezes, tive de descobrir sozinho.\n",
-  "text-02-o-que-me-move": "02 | O que me move",
-  "text-tres-areas-uma-mesma-vontade-de-criar":
-    "Três áreas. Uma mesma vontade de criar.",
-  "text-nao-as-trato-como-caminhos-isolados-gosto-de-exp":
-    "Não as trato como caminhos isolados. Gosto de explorar o que acontece quando se cruzam.",
-  "text-01": "01",
-  "text-desenvolvimento": "Desenvolvimento",
-  "text-estudo-programacao-e-desenvolvimento-de-aplicaco":
-    "Estudo programação e desenvolvimento de aplicações. Interessa-me compreender a lógica por trás dos sistemas e construir soluções úteis, funcionais e bem estruturadas.",
-  "text-aprender-construir-evoluir": "Aprender · Construir · Evoluir",
-  "text-02": "02",
-  "text-design": "Design",
-  "text-gosto-de-explorar-a-comunicacao-visual-e-a-exper":
-    "Gosto de explorar a comunicação visual e a experiência digital. Procuro criar interfaces claras, coerentes e agradáveis, nas quais cada detalhe tenha uma razão.",
-  "text-observar-compor-simplificar": "Observar · Compor · Simplificar",
-  "text-03": "03",
-  "text-escrita": "Escrita",
-  "text-escrevo-para-explorar-ideias-construir-narrativa":
-    "Escrevo para explorar ideias, construir narrativas e dar voz a perguntas que merecem atenção. Tenho especial interesse na literatura e na reflexão sobre a experiência humana.",
-  "text-pensar-narrar-partilhar": "Pensar · Narrar · Partilhar",
-  "text-03-o-que-orienta-o-percurso": '<i class="bi bi-lightbulb" aria-hidden="true"></i>O que orienta o percurso',
+  "text-03-o-que-orienta-o-percurso":
+    '<i class="bi bi-lightbulb" aria-hidden="true"></i>O que orienta o percurso',
   "text-os-principios-por-tras-de-cada-projeto":
     "Os princípios por trás de cada projeto.",
   "text-o-resultado-importa-a-forma-como-se-chega-ate-el":
@@ -90,7 +71,8 @@ export default {
   "text-coragem-para-experimentar": "Coragem para experimentar",
   "text-comecar-testar-reconhecer-o-que-nao-funciona-e-t":
     "Começar, testar, reconhecer o que não funciona e ter disciplina para tentar novamente.",
-  "text-04-neste-momento": '<i class="bi bi-lightbulb" aria-hidden="true"></i> Neste momento',
+  "text-04-neste-momento":
+    '<i class="bi bi-lightbulb" aria-hidden="true"></i> Neste momento',
   "text-o-percurso-esta-em-andamento": "O percurso está em andamento.",
   "text-entre-estudo-experiencias-e-projetos-pessoais-es":
     "Entre estudo, experiências e projetos pessoais, estas são algumas das frentes que estou a desenvolver.",
@@ -103,13 +85,6 @@ export default {
   "text-continuar-a-trabalhar-na-escrita-literaria-e-pub":
     "Continuar a trabalhar na escrita literária e publicar reflexões sobre tecnologia, criatividade e aprendizagem.",
   "text-ler-artigos": "Ler artigos ",
-  "text-a-proxima-conversa-pode-comecar-aqui":
-    "A próxima conversa pode começar aqui",
-  "text-tens-uma-ideia-uma-pergunta-ou-vontade-de-colabo":
-    "Tens uma ideia, uma pergunta ou vontade de colaborar?",
-  "text-gosto-de-conversas-que-abrem-possibilidades-cont":
-    "Gosto de conversas que abrem possibilidades. Conta-me o que tens em mente.",
-  "text-vamos-conversar": "Vamos conversar ",
   "text-ideias-em-movimento-projetos-em-construcao":
     "Ideias em movimento. Projetos em construção.",
   "text-navegacao-do-rodape": "Navegação do rodapé",
